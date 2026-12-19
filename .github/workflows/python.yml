@@ -17,18 +17,33 @@ concurrency:
 jobs:
   unit:
     name: AI algorithms and source contracts
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, tft-ai-runtime]
     timeout-minutes: 15
     steps:
+      - name: Isolate checkout Git configuration
+        shell: bash
+        run: |
+          tft_git_config="$(mktemp "$RUNNER_TEMP/tft-ai-git-config.XXXXXX")"
+          chmod 600 "$tft_git_config"
+          printf 'GIT_CONFIG_GLOBAL=%s\nGIT_CONFIG_NOSYSTEM=1\n' "$tft_git_config" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: '3.12'
-          cache: pip
-      - name: Isolated Python environment
-        run: python -m venv .venv
+          version: latest-known
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            src/tft_ai/engine-lock.json
+      - name: Install the pinned managed interpreter
+        run: |
+          uv python install 3.12.14
+          uv venv --python 3.12.14 --seed .venv
+      - name: Verify self-hosted runner storage and recovery guards
+        run: >-
+          .venv/bin/python -B -m unittest discover
+          -s ops/self_hosted_runner -p 'test_*.py' -v
       - name: Download the locked private release assets
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -46,14 +61,24 @@ jobs:
 
   native:
     name: Installed runtime and real PPO
-    runs-on: ubuntu-24.04
-    container: ubuntu:26.04
+    runs-on: [self-hosted, Linux, X64, tft-ai-runtime]
+    container: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+    env:
+      UV_CACHE_DIR: /github/home/.cache/uv
+      UV_PYTHON_INSTALL_DIR: /github/home/.local/share/uv/python
+      PIP_CACHE_DIR: /github/home/.cache/pip
     timeout-minutes: 20
     steps:
       - name: Install runtime libraries only
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates libstdc++6 git
+      - name: Isolate checkout Git configuration
+        shell: bash
+        run: |
+          tft_git_config="$(mktemp "$RUNNER_TEMP/tft-ai-git-config.XXXXXX")"
+          chmod 600 "$tft_git_config"
+          printf 'GIT_CONFIG_GLOBAL=%s\nGIT_CONFIG_NOSYSTEM=1\n' "$tft_git_config" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -87,3 +112,7 @@ jobs:
           --expected-prefix "$GITHUB_WORKSPACE/.venv"
           --require-no-toolchain
           --receipt "$RUNNER_TEMP/ai-native-receipt.json"
+      - name: Restore persistent runner workspace ownership
+        if: always()
+        run: |
+          chown -hR --reference="$RUNNER_TEMP" -- "$GITHUB_WORKSPACE" /__t "$HOME" "$RUNNER_TEMP"

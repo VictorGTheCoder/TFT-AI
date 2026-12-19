@@ -1,0 +1,5 @@
+# Insert into jobs.unit.steps immediately after the managed interpreter setup.
+- name: Verify self-hosted runner storage and recovery guards
+  run: >-
+    .venv/bin/python -B -m unittest discover
+    -s ops/self_hosted_runner -p 'test_*.py' -v
