@@ -61,6 +61,16 @@ The service uses explicit XDG, Docker and cache paths; it does not override
 `HOME`. Checkout keeps `persist-credentials: false`, and the workflow keeps
 `contents: read` with the download token scoped to its download step.
 
+The service starts with `GIT_CONFIG_GLOBAL=/dev/null` as a fail-closed default.
+Before checkout, each job creates a unique mode-0600 global Git file beneath
+its actual shell `RUNNER_TEMP`, then exports its path and
+`GIT_CONFIG_NOSYSTEM=1` through `GITHUB_ENV`. Checkout writes global
+`safe.directory` configuration, so `/dev/null` cannot remain its writable
+configuration target. Resolving the path inside each job supports both the
+host and container paths without changing `HOME`; Git commands use the isolated
+job configuration. The normal runner temp cleanup and ownership hook cover these
+private job files.
+
 Before starting jobs, validate the actual service configuration, mounted volume
 and daemon data roots, then run the real Ubuntu 26.04 installed-runtime
 preflight with its normal executable PATH. Record the image digest and

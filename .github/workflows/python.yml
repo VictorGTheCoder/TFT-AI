@@ -20,6 +20,12 @@ jobs:
     runs-on: [self-hosted, Linux, X64, tft-ai-runtime]
     timeout-minutes: 15
     steps:
+      - name: Isolate checkout Git configuration
+        shell: bash
+        run: |
+          tft_git_config="$(mktemp "$RUNNER_TEMP/tft-ai-git-config.XXXXXX")"
+          chmod 600 "$tft_git_config"
+          printf 'GIT_CONFIG_GLOBAL=%s\nGIT_CONFIG_NOSYSTEM=1\n' "$tft_git_config" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -67,6 +73,12 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates libstdc++6 git
+      - name: Isolate checkout Git configuration
+        shell: bash
+        run: |
+          tft_git_config="$(mktemp "$RUNNER_TEMP/tft-ai-git-config.XXXXXX")"
+          chmod 600 "$tft_git_config"
+          printf 'GIT_CONFIG_GLOBAL=%s\nGIT_CONFIG_NOSYSTEM=1\n' "$tft_git_config" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
