@@ -588,3 +588,57 @@ python tests/test_positioning_ppo.py
 With `TFT_GENERALIZATION_CORPUS` set to a frozen corpus directory, the
 generalization suite also runs its optional two-worker native integration case
 on two training scenarios only (twelve combats including one PPO update).
+
+## Entity-attention architecture / role-range ablation (TFT-AI #2)
+
+The existing 64-wide actor/critic is the control. `positioning_transformer.py`
+adds four variants: `mlp`, `mlp-semantic`, `transformer`,
+`transformer-semantic`. The semantic variants append six one-hot source
+combat roles and normalized base attack range to the unit features, loaded
+from the verified installed native catalog. They exclude health, damage,
+mana, ability descriptions, hidden state and the teacher target. The
+Transformer uses 128-wide tokens, four 4-head attention blocks, 512-wide FFNs,
+a budget/summary token and candidate-to-board attention. No sequence-index
+embedding or transport IDs are used as features. Padding and native legal
+actions are masked. The actor and critic share the entity representation.
+Dropout is disabled to keep PPO probabilities consistent. Variable boards and
+candidate lists are batched for gradient updates; CPU workers load frozen
+checkpoint weights for native rollouts. The MLP fallback is retained.
+
+Use an exact locked runtime, not an old simulator worktree. Rebuild preparation
+under the new AI/runtime identity; do not repin or mutate past evidence.
+The corpus generator can exclude all compositions in previous corpora
+(including their training and validation rosters), without looking at outcomes:
+
+```bash
+python -m tft_ai.generalization_corpus --seed 2026121904 \
+  --exclude-corpus /path/to/previous/corpus --out /path/to/fresh-corpus
+python -m tft_ai.positioning_generalization prepare \
+  --corpus /path/to/fresh-corpus --out /path/to/prepared \
+  --workers 2 --allow-provisional-numeric
+python -m tft_ai.positioning_ablation --prepared /path/to/prepared \
+  --out /path/to/ablation --device cpu --workers 2 --allow-provisional-numeric
+```
+
+`--device cuda` moves the learner (not simulation workers) onto a CUDA device.
+Install the CUDA build of the same Torch version in the compatible environment
+and verify `torch.cuda.is_available()` before requesting it. No silent fallback
+is permitted. The optional CUDA test exercises an actual batched update.
+CPU and CUDA numerical results need not be bit-identical; all four models must
+use the same device and budget within one comparison.
+
+The ablation runner trains all four from fresh weights with matching budgets,
+seed and preparation identities. It verifies frozen checkpoint hashes and
+compares validation macro-roster score, then forced passes and moves; exact ties
+favor the earlier, simpler variant. It writes the selection receipt before
+running the winning variant's reserved test. Do not individually evaluate the
+four variants on the reserved test partition and then select a winner. Use
+a separate new run directory for any subsequent experiment. The earlier
+generalization test has already been observed and cannot be reused for
+architecture selection.
+
+The first corpus is still limited to 3–5 units, cost-1/2 identities and
+no items/augments. Expanding it, testing multiple model seeds, comparing with
+stronger search, and establishing live-game fidelity are separate work.
+These architectures are not evidence of improved playing strength until
+held-out evaluation actually runs.

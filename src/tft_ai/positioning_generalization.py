@@ -133,7 +133,9 @@ def load_corpus(directory):
 
 def identity():
     value = implementation_identity()
-    value["files_sha256"][Path(__file__).name] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    for path in (Path(__file__), Path(__file__).with_name("positioning_transformer.py"),
+                 Path(__file__).with_name("positioning_ablation.py")):
+        value["files_sha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
     return value
 
 
@@ -244,8 +246,8 @@ def _rollout(job):
     from .policies import FrontlinePolicy
     actor = None
     if job.get("weights") is not None:
-        from .positioning_ppo import PositioningActorCritic
-        actor = PositioningActorCritic.load(io.BytesIO(job["weights"]))
+        from .positioning_transformer import load_model
+        actor = load_model(io.BytesIO(job["weights"]))
     if job["mode"] == "frontline":
         actor = FrontlinePolicy()
     result, ledger = [], {}
@@ -485,14 +487,21 @@ def _rank(report):
 
 
 def train(prepared_directory, output, *, consent=False, workers=4, max_moves=8,
-          bc_epochs=30, ppo_episodes=4096, ppo_batch=128, seed=2026121803):
+          bc_epochs=30, ppo_episodes=4096, ppo_batch=128, seed=2026121803,
+          variant="mlp", device="cpu"):
     import torch
-    from .positioning_ppo import PositioningActorCritic, behavior_clone, ppo_update
+    from .positioning_ppo import behavior_clone, ppo_update
+    from .positioning_transformer import VARIANTS, catalog_semantics, make_model, load_model
+    if variant not in VARIANTS or device not in ("cpu", "cuda"):
+        raise ValueError("invalid architecture or training device")
+    if device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA explicitly requested but unavailable; install CUDA PyTorch")
     if (type(max_moves) is not int or max_moves < 6 or type(bc_epochs) is not int or bc_epochs < 1
             or type(ppo_episodes) is not int or not 0 <= ppo_episodes <= 100000
             or type(ppo_batch) is not int or ppo_batch < 1):
         raise ValueError("invalid bounded training configuration")
     prep_plan, prepared, cases = _load_prepared(prepared_directory)
+    semantics = catalog_semantics(prep_plan["coverage"]["champions"]) if variant.endswith("-semantic") else None
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     train_cases = [c for c in cases if c["split"] == "train"]
@@ -505,7 +514,8 @@ def train(prepared_directory, output, *, consent=False, workers=4, max_moves=8,
             "workers": workers, "bc_optimizer": {"kind": "Adam", "lr": .001, "batch_size": 32},
             "ppo_optimizer": {"kind": "Adam", "lr": .0001, "epochs": 3, "minibatch_size": 32,
                               "entropy_coef": .001, "target_kl": .02, "gamma": 1., "gae_lambda": .95},
-            "torch": str(torch.__version__), "initialization": "fresh random weights, training vocabulary only",
+            "torch": str(torch.__version__), "model_variant": variant, "device": device,
+            "semantic_features": semantics, "initialization": "fresh random weights, training vocabulary only",
             "reward": "native terminal win/loss, gamma=1, no shaping",
             "selection": "validation macro A-roster score, then fewer forced passes, then fewer moves",
             "ppo_starts": "fresh uniform native-legal A layouts; balanced shuffled training cases",
@@ -513,7 +523,7 @@ def train(prepared_directory, output, *, consent=False, workers=4, max_moves=8,
     write_json(output / "plan.json", plan)
     torch.set_num_threads(1)
     torch.manual_seed(seed)
-    model = PositioningActorCritic(plan["coverage"]["champions"], [])
+    model = make_model(variant, plan["coverage"]["champions"], [], semantics).to(device)
     ledger = dict(prepared["seed_mapping"])
     candidates, bc_history, ppo_history, ppo_records = [], [], [], []
     best_path, best_report, best_stage = None, None, None
@@ -565,7 +575,7 @@ def train(prepared_directory, output, *, consent=False, workers=4, max_moves=8,
         write_json(output / "bc-history.json", bc_history)
         bc_best = best_path
         del demonstrations
-        model = PositioningActorCritic.load(bc_best)
+        model = load_model(bc_best, device)
         optimizer = torch.optim.Adam(model.parameters(), lr=.0001)
         rng, schedule = random.Random(seed + 1), []
         while len(schedule) < ppo_episodes:
@@ -604,7 +614,7 @@ def train(prepared_directory, output, *, consent=False, workers=4, max_moves=8,
 
 
 def evaluate(run_directory, output, *, consent=False, workers=4):
-    from .positioning_ppo import PositioningActorCritic
+    from .positioning_transformer import load_model
     run, output = Path(run_directory), Path(output)
     plan = json.loads((run / "plan.json").read_text())
     chosen = json.loads((run / "training.json").read_text())
@@ -634,7 +644,7 @@ def evaluate(run_directory, output, *, consent=False, workers=4):
         for method in eval_plan["methods"]:
             model = None
             if method in ("imitation", "selected_model"):
-                model = PositioningActorCritic.load(run / (chosen["bc_checkpoint"] if method == "imitation" else "best.pt"))
+                model = load_model(run / (chosen["bc_checkpoint"] if method == "imitation" else "best.pt"))
             mode = "model" if model is not None else method
             records, _ = _collect(pool, workers, prep_plan, specs, mode, plan["max_moves"], ledger,
                                    model=model, consent=consent)
@@ -674,6 +684,8 @@ def main(argv=None):
         prep.add_argument("--" + name, type=int, default=default)
     training = sub.add_parser("train")
     training.add_argument("--prepared", type=Path, required=True)
+    training.add_argument("--variant", choices=("mlp", "mlp-semantic", "transformer", "transformer-semantic"), default="mlp")
+    training.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     for name, default in (("max-moves", 8), ("bc-epochs", 30), ("ppo-episodes", 4096),
                           ("ppo-batch", 128), ("seed", 2026121803)):
         training.add_argument("--" + name, type=int, default=default)

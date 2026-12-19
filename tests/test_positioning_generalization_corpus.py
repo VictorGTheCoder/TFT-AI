@@ -38,6 +38,12 @@ class GeneralizationCorpusTests(unittest.TestCase):
         self.assertEqual(set(self.catalog), set().union(*(set(group) for group in groups["train"])))
         self.assertEqual({3, 4, 5}, {len(row["champions"]) for row in self.rosters})
 
+    def test_fresh_corpus_excludes_all_previous_rosters(self):
+        forbidden = {module.roster_key(r["champions"]) for r in self.rosters}
+        fresh = module.partition_rosters(self.catalog, self.counts, 73, forbidden)
+        self.assertFalse(forbidden & {module.roster_key(r["champions"]) for r in fresh})
+        self.assertEqual(len(fresh), sum(self.counts.values()))
+
     def test_partition_validation_rejects_reordered_roster_reuse(self):
         bad = deepcopy(self.rosters)
         target = next(row for row in bad if row["split"] == "test")
