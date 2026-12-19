@@ -1,0 +1,212 @@
+{
+  "commits": [
+    {
+      "author": {
+        "date": "2026-12-18T20:53:58Z",
+        "email": "victor.giordani@protonmail.com",
+        "name": "giordani"
+      },
+      "message": "feat(rl): add minimalist positioning imitation baseline (#1019)",
+      "sha": "09da9f96dcdbd035b8d66bea40a566e539c3123e"
+    },
+    {
+      "author": {
+        "date": "2026-12-18T21:31:53Z",
+        "email": "victor.giordani@protonmail.com",
+        "name": "giordani"
+      },
+      "message": "feat(rl): train controlled fixed-matchup positioning with imitation and PPO (#1019)",
+      "sha": "16874acc83c553bb542691d3d6d3b9c5b85e0ba7"
+    },
+    {
+      "author": {
+        "date": "2026-12-18T22:50:01Z",
+        "email": "victor.giordani@protonmail.com",
+        "name": "giordani"
+      },
+      "message": "feat(rl): train positioning across disjoint composition groups (#1019)",
+      "sha": "73c0fdb0f20872a42b35eddcd5defaaa4ea1a08b"
+    },
+    {
+      "author": {
+        "date": "2026-12-18T23:08:08Z",
+        "email": "victor.giordani@protonmail.com",
+        "name": "giordani"
+      },
+      "message": "fix(rl): preserve preparation hashes across JSON round trips (#1019)",
+      "sha": "93b29e3cd2fe2d220e7675eee929ce6df79871e5"
+    }
+  ],
+  "companion_cutover": {
+    "branch": "refactor/1019-ai-repository-cutover",
+    "commit": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+    "integration_parents": [
+      "93b29e3cd2fe2d220e7675eee929ce6df79871e5",
+      "ff20093734e6f792fcbd2c8c3a7e3f0fdb94eed5"
+    ],
+    "parent": "044ca653f9e3af08b8c2a73163007673fa0b8c71",
+    "purpose": "Reviewable cutover delta on the preserved training PR lineage; no duplicate research PR",
+    "repository": "https://github.com/VictorGTheCoder/TFT-Simulator"
+  },
+  "files": [
+    {
+      "destination": "src/tft_ai/policies.py",
+      "git_blob": "e16ea5891cbdedc97a07647dd32816907b5fdc35",
+      "source": "python/tft_simulator/policies.py",
+      "source_sha256": "4f3a6491c4b7a3f6f5f534c7226d290c0db35c1ef984632b98126d0558ec5f25"
+    },
+    {
+      "destination": "src/tft_ai/evaluation.py",
+      "git_blob": "0546fc972e414310ca34125b53b552c6d80835bc",
+      "source": "python/tft_simulator/evaluation.py",
+      "source_sha256": "037a30774d3361817c69ec24a24fee65c7331cf249c4936ddbe0817d2acebfd5"
+    },
+    {
+      "destination": "src/tft_ai/search.py",
+      "git_blob": "f39a83e4dceb93087410a33807ae34cfa3e760ef",
+      "source": "python/tft_simulator/search.py",
+      "source_sha256": "f18c70c4a6cfd6bd8d3619de300e7b6de83d8e64444f29befd0cd78df114376a"
+    },
+    {
+      "destination": "src/tft_ai/positioning_benchmark.py",
+      "git_blob": "e018072a46bfb4f1c784652e3c4654cd4d669750",
+      "source": "python/tft_simulator/positioning_benchmark.py",
+      "source_sha256": "328b2be5665ac47057960c5badb1a21235f326a361640b336e6828b93770621e"
+    },
+    {
+      "destination": "src/tft_ai/_positioning_report.py",
+      "git_blob": "4b3cefbc69ec5841777bdba6c329b94c8bafb2b5",
+      "source": "python/tft_simulator/_positioning_report.py",
+      "source_sha256": "5933cd5d875eefd9df20c44de128ea978600756ee0cb183ea8f1692e9e523265"
+    },
+    {
+      "destination": "src/tft_ai/minimal_policy.py",
+      "git_blob": "f16378be0efd5db912ddb36f37a120851d53499d",
+      "source": "python/tft_simulator/minimal_policy.py",
+      "source_sha256": "32c706261b830fdd162dd1d1b00c6df9daecf628d284e7935d69ca1ca88c722d"
+    },
+    {
+      "destination": "src/tft_ai/positioning_task.py",
+      "git_blob": "cc8853e5b1319999507f50ce2f54166c7d2fb647",
+      "source": "python/tft_simulator/positioning_task.py",
+      "source_sha256": "a51cda2f7ad0071394e0e024cf21b1e78330e152ea706d097806e2e5e5e2cc96"
+    },
+    {
+      "destination": "src/tft_ai/positioning_ppo.py",
+      "git_blob": "f60d1c4013af1c64203fc5d77f8c7401a16418af",
+      "source": "python/tft_simulator/positioning_ppo.py",
+      "source_sha256": "1a87f8cbe3aa3289666cf60e2386feae1d559ce507aacab3bac959e0f3fa8407"
+    },
+    {
+      "destination": "src/tft_ai/positioning_experiment.py",
+      "git_blob": "44a7838f0d15868144d8a72bdae03a743ea4d60c",
+      "source": "python/tft_simulator/positioning_experiment.py",
+      "source_sha256": "3af856abc8c7182767d1e6df9a3a1845e4e0549776d69dba7b16d8faf71e39f7"
+    },
+    {
+      "destination": "src/tft_ai/positioning_generalization.py",
+      "git_blob": "dfeb6cd6e086736c56968f5cb9fbbb47797bc49d",
+      "source": "python/tft_simulator/positioning_generalization.py",
+      "source_sha256": "583ced79b05715e9ef5c01713618ebe27a65c45f152fa2a1c45b4b70eb7cee52"
+    },
+    {
+      "destination": "tests/test_minimal_policy.py",
+      "git_blob": "c6d3bfd368e88770a8a1dc83860801043370a0fd",
+      "source": "tests/test_minimal_policy.py",
+      "source_sha256": "34f29672ca734b4f5097bead28c9b15bbd1a0bd480f95de720c118ccbc905832"
+    },
+    {
+      "destination": "tests/test_positioning_ppo.py",
+      "git_blob": "f88aae280cfc7bf01dd227cb1c6030a0972a81c2",
+      "source": "tests/test_positioning_ppo.py",
+      "source_sha256": "d7b6231951276e238288f9554fc8151059d001f2473483aa336e5c1f84fc8a79"
+    },
+    {
+      "destination": "tests/test_positioning_task.py",
+      "git_blob": "9cce52cb5db01e77a04bca15a81901c3cc13a6f0",
+      "source": "tests/test_positioning_task.py",
+      "source_sha256": "07e9591b62ea2fc50bf928990344671089ee1af74356efdd85844b9df7f9a024"
+    },
+    {
+      "destination": "tests/test_positioning_generalization.py",
+      "git_blob": "0b3b7483cc0165846463915c90a2fb5eb0a8b924",
+      "source": "tests/test_positioning_generalization.py",
+      "source_sha256": "860fb625615e1dc4b088b73e1a22bee558b5741808dd5fc45438d4e10fc48925"
+    },
+    {
+      "destination": "tests/test_positioning_generalization_corpus.py",
+      "git_blob": "fb75fb28b58929a2c85acebc435993c54475eb32",
+      "source": "tests/test_positioning_generalization_corpus.py",
+      "source_sha256": "33fe311b964b289ded8ee00e78c5c10a5c909ed5daaa14f02c7e7fafe955f010"
+    },
+    {
+      "destination": "tests/test_positioning_corpus.py",
+      "git_blob": "d059490aa36022d39a2ae3b6d0cb098ba4616a84",
+      "source": "tests/test_positioning_corpus.py",
+      "source_sha256": "0ddcbada877c5bd2628267f23553449c9c89edef7687f31653d63a1a968a53b7"
+    },
+    {
+      "destination": "tests/test_baseline_logic.py",
+      "git_blob": "9d1c937cc2adc48ad18e37ef221aba781dcd5701",
+      "source": "tests/test_baseline_logic.py",
+      "source_sha256": "68107b2d688038843f08a0cfc88585ae7920c5e5e3b82739ab74a5fbe3759740"
+    },
+    {
+      "destination": "tests/test_positioning_search.py",
+      "git_blob": "6d8b9dc559e09b0e6547ca6be41f4807bde63ec1",
+      "source": "tests/test_positioning_search.py",
+      "source_sha256": "8f64e58d689d4c48cd0c334eb54196a3c354b4b2c7de160d1604af14163d5d0f"
+    },
+    {
+      "destination": "tests/test_positioning_benchmark.py",
+      "git_blob": "7a52baaa192e3d83ba738e6bf8ed807b66ec8875",
+      "source": "tests/test_positioning_benchmark.py",
+      "source_sha256": "495a0d12f1bb2a19000d82232f2ec228725124c2db86775148b799b87d6f699a"
+    },
+    {
+      "destination": "src/tft_ai/corpus.py",
+      "git_blob": "a44dbb8f05aab31efc13ffbd2340f573955254b2",
+      "source": "tools/generate_positioning_corpus.py",
+      "source_sha256": "9757febd25190e52d99eab81de83afa03c3d4302480dc95e747a36aaf32b4ac2"
+    },
+    {
+      "destination": "src/tft_ai/generalization_corpus.py",
+      "git_blob": "acdb6a670dfb7b910c724bf3f1f62cba938b2112",
+      "source": "tools/generate_positioning_generalization.py",
+      "source_sha256": "94ef8eb2c385856dd9d8f0c724969768d1d23910cdf825fb8fdeb8fa0e2d5607"
+    },
+    {
+      "destination": "src/tft_ai/_synthetic_scenarios.py",
+      "disposition": "scenario-authoring fork; native test fixture remains native-owned",
+      "git_blob": "9fdbd2f69965cfddc59f5c66571fac2cee0546f9",
+      "source": "tests/set19_synthetic_scenarios.py",
+      "source_sha256": "8e33910acb12676290f2f3e672524cc35dc0fe445cea111dfcf453cccf44d82f"
+    },
+    {
+      "destination": "tests/test_native_search_integration.py",
+      "git_blob": "5cd6cf1bab4e99fc306e645e90d0ee66552019cb",
+      "selected_methods": [
+        "test_native_search_and_held_out_benchmark_replay",
+        "test_native_beam_and_greedy_comparison_replays_coordinated_candidates"
+      ],
+      "source": "tests/test_python_set19_positioning.py",
+      "source_sha256": "865b427152ebcfd32e1bff252e78c9ed2e1d0df820b5b9a67ed5c33f6e2282dc"
+    },
+    {
+      "destination": "tests/legacy/baseline_evaluation.py",
+      "disposition": "historical Set18 contract retained; explicitly qualified legacy runtime required",
+      "git_blob": "bfa7a325955855c2068d520eae28524dfcda704f",
+      "source": "tests/test_python_baseline_evaluation.py",
+      "source_sha256": "e77c2564f8d0db467a699a095c8815231c9fcfe3962a1eee81d5e198d1d606f9"
+    },
+    {
+      "destination": "docs/positioning_search.md",
+      "git_blob": "65c9a89ba66c8d77bba2679d26f0ea18f5a13d9f",
+      "source": "docs/positioning_search.md",
+      "source_sha256": "201aaa56a676182efb95a58a0864306c2c60a958925fc9643c6976f1c612773a"
+    }
+  ],
+  "pull_request": 1020,
+  "repository": "https://github.com/VictorGTheCoder/TFT-Simulator",
+  "revision": "93b29e3cd2fe2d220e7675eee929ce6df79871e5"
+}

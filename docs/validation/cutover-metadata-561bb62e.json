@@ -1,0 +1,33 @@
+{
+  "configuration": "passed",
+  "missing_python_test_sources": [],
+  "native_targets_built": 0,
+  "removed_ai_tests_absent": true,
+  "retained": {
+    "PythonSet19PositioningBindings": {
+      "ENVIRONMENT": [
+        "PYTHONPATH=/mnt/wd4tb/tft-ai-20261219/cutover-metadata/python",
+        "TFT_DATA_DIR=/home/bobby/projects/tft-ai-cutover-20261219/data"
+      ],
+      "LABELS": [
+        "data",
+        "python",
+        "rl",
+        "simulation"
+      ],
+      "TIMEOUT": 180,
+      "WORKING_DIRECTORY": "/home/bobby/projects/tft-ai-cutover-20261219"
+    },
+    "PythonTrajectoryContractTests": {
+      "LABELS": [
+        "python",
+        "rl"
+      ],
+      "TIMEOUT": 120,
+      "WORKING_DIRECTORY": "/mnt/wd4tb/tft-ai-20261219/cutover-metadata"
+    }
+  },
+  "seconds": 7.964012244716287,
+  "source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "test_count": 465
+}

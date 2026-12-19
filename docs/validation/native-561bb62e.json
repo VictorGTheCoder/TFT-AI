@@ -1,0 +1,42 @@
+{
+  "ai_module_sha256": {
+    "__init__.py": "3a14d56f4c004b00f5851fe49abd13430ee6e3cf18464befcccc4bb76487848f",
+    "_positioning_report.py": "ea5b17397e2ea0562ec5cae9fe0c12ba731aa41844926e10ecdc25db7aa130e9",
+    "_synthetic_scenarios.py": "ef2247d6108bf48380ac7efdb16d4c6a86348357dae04ecf83ca5ab2eb78fc9d",
+    "corpus.py": "b7a82887662ba7291c637232c65b6c035102dc08c26c96dc52c47336bd22ddfe",
+    "evaluation.py": "70132ad0125160631956dba489275264321afefd54d1508edd8a13346b625100",
+    "generalization_corpus.py": "7eb4d700fe8b264cff8364b91f9210a290da499f8f8b9ab6089d7a9c66b06eea",
+    "minimal_policy.py": "22de6cab1a8e02121e52ea66538028bfb8a78969aee73466de82a09ab6804f02",
+    "native_api.py": "ae462618c9e52197fcdb847c5a710ad8dcadd9adf4f66a0b284af5ab4093af9f",
+    "policies.py": "4f3a6491c4b7a3f6f5f534c7226d290c0db35c1ef984632b98126d0558ec5f25",
+    "positioning_benchmark.py": "5bf09a4afd5414d27bc9f26e466547036c2ed0b8ef91dd5fcbf4524f9afe2a0a",
+    "positioning_experiment.py": "80b04f58397c424b15c5d10a0442aef7f22812e41f26c8c845d1ba5a07a9fae9",
+    "positioning_generalization.py": "3b5411f48d1d578875ce9c1814abc43347c663d53bf3e9f7e5e1573e431f7378",
+    "positioning_ppo.py": "1a87f8cbe3aa3289666cf60e2386feae1d559ce507aacab3bac959e0f3fa8407",
+    "positioning_task.py": "b5f1a708f071d83d021a1ece91ad0f850aeddd29205b103b6655eaf0d0bf94c8",
+    "runtime.py": "e21c8b77b68ab4f0fa39a684fbf8b3a909bc8073ebf5e305bd1836a3965add2c",
+    "search.py": "c745e656fa10f922abb0c37d56a266f58029b16611f8613afc323466f744e231"
+  },
+  "ai_package": "/home/bobby/projects/tft-ai-20261219/.venv/lib/python3.12/site-packages/tft_ai/__init__.py",
+  "ai_version": "0.1.0.dev1",
+  "ai_wheel_sha256": "a5e17b1026a498a1d780481ce5fe3a5bad82445c83b4159745646ec66a3fb726",
+  "build_tools_visible": [],
+  "contract_tests_sha256": {
+    "tests/test_native_search_integration.py": "dfd0b3ce011fb76f13e4553a524a987f22be673ba3fb04dc1a30c9c5462eb253",
+    "tests/test_positioning_generalization.py": "73cce66cfdab6211b88900e573a1748e42a58b3c683f02f9d338d28510617951",
+    "tests/test_positioning_task.py": "381bc2e578143cbc882f980c6fbaf41a5aa4518879cd485a3e3be310735ba871",
+    "tools/native_smoke.py": "be51e15ad2c49e5af2ac47ee3a968b81ad188277ec4d9794aea8921c9de0365a"
+  },
+  "data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "engine_lock_sha256": "496cdd8c973ec0adb37a5f66bfd634fbe7c4d6b5f53d08f313e0de4649419344",
+  "native_build_performed": false,
+  "native_extension": "/home/bobby/projects/tft-ai-20261219/.venv/lib/python3.12/site-packages/tft_simulator/_native.cpython-312-x86_64-linux-gnu.so",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_tests": 6,
+  "qualification": "locally-validated-development-candidate",
+  "root": "/home/bobby/projects/tft-ai-20261219/.venv/lib/python3.12/site-packages/tft_simulator",
+  "skipped": 0,
+  "source_only": false,
+  "source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "torch": "2.10.0+cpu"
+}

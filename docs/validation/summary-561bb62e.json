@@ -1,0 +1,68 @@
+{
+  "ai_version": "0.1.0.dev1",
+  "ai_wheel_sha256": "a5e17b1026a498a1d780481ce5fe3a5bad82445c83b4159745646ec66a3fb726",
+  "date": "2026-12-19",
+  "host_load_note": "Other catalog-boundary C++ compilation was active elsewhere on the host during the final native gate; timings are observations, not controlled benchmarks.",
+  "hosted_ci": "not executed at the time of this local receipt",
+  "install": [
+    {
+      "exit_code": 0,
+      "seconds": 5.785,
+      "step": "native-561-install"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 1.834,
+      "step": "ai-561-normalized-wheel"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 1.082,
+      "step": "ai-561-normalized-install"
+    }
+  ],
+  "installed_native": {
+    "build_tools_visible": [],
+    "native_build_performed": false,
+    "skipped": 0,
+    "tests": 6,
+    "training": {
+      "demonstration_combats": 2,
+      "native_integration": "passed",
+      "on_policy_combats": 2,
+      "ppo_optimizer_steps": 3,
+      "preparation_combats": 8,
+      "training_cases": 2
+    },
+    "unittest_seconds": 128.069,
+    "unrelated_cwd": true,
+    "wheel_installed": true
+  },
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "qualification": "locally-validated-development-candidate",
+  "raw_logs_sha256": {
+    "native-561-normalized.log": "90dbe13d72d701ab7df5f1357a3fa4369a929f201afcd23c5b3600e9ab007230",
+    "unit-561-normalized.log": "50737fcb1f2dc605546630962113bfcca7b7f6d45c24ba0c18c8eb7e073762b0"
+  },
+  "release_download": "not exercised at the time of this local receipt",
+  "source_matches_installed": true,
+  "source_unit": {
+    "native_cases_deselected": 6,
+    "native_extension_loaded": false,
+    "passed": 140,
+    "pytest_seconds": 25.89,
+    "subtests_passed": 131
+  },
+  "tests": [
+    {
+      "exit_code": 0,
+      "seconds": 27.25,
+      "step": "unit-561-normalized"
+    },
+    {
+      "exit_code": 0,
+      "seconds": 178.319,
+      "step": "native-561-normalized"
+    }
+  ]
+}

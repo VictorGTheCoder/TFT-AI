@@ -1,0 +1,75 @@
+{
+  "artifact": {
+    "artifact_name": "native-python-561bb62ebe63ba2badf4dbafeacce57a0f472251-cp312-linux-x86_64",
+    "build_info": {
+      "api_version": 1,
+      "build_type": "Release",
+      "capabilities": {
+        "full_game": true,
+        "rl": true,
+        "set18": false
+      },
+      "compiler": {
+        "id": "GNU",
+        "version": "15.2.0"
+      },
+      "python": {
+        "soabi": "cpython-312-x86_64-linux-gnu",
+        "version": "3.12.14"
+      },
+      "schema": "tft.native.build.v1",
+      "source_dirty": false,
+      "source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251"
+    },
+    "environment": {
+      "cache_tag": "cpython-312",
+      "implementation": "cpython",
+      "libc": [
+        "glibc",
+        "2.43"
+      ],
+      "machine": "x86_64",
+      "os_release": {
+        "ID": "ubuntu",
+        "VERSION_ID": "26.04"
+      },
+      "platform": "linux",
+      "python": "3.12",
+      "soabi": "cpython-312-x86_64-linux-gnu"
+    },
+    "executable": {
+      "filename": "TFTSimulator",
+      "sha256": "000e7ef0c3a67aca75e460304dfe6d25bbbe82fb234dfbb3e81f68063e36c354"
+    },
+    "native_inputs_sha256": "7d37e02a6d2de30323a54919db8fb73e6e654e809f2f8a554aaa383c1f3f7447",
+    "schema": "tft.native.python.artifact.v1",
+    "source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+    "wheel": {
+      "data_file_count": 1262,
+      "data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+      "filename": "tft_simulator_native-0.1.0-cp312-cp312-linux_x86_64.whl",
+      "native_member": "tft_simulator/_native.cpython-312-x86_64-linux-gnu.so",
+      "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+      "sha256": "e28284992623fe7d83b6b162ef9d5514ca92a6e3e810d07c750500bddb3569e4"
+    }
+  },
+  "distribution": "tft-simulator-native",
+  "manifest_sha256": "4b681deedfc9979e5dac22023b3848124b07702028feee07d77e5f76dd5f6bc0",
+  "python_files": {
+    "tft_simulator/__init__.py": "16aef7c7aabb13f358a59e5a6d36d693b77404cce959cc60fb69b90b0598402c",
+    "tft_simulator/benchmark.py": "735c2316d9aa3b86c526dd51ffb7f1d1fe0052a3e3f28b647a2612da3cfc0b98",
+    "tft_simulator/parallel.py": "339a8ec70241a7a2e837d424a8bc03b6787af1e365537d5409f87165dc7d8c14",
+    "tft_simulator/trajectory.py": "ba4f9146d5116d85cfd22af2ede9a14bfa31d37db3b2ce5d5ef52aa16f0e94b6",
+    "tft_simulator/vector_benchmark.py": "72f2d5cdf45eb524677f2dd1ef1be0ae44bfd78c284fe6631f4e487177dbe93d"
+  },
+  "python_runtime": "3.12.14",
+  "qualification": "locally-validated-development-candidate",
+  "qualification_note": "Clean coordinated AI extraction cutover, based on simulator PR #1020 and #1021; locally built and validated, not an artifact produced by a successful staging CI run.",
+  "release": {
+    "prerelease": true,
+    "repository": "VictorGTheCoder/TFT-AI",
+    "tag": "native-561bb62e-dev.1"
+  },
+  "schema": "tft.ai.engine-lock.v1",
+  "version": "0.1.0"
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tft-ai"
+version = "0.1.0.dev1"
+description = "TFT positioning research against an explicitly pinned native simulator"
+requires-python = ">=3.12,<3.13"
+dependencies = ["tft-simulator-native==0.1.0"]
+
+[project.optional-dependencies]
+train = ["torch==2.10.0"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+tft-ai-evaluate = "tft_ai.evaluation:main"
+tft-ai-positioning = "tft_ai.positioning_benchmark:main"
+tft-ai-experiment = "tft_ai.positioning_experiment:main"
+tft-ai-generalization = "tft_ai.positioning_generalization:main"
+tft-ai-corpus = "tft_ai.corpus:main"
+tft-ai-generalization-corpus = "tft_ai.generalization_corpus:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tft_ai = ["engine-lock.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["native: requires the exact installed native runtime and generated fixtures"]

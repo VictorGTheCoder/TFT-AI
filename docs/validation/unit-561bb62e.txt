@@ -1,0 +1,21 @@
+............................................................................ [ 54%]
+...................................... [ 81%]
+..........................                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:283
+  /home/bobby/projects/tft-ai-20261219/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:283: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 10 durations =============================
+2.43s call     tests/test_positioning_benchmark.py::BenchmarkTests::test_cli_restores_stdout_in_child_process_on_success_and_failure
+2.31s call     tests/test_minimal_policy.py::MinimalPolicyTests::test_training_checkpoint
+1.89s setup    tests/test_baseline_logic.py::test_random_policy_uses_only_canonical_legal_actions_and_replays
+1.82s call     tests/test_positioning_corpus.py::PositioningCorpusTests::test_published_corpus_cannot_be_overwritten
+1.33s call     tests/test_positioning_ppo.py::PositioningPPOTests::test_ppo_increases_rewarded_action_probability
+1.10s call     tests/test_positioning_corpus.py::PositioningCorpusTests::test_resource_change_after_its_initial_read_is_rejected
+1.09s call     tests/test_positioning_corpus.py::PositioningCorpusTests::test_generation_is_repeatable_and_has_independent_mutable_outputs
+1.05s call     tests/test_positioning_corpus.py::PositioningCorpusTests::test_publication_hashes_match_exact_written_bytes
+0.81s call     tests/test_positioning_corpus.py::PositioningCorpusTests::test_missing_or_duplicate_mechanic_enrollment_is_rejected
+0.68s call     tests/test_positioning_corpus.py::PositioningCorpusTests::test_manifest_change_during_fresh_construction_is_rejected
+140 passed, 6 deselected, 1 warning, 131 subtests passed in 25.89s
