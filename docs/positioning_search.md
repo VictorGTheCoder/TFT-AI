@@ -656,6 +656,8 @@ trait context is generated using the existing source-pinned fixture author;
 unsupported augment-layer owners remain excluded. Every matchup is admitted
 by the native facade, and both sides remain inside their declared fold.
 The pool manifest and deterministic schedule replace thousands of JSON files.
+Use repeatable `--exclude-pool /path/to/previous/pool.json` arguments to exclude
+all rosters from earlier constructive experiments, including smoke pools.
 
 The constructive model omits A's initial coordinates. Its 128-wide four-layer
 entity encoder represents allies and enemies, with public role and range.

@@ -148,3 +148,14 @@ def test_native_seed_collision_reallocation_before_combat():
     a=allocator.admit(Executor(),specs,True)
     assert [r["native_seed"] for r in a]==[42,43]
     assert a==allocator.admit(Executor(),specs,True)
+
+
+def test_previous_pool_excluded_in_full(tmp_path):
+    import json
+    previous=make_pool(194,36,9,9)
+    path=tmp_path/"pool.json"
+    path.write_text(json.dumps(previous))
+    fresh=make_pool(194,36,9,9,exclude_pools=[path])
+    keys=lambda p:{tuple(sorted(r["champions"])) for r in p["rosters"]}
+    assert not keys(previous)&keys(fresh)
+    assert len(fresh["excluded_pool_sha256"])==1

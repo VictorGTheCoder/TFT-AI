@@ -33,7 +33,7 @@ def sources():
 
 
 def make_pool(seed, train_rosters=2000, validation_rosters=200, test_rosters=200,
-              exclude_corpora=()):
+              exclude_corpora=(), exclude_pools=()):
     root,base,champions,excluded,resources=sources()
     forbidden=set()
     hashes=[]
@@ -41,12 +41,19 @@ def make_pool(seed, train_rosters=2000, validation_rosters=200, test_rosters=200
         previous,_=load_corpus(directory)
         forbidden.update(roster_key(r["champions"]) for r in previous["rosters"])
         hashes.append(_sha256((Path(directory)/"corpus.json").read_bytes()))
+    pool_hashes=[]
+    for path in exclude_pools:
+        raw=Path(path).read_bytes()
+        previous=json.loads(raw)
+        validate_pool(previous,champions,base,resources)
+        forbidden.update(roster_key(r["champions"]) for r in previous["rosters"])
+        pool_hashes.append(_sha256(raw))
     counts=dict(train=train_rosters,validation=validation_rosters,test=test_rosters)
     rosters=partition_rosters(champions,counts,seed,forbidden)
     pool={"schema":SCHEMA,"seed":seed,"ruleset":base["ruleset"],
           "bundleSha256":base["bundleSha256"],"sourceResources":resources,
           "excluded_champions":excluded,"champions":sorted(champions),
-          "excluded_corpus_sha256":hashes,"excluded_rosters":[list(k) for k in sorted(forbidden)],
+          "excluded_corpus_sha256":hashes,"excluded_pool_sha256":pool_hashes,"excluded_rosters":[list(k) for k in sorted(forbidden)],
           "counts":counts,"rosters":rosters,
           "scope":"Unique 3-5-unit rosters, cost 1/2, stars 1/2, no equipment/augments; dynamic same-size matchups within split"}
     validate_pool(pool,champions,base,resources)

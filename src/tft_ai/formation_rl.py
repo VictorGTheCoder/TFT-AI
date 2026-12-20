@@ -387,6 +387,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--exclude-corpus",type=Path,action="append",default=[])
+    p.add_argument("--exclude-pool",type=Path,action="append",default=[])
     p.add_argument("--device",choices=("cpu","cuda"),default="cuda")
     p.add_argument("--allow-provisional-numeric",action="store_true")
     for name,default in (("pool-seed",2026122001),("seed",2026122002),("train-rosters",2000),
@@ -395,7 +396,7 @@ def main():
         p.add_argument("--"+name,type=int,default=default)
     args=vars(p.parse_args())
     pool=make_pool(args.pop("pool_seed"),args.pop("train_rosters"),args.pop("validation_rosters"),
-                   args.pop("test_rosters"),args.pop("exclude_corpus"))
+                   args.pop("test_rosters"),args.pop("exclude_corpus"),args.pop("exclude_pool"))
     args["consent"]=args.pop("allow_provisional_numeric")
     run_experiment(pool,args.pop("out"),**args)
 
