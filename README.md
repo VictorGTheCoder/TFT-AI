@@ -92,7 +92,7 @@ cd /tmp
 /absolute/path/to/TFT-AI/.venv/bin/python -I /absolute/path/to/TFT-AI/tools/native_smoke.py --expected-prefix /absolute/path/to/TFT-AI/.venv
 ```
 
-That gate requires six real integration tests, zero skips, native consent
+That gate requires seven real integration tests, zero skips, native consent
 admission, supplied Set 19 board reset/move/swap/replay, two spawned workers,
 eight preparation combats, two demonstration combats, two on-policy combats,
 and an actual finite PPO optimizer update. The runtime CI container additionally

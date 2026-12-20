@@ -642,3 +642,64 @@ no items/augments. Expanding it, testing multiple model seeds, comparing with
 stronger search, and establishing live-game fidelity are separate work.
 These architectures are not evidence of improved playing strength until
 held-out evaluation actually runs.
+
+## Direct formation reinforcement learning (TFT-AI #4)
+
+This follow-up keeps the completed four-way ablation immutable. A fresh
+compact roster pool excludes the complete composition keys of the previous
+corpora. Default splits are 2,000/200/200 train/validation/test rosters.
+Matchups are generated on demand with a balanced shuffled A-roster schedule,
+same-size opponents with nearby source costs, independent star assignments
+with equal upgrade counts, and structured/random opponent placements.
+Validation/test each use two opponent layouts per A roster. The complete
+trait context is generated using the existing source-pinned fixture author;
+unsupported augment-layer owners remain excluded. Every matchup is admitted
+by the native facade, and both sides remain inside their declared fold.
+The pool manifest and deterministic schedule replace thousands of JSON files.
+
+The constructive model omits A's initial coordinates. Its 128-wide four-layer
+entity encoder represents allies and enemies, with public role and range.
+The autoregressive pointer decoder chooses a distinct native-mask-derived hex
+for each owned unit, conditioning on previous assignments via a recurrent
+summary. It samples all K formations for each of B matchups together on the
+requested device. Each complete assignment is realized through native-legal
+moves/swaps and verified before exactly one native combat. No teacher search
+or imitation targets are generated.
+
+The group-reinforce algorithm uses one update per batch with a leave-one-out
+reward baseline within each matchup. Pure PPO treats the complete formation
+as one composite action (sum of conditional log probabilities) with a critic,
+clipped joint probability ratio and at most three update epochs. Both start
+from the same fresh random initialization and use identical matchup schedules
+and native combat budgets. Every group uses a common combat root for all
+formations; seed collisions across different groups are resolved before
+combat, never using outcomes. Groups with uniform rewards provide no
+relative-policy-gradient signal. We record their fraction and phase timings.
+
+```bash
+python -m tft_ai.formation_rl \
+  --exclude-corpus /path/to/first/corpus \
+  --exclude-corpus /path/to/ablation/corpus \
+  --out /path/to/new-run --device cuda --workers 4 \
+  --train-rosters 2000 --validation-rosters 200 --test-rosters 200 \
+  --groups-per-update 16 --candidates 8 --updates 128 --eval-every 32 \
+  --allow-provisional-numeric
+```
+
+This is a 16,384-training-combat pilot per algorithm, not the planned
+100,000-combat scale experiment. Each algorithm covers all 2,000 A rosters
+before the second training cycle. The native engine still executes on CPU;
+only inference and optimizer updates are GPU-batched. Each group is dispatched
+to a CPU worker, using the existing native facade, with no duplicated combat
+logic. A future compact native batch API and full device combat are separate
+simulator milestones. GPU simulator work is tracked by TFT-Simulator #1036.
+
+The runner records validation baselines, initial and periodic checkpoints,
+all training layouts/outcomes, per-group seed/input receipts and phase timings.
+It selects by validation macro-roster score only and freezes selection before
+test admissions or combats. It tests only the selected model against the
+authored and random baselines, with matching combat roots. A fresh test pool
+is required after using these outcomes to design another experiment. The
+run is not an exact optimizer-state resume implementation. Single-seed
+results on small, low-cost boards do not establish real-game fidelity or
+generalization to items, augments, larger boards or unseen champions.

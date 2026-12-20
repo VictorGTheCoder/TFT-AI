@@ -73,14 +73,16 @@ def main():
         fixed = load_test(source / "tests/test_positioning_task.py", "_ai_native_fixed_tests")
         general = load_test(source / "tests/test_positioning_generalization.py", "_ai_native_general_tests")
         search = load_test(source / "tests/test_native_search_integration.py", "_ai_native_search_tests")
+        formation = load_test(source / "tests/test_formation_native.py", "_ai_native_formation_tests")
         suite = unittest.TestSuite((
             unittest.defaultTestLoader.loadTestsFromTestCase(fixed.NativeFixedMatchupTests),
             unittest.defaultTestLoader.loadTestsFromTestCase(general.NativeGeneralizationWorkersTests),
             unittest.defaultTestLoader.loadTestsFromTestCase(search.NativeSearchIntegrationTests),
+            unittest.defaultTestLoader.loadTestsFromTestCase(formation.NativeConstructiveFormationTests),
         ))
         result = unittest.TextTestRunner(verbosity=2).run(suite)
-        if not result.wasSuccessful() or result.testsRun != 6 or result.skipped:
-            raise RuntimeError("required native integration did not execute all six tests successfully")
+        if not result.wasSuccessful() or result.testsRun != 7 or result.skipped:
+            raise RuntimeError("required native integration did not execute all seven tests successfully")
     ai_root = Path(tft_ai.__file__).resolve().parent
     distribution = importlib.metadata.distribution("tft-ai")
     direct = json.loads(distribution.read_text("direct_url.json") or "{}")
@@ -96,6 +98,7 @@ def main():
                                               for name in ("tests/test_positioning_task.py",
                                                            "tests/test_positioning_generalization.py",
                                                            "tests/test_native_search_integration.py",
+                                                           "tests/test_formation_native.py",
                                                            "tools/native_smoke.py")},
                     "native_extension": str(Path(package._native.__file__).resolve()),
                     "torch": torch.__version__, "native_tests": result.testsRun,
