@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from collections import OrderedDict
 from concurrent.futures import ProcessPoolExecutor
+from copy import deepcopy
 import hashlib
 import json
 import multiprocessing
@@ -21,7 +22,8 @@ import time
 from .formation_pool import make_pool, MatchupFactory
 from .formation_policy import FormationPolicy, encode_formation, decode_layout, reinforce_loss
 from .positioning_generalization import aggregate, _brief, seed_for, identity
-from .positioning_task import FixedMatchup, layout, layout_hash, write_json
+from .positioning_task import FixedMatchup, layout, layout_hash, roster, write_json
+from .formation_batch import MODES, admission_receipt, evaluate_group, require_batch_api
 from .positioning_transformer import catalog_semantics
 from .native_api import state_hash
 
@@ -29,23 +31,25 @@ SCHEMA = "tft.constructive-rl.v1"
 ALGORITHMS = ("group-reinforce", "ppo")
 _FACTORY = None
 _TASK_CACHE = OrderedDict()
+_COMBAT_MODE = "individual"
 
 
 def implementation():
     result = identity()
-    for name in ("formation_pool.py","formation_policy.py","formation_rl.py"):
+    for name in ("formation_pool.py","formation_policy.py","formation_rl.py","formation_batch.py"):
         result["files_sha256"][name]=hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
     return result
 
 
-def _init_worker(pool):
+def _init_worker(pool, combat_mode="individual"):
     # Keep the native diagnostics on stderr, but not the repetitive startup
     # banner. These workers never load policy weights or use CUDA.
     fd=os.open(os.devnull,os.O_WRONLY)
     os.dup2(fd,1)
     os.close(fd)
-    global _FACTORY
+    global _FACTORY, _COMBAT_MODE
     _FACTORY=MatchupFactory(pool)
+    _COMBAT_MODE=combat_mode
 
 
 def _task(spec,root,consent):
@@ -63,38 +67,69 @@ def _task(spec,root,consent):
 def _admit(job):
     spec,root,consent=job
     task,scenario_sha=_task(spec,root,consent)
-    task.reset(root)
+    initial=task.reset(root)
     obs,mask=task.policy_inputs()
-    return {"spec":spec,"root":root,"native_seed":task.seed_mapping[root],
-            "scenario_sha256":scenario_sha,"runtime_sha256":state_hash(task.runtime),
-            "fixed_sha256":task.fixed,"encoded":encode_formation(obs,mask),
-            "authored":task.original_layout}
+    admitted={"spec":spec,"root":root,"native_seed":task.seed_mapping[root],
+              "scenario_sha256":scenario_sha,"runtime_sha256":state_hash(task.runtime),
+              "fixed_sha256":task.fixed,"encoded":encode_formation(obs,mask),
+              "authored":task.original_layout}
+    if _COMBAT_MODE=="native-batch":
+        admitted["native_batch"]=admission_receipt(task,roster(initial))
+    return admitted
 
 
 def _simulate(job):
-    admitted,layouts,consent=job
+    admitted,layouts,consent,mode,collect_timings=job
+    started=time.monotonic()
     spec,root=admitted["spec"],admitted["root"]
     task,scenario_sha=_task(spec,root,consent)
     if (scenario_sha!=admitted["scenario_sha256"] or state_hash(task.runtime)!=admitted["runtime_sha256"]
             or task.fixed!=admitted["fixed_sha256"]):
         raise RuntimeError("native matchup identity changed between admission and combat")
-    records=[]
-    for target in layouts:
-        task.reset(root)
-        if task.seed_mapping[root]!=admitted["native_seed"]:
-            raise RuntimeError("native seed changed after allocation")
-        moves=task.place(target)
-        if layout_hash(layout(task.env.observe(1)))!=layout_hash(target):
-            raise RuntimeError("native placement did not reproduce complete formation")
-        record=task.finish(root)
+    prepared=time.monotonic()
+    if mode=="native-batch":
+        records,diagnostics=evaluate_group(task,admitted,layouts,consent,collect_timings)
+    elif mode=="individual":
+        records=[]
+        seconds=dict(reset=0.0,placement=0.0,terminal=0.0,receipt_validation=0.0)
+        for target in layouts:
+            before=time.monotonic()
+            task.reset(root)
+            if task.seed_mapping[root]!=admitted["native_seed"]:
+                raise RuntimeError("native seed changed after allocation")
+            reset=time.monotonic()
+            moves=task.place(target)
+            if layout_hash(layout(task.env.observe(1)))!=layout_hash(target):
+                raise RuntimeError("native placement did not reproduce complete formation")
+            # Only the matched diagnostic harness needs this additional replay
+            # transfer and native digest; ordinary pilot transport is unchanged.
+            replay=task.env.scenario if collect_timings and "native_batch" in admitted else None
+            placed=time.monotonic()
+            record=task.finish(root)
+            finished=time.monotonic()
+            record["moves"]=moves
+            if replay is not None:
+                record.update(native_replay_sha256=require_batch_api().PositioningEnvironment.formation_digest(replay),
+                              combat_backend="cpu",combat_mode=mode)
+            seconds["reset"]+=reset-before
+            seconds["placement"]+=placed-reset
+            seconds["terminal"]+=finished-placed
+            seconds["receipt_validation"]+=time.monotonic()-finished
+            records.append(record)
+        diagnostics={"seconds":seconds,"calls":{"combats":len(layouts),"reset":len(layouts)}} if collect_timings else None
+    else:
+        raise ValueError("unknown formation combat mode")
+    for record,target in zip(records,layouts):
         record.update(case_id=spec["id"],own_roster=spec["own_roster"],
                       opponent_roster=spec["opponent_roster"],variant=spec["variant"],
                       team_size=admitted["encoded"]["own_count"],index=spec["index"],
                       start_layout_hash=layout_hash(admitted["authored"]),final_layout=target,
-                      moves=moves,forced_pass=False,repeated_states=0,
+                      forced_pass=False,repeated_states=0,
                       scenario_sha256=scenario_sha,runtime_sha256=admitted["runtime_sha256"])
-        records.append(record)
-    return records
+    if diagnostics is not None:
+        diagnostics.update(schema="tft.formation_worker_diagnostics.v1",kind="diagnostic",mode=mode)
+        diagnostics["seconds"].update(task_preparation=prepared-started,worker_total=time.monotonic()-started)
+    return {"records":records,"diagnostics":diagnostics}
 
 
 class RootAllocator:
@@ -129,6 +164,8 @@ class RootAllocator:
                 root,native=a["root"],a["native_seed"]
                 previous=self.groups.get(gid)
                 receipt={k:a[k] for k in ("root","native_seed","scenario_sha256","runtime_sha256","fixed_sha256")}
+                if "native_batch" in a:
+                    receipt["native_batch"]=deepcopy(a["native_batch"])
                 if previous is not None:
                     if previous!=receipt:
                         raise RuntimeError("replayed group does not match seed/input receipt")
@@ -147,14 +184,33 @@ class RootAllocator:
         return [accepted[s["id"]] for s in specs]
 
 
-def run_combats(executor,admitted,layouts,consent):
+def run_combats(executor,admitted,layouts,consent,*,combat_mode="individual",diagnostics=None):
+    if combat_mode not in MODES:
+        raise ValueError("unknown formation combat mode")
     if len(admitted)!=len(layouts) or not admitted or any(not group for group in layouts):
         raise ValueError("one nonempty candidate list per admitted matchup")
-    results=list(executor.map(_simulate,[(a,l,consent) for a,l in zip(admitted,layouts)]))
+    responses=list(executor.map(_simulate,[(a,l,consent,combat_mode,diagnostics is not None)
+                                         for a,l in zip(admitted,layouts)]))
+    if len(responses)!=len(admitted):
+        raise RuntimeError("incomplete worker group responses")
+    results=[row["records"] for row in responses]
     for a,group,expected in zip(admitted,results,layouts):
         if len(group)!=len(expected) or any(r["seed"]!=a["root"] or r["native_seed"]!=a["native_seed"] for r in group):
             raise RuntimeError("incomplete or mismatched group outcomes")
+    if diagnostics is not None:
+        diagnostics.extend(row["diagnostics"] for row in responses)
     return results
+
+
+def diagnostic_summary(groups):
+    """Accumulated worker CPU-wall phases; parallel sums are not learner latency."""
+    result={"kind":"diagnostic","groups":len(groups),"worker_seconds_sum":{},"native_seconds_sum":{}}
+    for group in groups:
+        for source,destination in ((group["seconds"],result["worker_seconds_sum"]),
+                                   (group.get("native",{}).get("seconds",{}),result["native_seconds_sum"])):
+            for name,seconds in source.items():
+                destination[name]=destination.get(name,0.0)+seconds
+    return result
 
 
 def _layouts(admitted,choices):
@@ -172,15 +228,15 @@ def _flatten(groups):
     return [r for g in groups for r in g]
 
 
-def baselines(executor,admitted,seed,consent):
+def baselines(executor,admitted,seed,consent,combat_mode="individual"):
     result={}
     for method,layouts in (("randomized_start",[[_random_layout(a,seed)] for a in admitted]),
                            ("authored",[[a["authored"]] for a in admitted])):
-        result[method]=_flatten(run_combats(executor,admitted,layouts,consent))
+        result[method]=_flatten(run_combats(executor,admitted,layouts,consent,combat_mode=combat_mode))
     return result
 
 
-def evaluate_model(executor,model,admitted,consent,batch_size=128):
+def evaluate_model(executor,model,admitted,consent,batch_size=128,*,combat_mode="individual"):
     import torch
     result=[]
     model.eval()
@@ -188,7 +244,7 @@ def evaluate_model(executor,model,admitted,consent,batch_size=128):
         group=admitted[start:start+batch_size]
         with torch.no_grad():
             choices,*_=model(model.tensorize([a["encoded"] for a in group]),greedy=True)
-        result.extend(_flatten(run_combats(executor,group,_layouts(group,choices.cpu().tolist()),consent)))
+        result.extend(_flatten(run_combats(executor,group,_layouts(group,choices.cpu().tolist()),consent,combat_mode=combat_mode)))
     return result
 
 
@@ -237,8 +293,8 @@ def _report(records,reference):
     return aggregate(records,reference)
 
 
-def _checkpoint(executor,model,validation,reference,out,stage,consent,plan_hash):
-    records=evaluate_model(executor,model,validation,consent)
+def _checkpoint(executor,model,validation,reference,out,stage,consent,plan_hash,combat_mode="individual"):
+    records=evaluate_model(executor,model,validation,consent,combat_mode=combat_mode)
     report=_report(records,reference)
     model.save(out/(stage+".pt"),{"stage":stage,"plan_sha256":plan_hash})
     write_json(out/(stage+"-validation.json"),{"summary":report,"records":records})
@@ -248,10 +304,14 @@ def _checkpoint(executor,model,validation,reference,out,stage,consent,plan_hash)
 
 def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026122002,
                    updates=128,groups_per_update=16,candidates=8,eval_every=32,
-                   model_config=None):
+                   model_config=None,combat_mode="individual",phase_diagnostics=False):
     import torch
     if not consent:
         raise ValueError("explicit provisional numeric consent required")
+    if combat_mode not in MODES or type(phase_diagnostics) is not bool:
+        raise ValueError("invalid combat mode or phase diagnostic selection")
+    if combat_mode=="native-batch":
+        require_batch_api()
     if device not in ("cpu","cuda") or (device=="cuda" and not torch.cuda.is_available()):
         raise RuntimeError("requested training device unavailable")
     if any(type(v) is not int or v<1 for v in (workers,updates,groups_per_update,eval_every)) or workers>4 or type(candidates) is not int or not 2<=candidates<=32:
@@ -269,6 +329,8 @@ def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026
           "seed":seed,"device":device,"torch":str(torch.__version__),"model_config":cfg,
           "algorithms":list(ALGORITHMS),"workers":workers,"updates":updates,
           "groups_per_update":groups_per_update,"candidates":candidates,"eval_every":eval_every,
+          "combat_mode":combat_mode,"phase_diagnostics":phase_diagnostics,
+          "timing_scope":"learner wall phases; optional worker/native sums overlap and are diagnostic, not throughput",
           "training_combats_per_algorithm":updates*groups_per_update*candidates,
           "reward":"native win +1, draw 0, loss -1; common root per matchup",
           "optimizer":{"kind":"Adam","lr":.0001,"entropy_coef":.001,"max_grad_norm":.5},
@@ -284,10 +346,10 @@ def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026
     val_specs=[factory.spec("validation",i) for i in range(2*pool["counts"]["validation"])]
     started=time.monotonic()
     with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context("spawn"),
-                             initializer=_init_worker,initargs=(pool,)) as executor:
+                             initializer=_init_worker,initargs=(pool,combat_mode)) as executor:
         print(json.dumps({"stage":"validation_admission","groups":len(val_specs)}),flush=True)
         validation=allocator.admit(executor,val_specs,consent)
-        ref=baselines(executor,validation,seed,consent)
+        ref=baselines(executor,validation,seed,consent,combat_mode)
         write_json(out/"validation-baselines.json",
                    {k:{"records":v,"summary":_report(v,ref["randomized_start"])} for k,v in ref.items()})
         print(json.dumps({"stage":"validation_baselines","summaries":{k:_brief(_report(v,ref["randomized_start"])) for k,v in ref.items()}}),flush=True)
@@ -303,7 +365,7 @@ def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026
             print(json.dumps({"stage":"algorithm_start","algorithm":algorithm,
                               "parameters":sum(p.numel() for p in model.parameters())}),flush=True)
             with (aout/"groups.jsonl").open("x",buffering=1) as evidence:
-                report=_checkpoint(executor,model,validation,ref["authored"],aout,"initial",consent,plan_hash)
+                report=_checkpoint(executor,model,validation,ref["authored"],aout,"initial",consent,plan_hash,combat_mode)
                 best,best_stage=report,"initial"
                 for i in range(updates):
                     tick=time.monotonic()
@@ -317,17 +379,21 @@ def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026
                         choices,old_log,_,old_value=model(batch,candidates,generator=gen)
                         layouts=_layouts(admitted,choices.cpu().tolist())
                     t_infer=time.monotonic()
-                    records=run_combats(executor,admitted,layouts,consent)
+                    combat_diagnostics=[] if phase_diagnostics else None
+                    records=run_combats(executor,admitted,layouts,consent,combat_mode=combat_mode,
+                                        diagnostics=combat_diagnostics)
                     t_combat=time.monotonic()
                     rewards=torch.tensor([[r["reward"] for r in g] for g in records],device=device,dtype=torch.float32)
                     metrics=update(model,opt,batch,choices,rewards,old_log,old_value,algorithm)
                     if device=="cuda":
                         torch.cuda.synchronize()
                     t_update=time.monotonic()
-                    for a,g in zip(admitted,records):
-                        evidence.write(json.dumps({"update":i+1,"spec":a["spec"],
-                                                    "root_receipt":allocator.groups[a["spec"]["id"]],
-                                                    "records":g},separators=(",",":"))+"\n")
+                    for group_index,(a,g) in enumerate(zip(admitted,records)):
+                        row={"update":i+1,"spec":a["spec"],
+                             "root_receipt":allocator.groups[a["spec"]["id"]],"records":g}
+                        if combat_diagnostics is not None:
+                            row["diagnostics"]=combat_diagnostics[group_index]
+                        evidence.write(json.dumps(row,separators=(",",":"))+"\n")
                     metrics.update(stage="training",algorithm=algorithm,update=i+1,
                                    combats=(i+1)*groups_per_update*candidates,
                                    training_score=float((rewards+1).mean()/2),
@@ -335,11 +401,13 @@ def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026
                                    groups=groups_per_update,admit_seconds=t_admit-tick,
                                    inference_seconds=t_infer-t_admit,combat_seconds=t_combat-t_infer,
                                    optimize_seconds=t_update-t_combat)
+                    if combat_diagnostics is not None:
+                        metrics["combat_diagnostics"]=diagnostic_summary(combat_diagnostics)
                     history.append(metrics)
                     print(json.dumps(metrics),flush=True)
                     if (i+1)%eval_every==0 or i+1==updates:
                         stage=f"update-{i+1:05d}"
-                        report=_checkpoint(executor,model,validation,ref["authored"],aout,stage,consent,plan_hash)
+                        report=_checkpoint(executor,model,validation,ref["authored"],aout,stage,consent,plan_hash,combat_mode)
                         if report["macro_roster_score"]>best["macro_roster_score"]:
                             best,best_stage=report,stage
             shutil.copyfile(aout/(best_stage+".pt"),aout/"best.pt")
@@ -362,8 +430,8 @@ def run_experiment(pool,output,*,consent=False,device="cuda",workers=4,seed=2026
         if hashlib.sha256((out/winner/"best.pt").read_bytes()).hexdigest()!=reports[winner]["checkpoint_sha256"]:
             raise RuntimeError("selected checkpoint changed")
         model=FormationPolicy.load(out/winner/"best.pt",device)
-        methods=baselines(executor,test,seed,consent)
-        methods["selected_model"]=evaluate_model(executor,model,test,consent)
+        methods=baselines(executor,test,seed,consent,combat_mode)
+        methods["selected_model"]=evaluate_model(executor,model,test,consent,combat_mode=combat_mode)
         summary={name:{"summary":_report(rows,methods["authored"]),"records":rows}
                  for name,rows in methods.items()}
         for name,r in summary.items():
@@ -390,6 +458,9 @@ def main():
     p.add_argument("--exclude-pool",type=Path,action="append",default=[])
     p.add_argument("--device",choices=("cpu","cuda"),default="cuda")
     p.add_argument("--allow-provisional-numeric",action="store_true")
+    p.add_argument("--combat-mode",choices=MODES,default="individual")
+    p.add_argument("--phase-diagnostics",action="store_true",
+                   help="Record training-update worker/native phase diagnostics outside logical receipts")
     for name,default in (("pool-seed",2026122001),("seed",2026122002),("train-rosters",2000),
                          ("validation-rosters",200),("test-rosters",200),("updates",128),
                          ("groups-per-update",16),("candidates",8),("eval-every",32),("workers",4)):

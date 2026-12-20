@@ -692,9 +692,12 @@ This is a 16,384-training-combat pilot per algorithm, not the planned
 100,000-combat scale experiment. Each algorithm covers all 2,000 A rosters
 before the second training cycle. The native engine still executes on CPU;
 only inference and optimizer updates are GPU-batched. Each group is dispatched
-to a CPU worker, using the existing native facade, with no duplicated combat
-logic. A future compact native batch API and full device combat are separate
-simulator milestones. GPU simulator work is tracked by TFT-Simulator #1036.
+to a CPU worker. The default `--combat-mode individual` keeps the existing
+native facade and pinned runtime compatible. `--combat-mode native-batch`
+selects the simulator's complete-formation API explicitly; it requires a
+verified wheel that exports that API and fails clearly if the current lock
+still names an older wheel. Full device combat remains a separate simulator
+milestone tracked by TFT-Simulator #1036.
 
 The runner records validation baselines, initial and periodic checkpoints,
 all training layouts/outcomes, per-group seed/input receipts and phase timings.
@@ -705,3 +708,56 @@ is required after using these outcomes to design another experiment. The
 run is not an exact optimizer-state resume implementation. Single-seed
 results on small, low-cost boards do not establish real-game fidelity or
 generalization to items, augments, larger boards or unseen champions.
+
+
+### Native formation transport and phase diagnostics
+
+The optional native batch mode sends all candidates for one admitted matchup
+and its common root in one evaluation call. Before rewards, admission records
+the exact native UnitIds behind the public signatures. The adapter uses the
+same signature order as the individual move loop; native code performs the
+moves, swaps, legality checks and independent combats. The group allocator
+still reserves distinct actual native combat seeds before execution. A failed,
+missing, reordered or mismatched lane rejects the complete reward group.
+
+Existing trajectory input/runtime/fixed hashes remain in the receipts. Native
+batch hashes use the native JSON encoder and are stored separately, together
+with the admission-time unit mapping. The adapter verifies native root, seed,
+scenario, fixed input, runtime identity, counters and terminal reward; each
+outcome retains its native replay hash and CPU backend evidence. Transport
+IDs and receipt hashes do not enter model features. The engine lock and all
+previous environments and runs remain unchanged. Activating this option
+requires the qualified producer artifact and installed smoke described in
+[migration.md](migration.md); a source checkout is never a native fallback.
+
+Add --phase-diagnostics to a new learner run to record per-training-update
+worker phases outside logical root receipts and outcomes. Existing
+admission/inference/combat/optimizer metrics are learner wall times. Individual
+workers report reset, placement and terminal costs. Batch workers additionally
+report native binding decode/encode, lock wait, group admission, placement,
+combat setup/simulation and terminal capture. Native totals contain those
+subphases; accumulated worker times overlap across processes and must not be
+added to learner wall time. These instrumented diagnostics do not establish
+production throughput or a speedup.
+
+A bounded CPU comparison freezes admitted training-fold matchups and complete
+layouts, checks identical native replay hashes/outcomes across both paths,
+alternates path order, and separates first calls in fresh spawned workers
+from repeats in the same worker:
+
+~~~bash
+python -m tft_ai.formation_diagnostics \
+  --pool /path/to/frozen-diagnostic-pool.json --out /path/to/new-diagnostic \
+  --groups 1 --candidates 2 --warm-repeats 2 --cold-replicates 2 \
+  --allow-provisional-numeric
+~~~
+
+The default executes 24 combats and performs no training, model selection or
+held-out evaluation. Limits are four groups, eight candidates, three warm
+repeats and two fresh-worker replicates. First-call wall time includes worker
+startup and task admission; operating-system and filesystem caches are
+uncontrolled. Individual-path replay transfer and digest validation are
+recorded overhead. Output includes the frozen workload, identities, raw
+receipts and diagnostic phase samples, without throughput ratios. This
+diagnostic entry point preserves native provisional consent and data
+admission; it does not waive the simulator's production benchmark gates.

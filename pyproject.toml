@@ -20,6 +20,7 @@ tft-ai-experiment = "tft_ai.positioning_experiment:main"
 tft-ai-generalization = "tft_ai.positioning_generalization:main"
 tft-ai-ablation = "tft_ai.positioning_ablation:main"
 tft-ai-formation = "tft_ai.formation_rl:main"
+tft-ai-formation-diagnostics = "tft_ai.formation_diagnostics:main"
 tft-ai-corpus = "tft_ai.corpus:main"
 tft-ai-generalization-corpus = "tft_ai.generalization_corpus:main"
 
