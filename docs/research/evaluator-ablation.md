@@ -99,3 +99,32 @@ sensitivity to fitting on **one fixed set of fights**. Repeating three fits
 does not triple the independent game evidence. Inspect the comparable
 panel and roster counts before interpreting any differences. The report
 always sets `ready_for_search` to false.
+
+## Executed native development comparison — 2026-12-21
+
+See [the receipt](interaction-ablation-native-20261221.json). The independent
+fresh roster pool excluded 2,904 prior rosters. The frozen collection contained
+48 train and 24 validation matchups with four layouts and three paired roots:
+864 completed fights, 576 training and 288 validation, no timeouts. Twelve
+validation panels were informative (49 comparable pairs); twelve were flat.
+No test roster was evaluated.
+
+All three architectures used seeds 21, 22 and 23, 50 epochs per model, identical
+per-seed data orders and the same 128-row batch/Adam configuration. Mean metrics:
+
+| Method | Brier | Log loss | Pairwise accuracy | Top-one regret | Top-two regret |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Constant | 0.5107 | 0.7211 | 0.5000 | 0.3750 | 0.2083 |
+| Sum | 0.5656 | 0.8606 | 0.4444 | 0.4352 | 0.1713 |
+| Roster | 0.5907 | 0.9015 | 0.5000 | 0.3750 | 0.2083 |
+| Relational | 0.6405 | 1.1579 | 0.4884 | 0.4583 | 0.1204 |
+
+Ranking averages exclude flat panels. The learned models have worse mean
+probability metrics than constant. The position-aware models have worse
+top-one regret than the position-independent controls. Relational's lower
+top-two regret is an optimistic candidate-recall metric, not a measured
+search-policy gain. Model seeds vary training initialization, not validation
+matchups. Attention, normalization and parameter count changed together;
+do not attribute the shortlist difference specifically to attention.
+Keep the evaluator out of the search loop. Preserve all runs and negative
+results.

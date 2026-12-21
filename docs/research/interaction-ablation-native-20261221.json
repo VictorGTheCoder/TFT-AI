@@ -1,0 +1,526 @@
+{
+  "actual_combats": 864,
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-interactions",
+  "artifact_sha256": {
+    "compare-native/ablation/manifest.json": "c24409a598552a77043f394a8b9656f589fad70e036fc91a844b4141bd7b56ec",
+    "compare-native/ablation/report.json": "add1d0db88813c90703c87f1d8ff6c3d056d947b8c86f360584e4c3894530abd",
+    "compare-native/run.sh": "7e8d9b086880770e0732459fa75d21f9aee8d2e1be6481ec449de83184b181cd",
+    "native/dataset/dataset.json": "6b16747f1185436a3c4f961ef1471c1d746045773cdfc6fc2253b9dd76350cec",
+    "native/dataset/plan.json": "022b6dbb4326c4697f0413fce2b05482d4565a9eb48466a5a769bc3e37024068",
+    "native/fresh-pool.json": "866916c5890dabb7aa6bfa8b53b307f24e66ce440a588890d2fa6bd479ca2733",
+    "native/run.sh": "70bac6905318d3426903732e8caaa4be89e15f41d1dcd07862d8e8cce5e9bb9c"
+  },
+  "collector_revision": "9a803be214869965316e981149e507af679635d7",
+  "collector_wheel_sha256": "3d9cf2e5b3eba2d08858f7e956617874dcded22e3e256c74960efa9c606db6b2",
+  "comparison": {
+    "dataset_sha256": "66851f1bec2b5386fce269875f655388d14ad9e8001ce2fc4a6ccfe738896208",
+    "manifest_sha256": "c24409a598552a77043f394a8b9656f589fad70e036fc91a844b4141bd7b56ec",
+    "model_count": 9,
+    "parameters": {
+      "relational": 6091,
+      "roster": 1803,
+      "sum": 1803
+    },
+    "ready_for_search": false,
+    "schema": "tft.ai.evaluator_ablation.v1",
+    "validation": {
+      "aggregate": {
+        "relational": {
+          "brier": {
+            "max": 0.7767288107750775,
+            "mean": 0.6405057183079831,
+            "min": 0.475458916401977,
+            "stdev": 0.15268920061110705
+          },
+          "log_loss": {
+            "max": 1.5513225464978568,
+            "mean": 1.1578624125004588,
+            "min": 0.9027796890614014,
+            "stdev": 0.3457067981651276
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.5777777777777778,
+            "mean": 0.488425925925926,
+            "min": 0.4055555555555556,
+            "stdev": 0.08629386222922354
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.16666666666666666,
+            "mean": 0.12037037037037036,
+            "min": 0.08333333333333333,
+            "stdev": 0.04243125643477629
+          },
+          "macro_case.top1_regret": {
+            "max": 0.5416666666666666,
+            "mean": 0.4583333333333333,
+            "min": 0.3888888888888889,
+            "stdev": 0.07733006059486139
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.5777777777777778,
+            "mean": 0.488425925925926,
+            "min": 0.4055555555555556,
+            "stdev": 0.08629386222922354
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.16666666666666666,
+            "mean": 0.12037037037037036,
+            "min": 0.08333333333333333,
+            "stdev": 0.04243125643477629
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.5416666666666666,
+            "mean": 0.4583333333333333,
+            "min": 0.3888888888888889,
+            "stdev": 0.07733006059486139
+          }
+        },
+        "roster": {
+          "brier": {
+            "max": 0.6960863976449527,
+            "mean": 0.5906849679321878,
+            "min": 0.5355368632917996,
+            "stdev": 0.09131311929770022
+          },
+          "log_loss": {
+            "max": 1.1470981719690436,
+            "mean": 0.9014519578755271,
+            "min": 0.7583021504445786,
+            "stdev": 0.21370475339207354
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.5,
+            "mean": 0.5,
+            "min": 0.5,
+            "stdev": 0.0
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.20833333333333334,
+            "mean": 0.20833333333333334,
+            "min": 0.20833333333333334,
+            "stdev": 0.0
+          },
+          "macro_case.top1_regret": {
+            "max": 0.375,
+            "mean": 0.375,
+            "min": 0.375,
+            "stdev": 0.0
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.5,
+            "mean": 0.5,
+            "min": 0.5,
+            "stdev": 0.0
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.20833333333333334,
+            "mean": 0.20833333333333334,
+            "min": 0.20833333333333334,
+            "stdev": 0.0
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.375,
+            "mean": 0.375,
+            "min": 0.375,
+            "stdev": 0.0
+          }
+        },
+        "sum": {
+          "brier": {
+            "max": 0.5768069866976941,
+            "mean": 0.565623652606156,
+            "min": 0.5557061937284682,
+            "stdev": 0.010607200197286483
+          },
+          "log_loss": {
+            "max": 0.8948383514359648,
+            "mean": 0.8605659905802052,
+            "min": 0.8275502236717993,
+            "stdev": 0.033661659284162725
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.5666666666666667,
+            "mean": 0.4444444444444444,
+            "min": 0.31666666666666665,
+            "stdev": 0.12509255832441893
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.19444444444444445,
+            "mean": 0.1712962962962963,
+            "min": 0.1388888888888889,
+            "stdev": 0.028912027770362957
+          },
+          "macro_case.top1_regret": {
+            "max": 0.513888888888889,
+            "mean": 0.4351851851851853,
+            "min": 0.3888888888888889,
+            "stdev": 0.06851226197661456
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.5666666666666667,
+            "mean": 0.4444444444444444,
+            "min": 0.31666666666666665,
+            "stdev": 0.12509255832441893
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.19444444444444445,
+            "mean": 0.1712962962962963,
+            "min": 0.1388888888888889,
+            "stdev": 0.028912027770362957
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.513888888888889,
+            "mean": 0.4351851851851853,
+            "min": 0.3888888888888889,
+            "stdev": 0.06851226197661456
+          }
+        }
+      },
+      "constant": {
+        "probability": {
+          "brier": 0.510650484775629,
+          "censored": 0,
+          "combats": 288,
+          "completed": 288,
+          "counts": {
+            "draw": 1,
+            "loss": 159,
+            "win": 128
+          },
+          "log_loss": 0.721098628979367
+        },
+        "ranking": {
+          "candidates": 96,
+          "cases": 24,
+          "comparable_cases": 12,
+          "comparable_pairs": 49,
+          "comparable_rosters": 12,
+          "completed_roots": 72,
+          "excluded_roots": 0,
+          "flat_cases": 12,
+          "flat_rosters": 12,
+          "macro_case": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.20833333333333334,
+            "top1_regret": 0.375
+          },
+          "macro_roster": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.20833333333333334,
+            "top1_regret": 0.375
+          },
+          "prediction_ties": 49,
+          "reference_ties": 95,
+          "rosters": 24,
+          "undefined_cases": 0,
+          "undefined_rosters": 0
+        }
+      },
+      "runs": [
+        {
+          "metrics": {
+            "brier": 0.5768069866976941,
+            "log_loss": 0.8593093966328517,
+            "macro_case.pairwise_accuracy": 0.45,
+            "macro_case.shortlist_regret": 0.18055555555555558,
+            "macro_case.top1_regret": 0.40277777777777785,
+            "macro_roster.pairwise_accuracy": 0.45,
+            "macro_roster.shortlist_regret": 0.18055555555555558,
+            "macro_roster.top1_regret": 0.40277777777777785
+          },
+          "prediction_ties": 0,
+          "seed": 21,
+          "variant": "sum",
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5404316428598114,
+            "log_loss": 0.798955551212959,
+            "macro_case.pairwise_accuracy": 0.5,
+            "macro_case.shortlist_regret": 0.20833333333333334,
+            "macro_case.top1_regret": 0.375,
+            "macro_roster.pairwise_accuracy": 0.5,
+            "macro_roster.shortlist_regret": 0.20833333333333334,
+            "macro_roster.top1_regret": 0.375
+          },
+          "prediction_ties": 49,
+          "seed": 21,
+          "variant": "roster",
+          "worse_than_constant": [
+            "brier",
+            "log_loss"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.475458916401977,
+            "log_loss": 0.9027796890614014,
+            "macro_case.pairwise_accuracy": 0.48194444444444445,
+            "macro_case.shortlist_regret": 0.11111111111111112,
+            "macro_case.top1_regret": 0.5416666666666666,
+            "macro_roster.pairwise_accuracy": 0.48194444444444445,
+            "macro_roster.shortlist_regret": 0.11111111111111112,
+            "macro_roster.top1_regret": 0.5416666666666666
+          },
+          "prediction_ties": 0,
+          "seed": 21,
+          "variant": "relational",
+          "worse_than_constant": [
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5557061937284682,
+            "log_loss": 0.8948383514359648,
+            "macro_case.pairwise_accuracy": 0.31666666666666665,
+            "macro_case.shortlist_regret": 0.19444444444444445,
+            "macro_case.top1_regret": 0.513888888888889,
+            "macro_roster.pairwise_accuracy": 0.31666666666666665,
+            "macro_roster.shortlist_regret": 0.19444444444444445,
+            "macro_roster.top1_regret": 0.513888888888889
+          },
+          "prediction_ties": 0,
+          "seed": 22,
+          "variant": "sum",
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.6960863976449527,
+            "log_loss": 1.1470981719690436,
+            "macro_case.pairwise_accuracy": 0.5,
+            "macro_case.shortlist_regret": 0.20833333333333334,
+            "macro_case.top1_regret": 0.375,
+            "macro_roster.pairwise_accuracy": 0.5,
+            "macro_roster.shortlist_regret": 0.20833333333333334,
+            "macro_roster.top1_regret": 0.375
+          },
+          "prediction_ties": 49,
+          "seed": 22,
+          "variant": "roster",
+          "worse_than_constant": [
+            "brier",
+            "log_loss"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.7767288107750775,
+            "log_loss": 1.5513225464978568,
+            "macro_case.pairwise_accuracy": 0.4055555555555556,
+            "macro_case.shortlist_regret": 0.16666666666666666,
+            "macro_case.top1_regret": 0.4444444444444445,
+            "macro_roster.pairwise_accuracy": 0.4055555555555556,
+            "macro_roster.shortlist_regret": 0.16666666666666666,
+            "macro_roster.top1_regret": 0.4444444444444445
+          },
+          "prediction_ties": 0,
+          "seed": 22,
+          "variant": "relational",
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5643577773923056,
+            "log_loss": 0.8275502236717993,
+            "macro_case.pairwise_accuracy": 0.5666666666666667,
+            "macro_case.shortlist_regret": 0.1388888888888889,
+            "macro_case.top1_regret": 0.3888888888888889,
+            "macro_roster.pairwise_accuracy": 0.5666666666666667,
+            "macro_roster.shortlist_regret": 0.1388888888888889,
+            "macro_roster.top1_regret": 0.3888888888888889
+          },
+          "prediction_ties": 0,
+          "seed": 23,
+          "variant": "sum",
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5355368632917996,
+            "log_loss": 0.7583021504445786,
+            "macro_case.pairwise_accuracy": 0.5,
+            "macro_case.shortlist_regret": 0.20833333333333334,
+            "macro_case.top1_regret": 0.375,
+            "macro_roster.pairwise_accuracy": 0.5,
+            "macro_roster.shortlist_regret": 0.20833333333333334,
+            "macro_roster.top1_regret": 0.375
+          },
+          "prediction_ties": 49,
+          "seed": 23,
+          "variant": "roster",
+          "worse_than_constant": [
+            "brier",
+            "log_loss"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.669329427746895,
+            "log_loss": 1.0194850019421184,
+            "macro_case.pairwise_accuracy": 0.5777777777777778,
+            "macro_case.shortlist_regret": 0.08333333333333333,
+            "macro_case.top1_regret": 0.3888888888888889,
+            "macro_roster.pairwise_accuracy": 0.5777777777777778,
+            "macro_roster.shortlist_regret": 0.08333333333333333,
+            "macro_roster.top1_regret": 0.3888888888888889
+          },
+          "prediction_ties": 0,
+          "seed": 23,
+          "variant": "relational",
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_roster.top1_regret"
+          ]
+        }
+      ]
+    }
+  },
+  "comparison_config": {
+    "batch_size": 128,
+    "classes": [
+      "win",
+      "draw",
+      "loss"
+    ],
+    "constant_pseudocount": 1,
+    "device": "cpu",
+    "epochs": 50,
+    "k": 2,
+    "lr": 0.001,
+    "optimizer": "Adam",
+    "seeds": [
+      21,
+      22,
+      23
+    ],
+    "threads": 1
+  },
+  "comparison_revision": "492ea312dc7f8e2ea1aec5758a17f701e352127e",
+  "comparison_training": {
+    "cases": 48,
+    "censored": 0,
+    "combats": 576,
+    "completed": 576,
+    "constant": [
+      0.5250431778929189,
+      0.0034542314335060447,
+      0.47150259067357514
+    ],
+    "counts": {
+      "draw": 1,
+      "loss": 272,
+      "win": 303
+    },
+    "optimizer_steps_per_model": 250
+  },
+  "comparison_wheel_sha256": "ad1915dd60db9813783e675711a31e46fff254ceace5d591e37dbde4865a671d",
+  "container_image_id": "sha256:def93b359ae61267c814e79b39f0c8a3f4657e537acf4e9dec92da4459b7bb08",
+  "dataset_config": {
+    "candidates": 4,
+    "combat_budget_upper_bound": 864,
+    "seed": 202612211715,
+    "seeds": 3,
+    "train_cases": 48,
+    "validation_cases": 24
+  },
+  "dataset_sha256": "66851f1bec2b5386fce269875f655388d14ad9e8001ce2fc4a6ccfe738896208",
+  "date": "2026-12-21",
+  "excluded_rosters": 2904,
+  "interpretation": "Nine fixed-budget fits on one frozen development dataset. Constant wins on mean Brier and log loss; sum and relational rank below 0.5, and both have worse top-one regret than constant/roster. Relational has lower empirical top-two shortlist regret, an optimistic oracle-within-shortlist metric. One development sample; no model selection or test access. Search remains disabled.",
+  "native_data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "plan_sha256": "af0bcf49ba797b861fc2205052bd65bdd0367d9b7db9b266e97f6a3c0997d601",
+  "pool_counts": {
+    "test": 36,
+    "train": 144,
+    "validation": 72
+  },
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.interaction_ablation_native_receipt.v1",
+  "summary": {
+    "train": {
+      "candidate_shortfall": 0,
+      "candidates": 192,
+      "cases": 48,
+      "censored": 0,
+      "combats": 576,
+      "completed": 576,
+      "coverage": {
+        "3-random": 8,
+        "3-structured": 8,
+        "4-random": 8,
+        "4-structured": 8,
+        "5-random": 8,
+        "5-structured": 8
+      },
+      "draws": 1,
+      "excluded_roots": 0,
+      "flat": 29,
+      "informative": 19,
+      "losses": 272,
+      "score": 0.5269097222222222,
+      "unscorable": 0,
+      "wins": 303
+    },
+    "validation": {
+      "candidate_shortfall": 0,
+      "candidates": 96,
+      "cases": 24,
+      "censored": 0,
+      "combats": 288,
+      "completed": 288,
+      "coverage": {
+        "3-random": 4,
+        "3-structured": 4,
+        "4-random": 4,
+        "4-structured": 4,
+        "5-random": 4,
+        "5-structured": 4
+      },
+      "draws": 1,
+      "excluded_roots": 0,
+      "flat": 12,
+      "informative": 12,
+      "losses": 159,
+      "score": 0.4461805555555556,
+      "unscorable": 0,
+      "wins": 128
+    }
+  }
+}
