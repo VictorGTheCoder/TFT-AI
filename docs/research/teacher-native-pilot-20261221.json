@@ -1,0 +1,242 @@
+{
+  "ai_source_revision": "d41ec04febdc51e8e3cccae332a809ef8c8904df",
+  "ai_wheel_sha256": "dda37b64d69c880210562874b2b6c997c690016a0c30f125e8d21f1dac418904",
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-1606/teacher-native/audit",
+  "artifact_sha256": {
+    "config.json": "45b08e36b0dd23b70451a9a6088297ff836b8561a76d44c06a78f413796da5f4",
+    "frozen-selection.json": "ac5000a8fd6e233763fc6e551418266bdc9a3450c8716fe02acd0742eb488f34",
+    "pool.json": "46c8595235ee8e5634269eca23cb5e10f891c325516ed48232f6141d434ea4be",
+    "results.json": "dc7877462d21734d18643f0168a97570a3dd235d39d0fde709768286ae0f94c7",
+    "seed-receipts.json": "b94773b6b68c2dcc1d5e2bc2b43fabd7d3eb01845d003604986f5de3e0d9f8bf"
+  },
+  "bundleSha256": "efffd3bf1d618bf9af1b730443286c1443d0b7321ec22d6fd3059915097cab68",
+  "cases": [
+    {
+      "actual_evaluation_combats": 8,
+      "evaluation_summaries": {
+        "authored": {
+          "censored": 0,
+          "combats": 4,
+          "completed": 4,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 4
+        },
+        "random": {
+          "censored": 0,
+          "combats": 4,
+          "completed": 4,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 4
+        },
+        "sampled_teacher": {
+          "censored": 0,
+          "combats": 4,
+          "completed": 4,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 4
+        }
+      },
+      "fixed_sha256": "a2b06257564b173746e6717460a216724c251ae3b5049c5392b54457d651ab5f",
+      "scenario_sha256": "ad48600f2fbe3844d11ccb0f06c1f073aeb58a8d2f18f290460032879809246f",
+      "screening_summaries": [
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 2
+        },
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 2
+        },
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 2
+        },
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 2
+        }
+      ],
+      "selected_index": 0,
+      "selection_combats": 12,
+      "selection_reason": "no-confirmed-improvement",
+      "spec": {
+        "id": "train-00000000",
+        "index": 0,
+        "opponent_roster": "roster-3d7f370a1bb950e2",
+        "own_roster": "roster-a603664ccff9afbe",
+        "scenario_seed": 11078484291843958855,
+        "split": "train",
+        "variant": "random"
+      }
+    },
+    {
+      "actual_evaluation_combats": 8,
+      "evaluation_summaries": {
+        "authored": {
+          "censored": 0,
+          "combats": 4,
+          "completed": 4,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 4
+        },
+        "random": {
+          "censored": 0,
+          "combats": 4,
+          "completed": 4,
+          "draws": 0,
+          "losses": 1,
+          "score": 0.75,
+          "wins": 3
+        },
+        "sampled_teacher": {
+          "censored": 0,
+          "combats": 4,
+          "completed": 4,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 4
+        }
+      },
+      "fixed_sha256": "ef78293e8acc8b0af42c7812a26ef86aa6c4a3d5dbc0ba5d4a1f92338fde640b",
+      "scenario_sha256": "c4531584378579100429e283101a1eadc651ceec2e58de50534857e1daa26e27",
+      "screening_summaries": [
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 0,
+          "score": 1.0,
+          "wins": 2
+        },
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "wins": 0
+        },
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "wins": 0
+        },
+        {
+          "censored": 0,
+          "combats": 2,
+          "completed": 2,
+          "draws": 0,
+          "losses": 2,
+          "score": 0.0,
+          "wins": 0
+        }
+      ],
+      "selected_index": 0,
+      "selection_combats": 12,
+      "selection_reason": "no-confirmed-improvement",
+      "spec": {
+        "id": "train-00000001",
+        "index": 1,
+        "opponent_roster": "roster-3d7f370a1bb950e2",
+        "own_roster": "roster-20fce1f04e04f856",
+        "scenario_seed": 1392047976106359965,
+        "split": "train",
+        "variant": "random"
+      }
+    }
+  ],
+  "config": {
+    "combat_budget_upper_bound": 48,
+    "confirmation": 2,
+    "evaluation": 4,
+    "groups": 2,
+    "requested_candidates": 4,
+    "screening": 2,
+    "seed": 202612211607
+  },
+  "container_image_id": "sha256:def93b359ae61267c814e79b39f0c8a3f4657e537acf4e9dec92da4459b7bb08",
+  "date": "2026-12-21",
+  "engine_lock_sha256": "496cdd8c973ec0adb37a5f66bfd634fbe7c4d6b5f53d08f313e0de4649419344",
+  "excluded_corpus_sha256": [
+    "a2d1492cdc51bed52ff6de7694273660ccd85d7eae00d08d134a697d91942912",
+    "bdea88c6c254652ecc4b923243ca46365afb59f85bd6af326649233e899f85ad"
+  ],
+  "excluded_pool_sha256": [
+    "fb500f76039738839c2b805edd27c543dc7bf15e21d9f91e0a101b4bbc8432ce",
+    "91f1c06a5f770383d9e38c0d79151ee20a90b4a90ce79a04a40111294e5d6f85"
+  ],
+  "excluded_rosters": 2694,
+  "execution": "Existing verified native wheel and newly wheel-installed pure Python AI in isolated offline CPU container, no GPU or native compile. Container exit 0.",
+  "native_extension_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "pool_counts": {
+    "test": 9,
+    "train": 36,
+    "validation": 9
+  },
+  "pool_seed": 202612211606,
+  "results": {
+    "actual_combats": 40,
+    "combat_budget_upper_bound": 48,
+    "seconds": 18.065235641988693,
+    "teacher_vs_authored": {
+      "better_cases": 0,
+      "cases": 2,
+      "mean_case_delta": 0.0,
+      "scored_cases": 2,
+      "tied_cases": 2,
+      "worse_cases": 0
+    },
+    "teacher_vs_random": {
+      "better_cases": 1,
+      "cases": 2,
+      "mean_case_delta": 0.125,
+      "scored_cases": 2,
+      "tied_cases": 1,
+      "worse_cases": 0
+    }
+  },
+  "ruleset": {
+    "patch": "provisional-combat-v1",
+    "set": 19
+  },
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.teacher_native_pilot_receipt.v1",
+  "scope": "Two training-fold matchups against the same opponent roster. Both retained authored layout. No holdout test, model learning, or claim of search superiority.",
+  "teacher_source_sha256": "573d32ccd5dd47a7b983e0279ac8b187414f5d5a7935df1a4fd8f6095c731f61"
+}
