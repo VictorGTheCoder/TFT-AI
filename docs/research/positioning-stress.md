@@ -79,3 +79,33 @@ fights. Each contributing case has equal weight. Empty means are null.
 Checksums alone cannot authenticate rewritten evidence. Plain prediction
 vectors cannot prove when they were frozen or which board produced each
 vector. Keep the original artifacts and verify that correspondence separately.
+
+## Executed fresh-seed stress diagnostic — 2026-12-21
+
+See [the native receipt](positioning-stress-native-20261221.json) and the
+[original architecture ablation](interaction-ablation-native-20261221.json).
+Twelve of the 24 validation panels qualified at screening. Six were frozen
+under the declared deterministic cutoff and tie-break. Every candidate
+completed six fresh paired combats, 144 fights total, no timeouts. All six
+remained comparable. Predictions and checkpoints from all nine fixed-budget
+fits were hashed and frozen before fresh combat. No model was retrained.
+
+Mean ranking metrics (case macro averages, then model-seed mean):
+
+| Method | Pairwise accuracy | Top-one regret | Top-two regret |
+| --- | ---: | ---: | ---: |
+| Constant | 0.5000 | 0.4167 | 0.2500 |
+| Sum | 0.4019 | 0.5000 | 0.2315 |
+| Roster | 0.5000 | 0.4167 | 0.2500 |
+| Relational | 0.4000 | 0.6111 | 0.1944 |
+
+The shortlist result persists descriptively, but all learned models have
+worse mean Brier and log loss, and positional models have worse top-one
+regret. Do not enable evaluator-guided search on this evidence. These six
+outcome-conditioned panels are not independent rosters or unbiased holdout
+evidence. The test fold remained sealed.
+
+Next investigation: predeclare a within-matchup ranking objective and a
+matched probability/ranking ablation, with stronger training coverage and
+separate fresh development panels. Compare against the existing native
+search teacher under equal combat budgets before any deployment decision.
