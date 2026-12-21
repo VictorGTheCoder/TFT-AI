@@ -1,0 +1,261 @@
+{
+  "ai_source_revision": "6075e0f24402952570887d6f27ea294aa2397ee9",
+  "ai_wheel_sha256": "5e428c7bb6bfd4e278d835fe6f7c6e9148d18283222460cc0ea5b58a7cc2ec5b",
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-1606/evaluator-native",
+  "artifact_sha256": {
+    "pilot.py": "50f9eeef7c0dcc077bac2396fa4a1318c61fc24ad563f98adfa7167245d38a87",
+    "pilot/model.pt": "101a7a9a0e5616bc746da2d18b78f106651ed4496b7a78bc1781f10586302938",
+    "pilot/report.json": "7ab5049d933b8f6a164ff15c7cc0c5efeb36b4b82ca1ac1fa9787459a6a50165",
+    "pilot/seed-receipts.json": "7e0eff4497dd2bcfc002d3c009215f64c19037d224a18a0ddfab31851ce16950",
+    "pilot/train-evidence.json": "77fdc106fff2adffedb988f6a4136ea63d938cc580986ddf541b64212e239204",
+    "pilot/validation-plan.json": "c8b1bd41eb4de104c838c2f51725cd05579da26bbbfb3f9f14a0395230eff412",
+    "run.sh": "0d887b333fdafa4eeaafff8621de1043bd90501854290c9912382d04f56ef7c0"
+  },
+  "container_image_id": "sha256:def93b359ae61267c814e79b39f0c8a3f4657e537acf4e9dec92da4459b7bb08",
+  "date": "2026-12-21",
+  "execution": "Offline CPU container, verified installed runtime and pure Python wheel, exit 0. Existing teacher screening labels used for training; only 12 new combats on two validation matchups.",
+  "interpretation": "Pipeline executed successfully, but the predictor is worse than the smoothed constant training-frequency baseline on both probability metrics. All validation outcomes were wins; there were zero comparable ranking pairs. Regret of zero on flat panels is not evidence of good ranking. No test fold was used. Do not enable model-guided selection or claim predictive quality on this evidence.",
+  "native_data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "report": {
+    "constant_metrics": {
+      "brier": 0.31578947368421045,
+      "censored": 0,
+      "combats": 12,
+      "completed": 12,
+      "counts": {
+        "draw": 0,
+        "loss": 0,
+        "win": 12
+      },
+      "log_loss": 0.5465437063680699
+    },
+    "model_metrics": {
+      "brier": 0.5928944015949413,
+      "censored": 0,
+      "combats": 12,
+      "completed": 12,
+      "counts": {
+        "draw": 0,
+        "loss": 0,
+        "win": 12
+      },
+      "log_loss": 0.8604593583311999
+    },
+    "model_sha256": "101a7a9a0e5616bc746da2d18b78f106651ed4496b7a78bc1781f10586302938",
+    "new_validation_combats": 12,
+    "optimizer_steps": 10,
+    "parameters": 1803,
+    "schema": "tft.ai.combat_evaluator_native_smoke.v1",
+    "scope": "Native pipeline smoke on two training and two validation matchups; no test fold or model-quality claim.",
+    "source_revision": "6075e0f24402952570887d6f27ea294aa2397ee9",
+    "teacher_results_sha256": "dc7877462d21734d18643f0168a97570a3dd235d39d0fde709768286ae0f94c7",
+    "train_counts": {
+      "draw": 0,
+      "loss": 6,
+      "win": 10
+    },
+    "training_censored": 0,
+    "training_completed": 16,
+    "training_losses": [
+      1.1089531183242798,
+      1.0468233823776245,
+      0.9896926879882812,
+      0.9374899864196777,
+      0.8900119066238403,
+      0.8469246029853821,
+      0.8078305721282959,
+      0.7723171710968018,
+      0.7399857640266418,
+      0.7104698419570923
+    ],
+    "validation_cases": [
+      {
+        "constant_ranking": {
+          "candidates": 3,
+          "censored_combats": 0,
+          "comparable_pairs": 0,
+          "completed_roots": 2,
+          "excluded_roots": 0,
+          "k": 2,
+          "pairwise_accuracy": null,
+          "prediction_ties": 0,
+          "reference_ties": 3,
+          "roots": 2,
+          "shortlist_regret": 0.0,
+          "top1_regret": 0.0
+        },
+        "outcomes": [
+          [
+            {
+              "native_seed": 1498754348,
+              "reward": 1.0,
+              "seed": 1781989830048010653,
+              "time_limit": false,
+              "winner": 1
+            },
+            {
+              "native_seed": 4025859003,
+              "reward": 1.0,
+              "seed": 4333342112921384542,
+              "time_limit": false,
+              "winner": 1
+            }
+          ],
+          [
+            {
+              "native_seed": 1498754348,
+              "reward": 1.0,
+              "seed": 1781989830048010653,
+              "time_limit": false,
+              "winner": 1
+            },
+            {
+              "native_seed": 4025859003,
+              "reward": 1.0,
+              "seed": 4333342112921384542,
+              "time_limit": false,
+              "winner": 1
+            }
+          ],
+          [
+            {
+              "native_seed": 1498754348,
+              "reward": 1.0,
+              "seed": 1781989830048010653,
+              "time_limit": false,
+              "winner": 1
+            },
+            {
+              "native_seed": 4025859003,
+              "reward": 1.0,
+              "seed": 4333342112921384542,
+              "time_limit": false,
+              "winner": 1
+            }
+          ]
+        ],
+        "ranking": {
+          "candidates": 3,
+          "censored_combats": 0,
+          "comparable_pairs": 0,
+          "completed_roots": 2,
+          "excluded_roots": 0,
+          "k": 2,
+          "pairwise_accuracy": null,
+          "prediction_ties": 0,
+          "reference_ties": 3,
+          "roots": 2,
+          "shortlist_regret": 0.0,
+          "top1_regret": 0.0
+        },
+        "spec": {
+          "id": "validation-00000000",
+          "index": 0,
+          "opponent_roster": "roster-947a6731c3475752",
+          "own_roster": "roster-12d636cc3212e7f0",
+          "scenario_seed": 5811795885077991946,
+          "split": "validation",
+          "variant": "structured"
+        }
+      },
+      {
+        "constant_ranking": {
+          "candidates": 3,
+          "censored_combats": 0,
+          "comparable_pairs": 0,
+          "completed_roots": 2,
+          "excluded_roots": 0,
+          "k": 2,
+          "pairwise_accuracy": null,
+          "prediction_ties": 0,
+          "reference_ties": 3,
+          "roots": 2,
+          "shortlist_regret": 0.0,
+          "top1_regret": 0.0
+        },
+        "outcomes": [
+          [
+            {
+              "native_seed": 185926925,
+              "reward": 1.0,
+              "seed": 16245567401214429732,
+              "time_limit": false,
+              "winner": 1
+            },
+            {
+              "native_seed": 607238753,
+              "reward": 1.0,
+              "seed": 15895816764362235997,
+              "time_limit": false,
+              "winner": 1
+            }
+          ],
+          [
+            {
+              "native_seed": 185926925,
+              "reward": 1.0,
+              "seed": 16245567401214429732,
+              "time_limit": false,
+              "winner": 1
+            },
+            {
+              "native_seed": 607238753,
+              "reward": 1.0,
+              "seed": 15895816764362235997,
+              "time_limit": false,
+              "winner": 1
+            }
+          ],
+          [
+            {
+              "native_seed": 185926925,
+              "reward": 1.0,
+              "seed": 16245567401214429732,
+              "time_limit": false,
+              "winner": 1
+            },
+            {
+              "native_seed": 607238753,
+              "reward": 1.0,
+              "seed": 15895816764362235997,
+              "time_limit": false,
+              "winner": 1
+            }
+          ]
+        ],
+        "ranking": {
+          "candidates": 3,
+          "censored_combats": 0,
+          "comparable_pairs": 0,
+          "completed_roots": 2,
+          "excluded_roots": 0,
+          "k": 2,
+          "pairwise_accuracy": null,
+          "prediction_ties": 0,
+          "reference_ties": 3,
+          "roots": 2,
+          "shortlist_regret": 0.0,
+          "top1_regret": 0.0
+        },
+        "spec": {
+          "id": "validation-00000002",
+          "index": 2,
+          "opponent_roster": "roster-fb3b85f09546e2db",
+          "own_roster": "roster-28eac2824b0219b9",
+          "scenario_seed": 16745821237819540847,
+          "split": "validation",
+          "variant": "structured"
+        }
+      }
+    ]
+  },
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.combat_evaluator_native_pilot_receipt.v1",
+  "source_tests": {
+    "passed": 169,
+    "scope": "combat evaluator, opponent league, teacher benchmark, formation batch and policy, positioning search, native adapter; source-only",
+    "subtests_passed": 51
+  }
+}

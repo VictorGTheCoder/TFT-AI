@@ -108,3 +108,27 @@ optimistic because it maximizes over finite samples. Shortlist regret assumes
 perfect selection inside the shortlist. It cannot measure the realized gain
 of a budgeted selector. Joint censoring can bias the comparison, and the
 sampled alternatives do not establish a global optimum.
+
+## Executed native smoke — 2026-12-21
+
+The [pilot receipt](evaluator-native-pilot-20261221.json) records an offline
+CPU run using the exact verified development-candidate native wheel. The
+existing teacher audit supplied 16 completed screening labels (10 wins,
+6 losses). Ten optimizer updates on a 1,803-parameter baseline completed
+with finite losses. Two distinct validation matchups used three candidate
+layouts and two independent shared combat roots each: 12 additional fights.
+The test fold remained sealed.
+
+The model's validation Brier error (0.5928944) and log loss (0.8604594)
+were worse than the smoothed constant training-frequency predictor
+(0.3157895 and 0.5465437). Every validation outcome was a win, so there
+were no comparable candidate ranking pairs. Zero empirical regret on these
+flat panels is uninformative. This confirms the native observation, label,
+optimization and metric pipeline, not predictive quality or search gains.
+Retain the raw pilot script, model, plans, evidence and checksums in the
+operator-owned artifact directory recorded in the receipt.
+
+Next, use a predeclared larger development panel spanning balanced,
+lopsided and positioning-sensitive matchups; report flat panels explicitly.
+Compare the constant predictor and a compact entity model before using
+predictions to shortlist search. Do not tune on the reserved test fold.
