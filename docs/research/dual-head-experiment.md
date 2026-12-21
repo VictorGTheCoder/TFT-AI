@@ -124,3 +124,31 @@ within own roster first. `validation.aggregate` gives means, sample standard
 deviations, minima and maxima across training seeds on the same fights.
 These measure fit variation. Search gains require a separate equal-budget
 decision comparison. The report always sets `ready_for_search` to false.
+
+## Executed native comparison — 2026-12-21
+
+See [the native receipt](dual-head-decisions-native-20261221.json). The new
+pool excludes 3,408 prior rosters. The collector executed 1,008 fights:
+720 completed train labels and 287 completed validation labels, plus one
+retained validation timeout. The three earlier datasets contribute only
+their training cases. The resulting training set has 180 panels, 2,160
+completed receipts, 73 informative panels and 288 strict ranking pairs.
+Full pool and native-seed disjointness checks passed.
+
+The nine matched fits used seeds 21–23 and 50 epochs, 1,150 Adam updates
+per fit. The two control arms have 1,803 active parameters; the separate
+arm has 1,835. The 24 fresh validation panels contain 11 comparable
+panels (45 strict comparisons) and 13 flat panels. Means over fit seeds:
+
+| Objective | Brier | Log loss | Pairwise accuracy | Top-one regret | Top-two regret |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Constant | 0.5004 | 0.6944 | 0.5000 | 0.2273 | 0.0909 |
+| Prediction | 0.5295 | 0.7806 | 0.5399 | 0.3232 | 0.1414 |
+| Coupled | 0.5644 | 0.8424 | 0.5535 | 0.2424 | 0.1515 |
+| Separate | 0.5302 | 0.7565 | 0.5298 | 0.2828 | 0.1818 |
+
+Separate improves mean log loss over coupled but not mean ranking accuracy
+or selection regret. The simple constant remains stronger on mean
+probability scores and regret. The direct head is an experimental candidate,
+not a production selection. See the fresh paired decision evaluation in
+[positioning-decisions.md](positioning-decisions.md).

@@ -102,3 +102,37 @@ These are descriptive results on reused development matchups. Fresh seeds
 do not provide independent roster evidence. Censoring and few roots can
 affect the comparison. The benchmark makes no global optimality or live
 performance claim and always reports `ready_for_search: false`.
+
+## Executed equal-budget development comparison — 2026-12-21
+
+See [the native receipt](dual-head-decisions-native-20261221.json).
+The first twelve validation panels were selected without filtering on
+outcomes. The three separate-head fits were frozen before the benchmark.
+Each paid method replayed four logical selection fights per case. All
+choices were frozen before fresh evaluation. Deduplication reduced 288
+logical evaluations to 128 actual native combats, all completed. There
+were four fresh paired roots per case and eight flat realized panels.
+
+| Method | Logical selection fights/case | Mean combat score |
+| --- | ---: | ---: |
+| Authored | 0 | 0.5417 |
+| Random | 0 | 0.3542 |
+| Learned direct | 0 | 0.5417 |
+| Native uniform | 4 | 0.5000 |
+| Native random shortlist | 4 | 0.5000 |
+| Native learned shortlist | 4 | 0.5417 |
+
+Learned direct selected the authored layout in 8/12 cases; the learned
+shortlist selected it in 11/12. Both tied authored's realized mean on
+every case. Compared with uniform native selection, each improved one
+case, tied eleven and lost none (mean paired delta +0.0417).
+Compared with random shortlist, learned shortlist improved two cases,
+tied nine and lost one (mean paired delta +0.0417). These are very small,
+descriptive comparisons on reused development rosters, not a search
+superiority result. Screening cost is a replayed logical budget, not
+measured runtime. No test-fold access, model promotion or change to the
+existing search/policy path occurred. Keep search disabled.
+
+The next experiment should increase training-only position-sensitive
+coverage and compare the frozen policy against authored and native
+search on a larger independent development panel with paired seeds.

@@ -1,0 +1,5170 @@
+{
+  "actual_new_combats": 1008,
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-dual-head",
+  "artifact_sha256": {
+    "compare-native/comparison/manifest.json": "16e7bac3fa9c07f0ac563aa19c6f08a2b25b64214a4d0619a2eab0a19e87f9a6",
+    "compare-native/comparison/report.json": "163285e68e2f670d51eb63eaab6d0ef3e616fee07841c9bc57da952b6485d388",
+    "compare-native/run.sh": "f3d7a70eade80484b71b70122421827b214b02bbb6e253e0508891c6f2db4e62",
+    "decision-native/decisions/plan.json": "f5b5ed000c5261c4505886d1b6f9ece5b9dda321bae27ee19e93457aafbac17b",
+    "decision-native/decisions/report.json": "a9f62b1c2fedcf2799c0bc13ec8235add6a7c816a76e37d1032443ed721953fc",
+    "decision-native/run.sh": "fd651e6b497689f73f3cf7748079900f808fb68f2ff4837224f9952785ee8836",
+    "native/dataset/dataset.json": "aaf02f5f65a91b8cdb7eca0219e7943cd06bb7e809297d5ad4b4332e41be96d9",
+    "native/dataset/plan.json": "443c89c63e6613f517ca0ae4f116d9517eb4571ae6c810e1814266419a19be5d",
+    "native/fresh-pool.json": "fe83e182e81165936cf9052f65e54b83c009fbd60ee7d760dc24cdad015b7647",
+    "native/run.sh": "595064f583264e2d8351c200a853b22990f883f4205adf0f86f4fb2ee9070a66"
+  },
+  "comparison": {
+    "active_parameters": {
+      "coupled": 1803,
+      "prediction": 1803,
+      "separate": 1835
+    },
+    "dataset_sha256": "ac0f69d4b2bf455f74ccd9408ffcfa23709aacdd5805e412a8b6082f828411b8",
+    "manifest_sha256": "16e7bac3fa9c07f0ac563aa19c6f08a2b25b64214a4d0619a2eab0a19e87f9a6",
+    "model_count": 9,
+    "parameters": 1835,
+    "ready_for_search": false,
+    "schema": "tft.ai.dual_head_experiment.v1",
+    "validation": {
+      "aggregate": {
+        "coupled": {
+          "brier": {
+            "max": 0.5963271684298922,
+            "mean": 0.5643920011487872,
+            "min": 0.5365142673339456,
+            "stdev": 0.030112171278873914
+          },
+          "log_loss": {
+            "max": 0.8854667348882004,
+            "mean": 0.8424057022366273,
+            "min": 0.8141123607891455,
+            "stdev": 0.037900200571916766
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.5954545454545455,
+            "mean": 0.5535353535353535,
+            "min": 0.48787878787878786,
+            "stdev": 0.05758240259367755
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.18181818181818182,
+            "mean": 0.15151515151515152,
+            "min": 0.12121212121212123,
+            "stdev": 0.030303030303030297
+          },
+          "macro_case.top1_regret": {
+            "max": 0.30303030303030304,
+            "mean": 0.24242424242424243,
+            "min": 0.18181818181818182,
+            "stdev": 0.06060606060606061
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.5954545454545455,
+            "mean": 0.5535353535353535,
+            "min": 0.48787878787878786,
+            "stdev": 0.05758240259367755
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.18181818181818182,
+            "mean": 0.15151515151515152,
+            "min": 0.12121212121212123,
+            "stdev": 0.030303030303030297
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.30303030303030304,
+            "mean": 0.24242424242424243,
+            "min": 0.18181818181818182,
+            "stdev": 0.06060606060606061
+          }
+        },
+        "prediction": {
+          "brier": {
+            "max": 0.589309774500533,
+            "mean": 0.5295202217669228,
+            "min": 0.4374690858869585,
+            "stdev": 0.0808981210535385
+          },
+          "log_loss": {
+            "max": 0.8995693431853771,
+            "mean": 0.7806238682051916,
+            "min": 0.6342958934694366,
+            "stdev": 0.1347399411855917
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.6303030303030304,
+            "mean": 0.5398989898989899,
+            "min": 0.48636363636363633,
+            "stdev": 0.07873444186298635
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.15151515151515152,
+            "mean": 0.1414141414141414,
+            "min": 0.12121212121212123,
+            "stdev": 0.017495462702715923
+          },
+          "macro_case.top1_regret": {
+            "max": 0.3939393939393939,
+            "mean": 0.32323232323232326,
+            "min": 0.2727272727272727,
+            "stdev": 0.06308078786261008
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.6303030303030304,
+            "mean": 0.5398989898989899,
+            "min": 0.48636363636363633,
+            "stdev": 0.07873444186298635
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.15151515151515152,
+            "mean": 0.1414141414141414,
+            "min": 0.12121212121212123,
+            "stdev": 0.017495462702715923
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.3939393939393939,
+            "mean": 0.32323232323232326,
+            "min": 0.2727272727272727,
+            "stdev": 0.06308078786261008
+          }
+        },
+        "separate": {
+          "brier": {
+            "max": 0.5622660408963327,
+            "mean": 0.5301768998091906,
+            "min": 0.47322076998579304,
+            "stdev": 0.04945746065549298
+          },
+          "log_loss": {
+            "max": 0.8074642346596128,
+            "mean": 0.756495728637046,
+            "min": 0.6760662471925887,
+            "stdev": 0.07047921383076707
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.546969696969697,
+            "mean": 0.5297979797979798,
+            "min": 0.503030303030303,
+            "stdev": 0.023488921119663612
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.24242424242424246,
+            "mean": 0.18181818181818185,
+            "min": 0.12121212121212123,
+            "stdev": 0.060606060606060615
+          },
+          "macro_case.top1_regret": {
+            "max": 0.36363636363636365,
+            "mean": 0.2828282828282829,
+            "min": 0.24242424242424246,
+            "stdev": 0.06998185081086372
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.546969696969697,
+            "mean": 0.5297979797979798,
+            "min": 0.503030303030303,
+            "stdev": 0.023488921119663612
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.24242424242424246,
+            "mean": 0.18181818181818185,
+            "min": 0.12121212121212123,
+            "stdev": 0.060606060606060615
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.36363636363636365,
+            "mean": 0.2828282828282829,
+            "min": 0.24242424242424246,
+            "stdev": 0.06998185081086372
+          }
+        }
+      },
+      "constant": {
+        "probability": {
+          "brier": 0.5003581118969309,
+          "censored": 1,
+          "combats": 288,
+          "completed": 287,
+          "counts": {
+            "draw": 0,
+            "loss": 147,
+            "win": 140
+          },
+          "log_loss": 0.6944326778485189
+        },
+        "ranking": {
+          "candidates": 96,
+          "cases": 24,
+          "comparable_cases": 11,
+          "comparable_pairs": 45,
+          "comparable_rosters": 11,
+          "completed_roots": 71,
+          "excluded_roots": 1,
+          "flat_cases": 13,
+          "flat_rosters": 13,
+          "macro_case": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.09090909090909091,
+            "top1_regret": 0.22727272727272727
+          },
+          "macro_roster": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.09090909090909091,
+            "top1_regret": 0.22727272727272727
+          },
+          "prediction_ties": 45,
+          "reference_ties": 99,
+          "rosters": 24,
+          "undefined_cases": 0,
+          "undefined_rosters": 0
+        }
+      },
+      "runs": [
+        {
+          "metrics": {
+            "brier": 0.4374690858869585,
+            "log_loss": 0.6342958934694366,
+            "macro_case.pairwise_accuracy": 0.48636363636363633,
+            "macro_case.shortlist_regret": 0.15151515151515152,
+            "macro_case.top1_regret": 0.2727272727272727,
+            "macro_roster.pairwise_accuracy": 0.48636363636363633,
+            "macro_roster.shortlist_regret": 0.15151515151515152,
+            "macro_roster.top1_regret": 0.2727272727272727
+          },
+          "objective": "prediction",
+          "prediction_ties": 0,
+          "seed": 21,
+          "worse_than_constant": [
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5365142673339456,
+            "log_loss": 0.8141123607891455,
+            "macro_case.pairwise_accuracy": 0.5954545454545455,
+            "macro_case.shortlist_regret": 0.12121212121212123,
+            "macro_case.top1_regret": 0.18181818181818182,
+            "macro_roster.pairwise_accuracy": 0.5954545454545455,
+            "macro_roster.shortlist_regret": 0.12121212121212123,
+            "macro_roster.top1_regret": 0.18181818181818182
+          },
+          "objective": "coupled",
+          "prediction_ties": 0,
+          "seed": 21,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.shortlist_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.47322076998579304,
+            "log_loss": 0.6760662471925887,
+            "macro_case.pairwise_accuracy": 0.5393939393939394,
+            "macro_case.shortlist_regret": 0.12121212121212123,
+            "macro_case.top1_regret": 0.24242424242424246,
+            "macro_roster.pairwise_accuracy": 0.5393939393939394,
+            "macro_roster.shortlist_regret": 0.12121212121212123,
+            "macro_roster.top1_regret": 0.24242424242424246
+          },
+          "objective": "separate",
+          "prediction_ties": 0,
+          "seed": 21,
+          "worse_than_constant": [
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.589309774500533,
+            "log_loss": 0.8995693431853771,
+            "macro_case.pairwise_accuracy": 0.503030303030303,
+            "macro_case.shortlist_regret": 0.12121212121212123,
+            "macro_case.top1_regret": 0.3939393939393939,
+            "macro_roster.pairwise_accuracy": 0.503030303030303,
+            "macro_roster.shortlist_regret": 0.12121212121212123,
+            "macro_roster.top1_regret": 0.3939393939393939
+          },
+          "objective": "prediction",
+          "prediction_ties": 0,
+          "seed": 22,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5963271684298922,
+            "log_loss": 0.8854667348882004,
+            "macro_case.pairwise_accuracy": 0.48787878787878786,
+            "macro_case.shortlist_regret": 0.15151515151515152,
+            "macro_case.top1_regret": 0.30303030303030304,
+            "macro_roster.pairwise_accuracy": 0.48787878787878786,
+            "macro_roster.shortlist_regret": 0.15151515151515152,
+            "macro_roster.top1_regret": 0.30303030303030304
+          },
+          "objective": "coupled",
+          "prediction_ties": 0,
+          "seed": 22,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5622660408963327,
+            "log_loss": 0.8074642346596128,
+            "macro_case.pairwise_accuracy": 0.503030303030303,
+            "macro_case.shortlist_regret": 0.24242424242424246,
+            "macro_case.top1_regret": 0.36363636363636365,
+            "macro_roster.pairwise_accuracy": 0.503030303030303,
+            "macro_roster.shortlist_regret": 0.24242424242424246,
+            "macro_roster.top1_regret": 0.36363636363636365
+          },
+          "objective": "separate",
+          "prediction_ties": 0,
+          "seed": 22,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.561781804913277,
+            "log_loss": 0.8080063679607609,
+            "macro_case.pairwise_accuracy": 0.6303030303030304,
+            "macro_case.shortlist_regret": 0.15151515151515152,
+            "macro_case.top1_regret": 0.30303030303030304,
+            "macro_roster.pairwise_accuracy": 0.6303030303030304,
+            "macro_roster.shortlist_regret": 0.15151515151515152,
+            "macro_roster.top1_regret": 0.30303030303030304
+          },
+          "objective": "prediction",
+          "prediction_ties": 0,
+          "seed": 23,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5603345676825237,
+            "log_loss": 0.8276380110325356,
+            "macro_case.pairwise_accuracy": 0.5772727272727273,
+            "macro_case.shortlist_regret": 0.18181818181818182,
+            "macro_case.top1_regret": 0.24242424242424246,
+            "macro_roster.pairwise_accuracy": 0.5772727272727273,
+            "macro_roster.shortlist_regret": 0.18181818181818182,
+            "macro_roster.top1_regret": 0.24242424242424246
+          },
+          "objective": "coupled",
+          "prediction_ties": 0,
+          "seed": 23,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5550438885454458,
+            "log_loss": 0.7859567040589366,
+            "macro_case.pairwise_accuracy": 0.546969696969697,
+            "macro_case.shortlist_regret": 0.18181818181818182,
+            "macro_case.top1_regret": 0.24242424242424246,
+            "macro_roster.pairwise_accuracy": 0.546969696969697,
+            "macro_roster.shortlist_regret": 0.18181818181818182,
+            "macro_roster.top1_regret": 0.24242424242424246
+          },
+          "objective": "separate",
+          "prediction_ties": 0,
+          "seed": 23,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        }
+      ]
+    }
+  },
+  "comparison_config": {
+    "classes": [
+      "win",
+      "draw",
+      "loss"
+    ],
+    "constant_pseudocount": 1,
+    "device": "cpu",
+    "direct_scale": 1.0,
+    "encoder": "sum",
+    "epochs": 50,
+    "k": 2,
+    "lr": 0.001,
+    "objectives": [
+      "prediction",
+      "coupled",
+      "separate"
+    ],
+    "optimizer": "Adam",
+    "panels_per_batch": 8,
+    "seeds": [
+      21,
+      22,
+      23
+    ],
+    "threads": 1,
+    "variant": "dual_head"
+  },
+  "comparison_training": {
+    "cases": 180,
+    "censored": 0,
+    "combats": 2160,
+    "completed": 2160,
+    "completed_roots": 540,
+    "constant": [
+      0.4692556634304207,
+      0.0009246417013407304,
+      0.5298196948682385
+    ],
+    "counts": {
+      "draw": 1,
+      "loss": 1145,
+      "win": 1014
+    },
+    "excluded_roots": 0,
+    "flat_cases": 107,
+    "optimizer_steps_per_model": 1150,
+    "paired_cases": 73,
+    "pairs": 288,
+    "undefined_cases": 0
+  },
+  "container_image_id": "sha256:def93b359ae61267c814e79b39f0c8a3f4657e537acf4e9dec92da4459b7bb08",
+  "dataset_config": {
+    "candidates": 4,
+    "combat_budget_upper_bound": 1008,
+    "seed": 202612211802,
+    "seeds": 3,
+    "train_cases": 60,
+    "validation_cases": 24
+  },
+  "dataset_summary": {
+    "train": {
+      "candidate_shortfall": 0,
+      "candidates": 240,
+      "cases": 60,
+      "censored": 0,
+      "combats": 720,
+      "completed": 720,
+      "coverage": {
+        "3-random": 10,
+        "3-structured": 10,
+        "4-random": 10,
+        "4-structured": 10,
+        "5-random": 10,
+        "5-structured": 10
+      },
+      "draws": 0,
+      "excluded_roots": 0,
+      "flat": 34,
+      "informative": 26,
+      "losses": 417,
+      "score": 0.42083333333333334,
+      "unscorable": 0,
+      "wins": 303
+    },
+    "validation": {
+      "candidate_shortfall": 0,
+      "candidates": 96,
+      "cases": 24,
+      "censored": 1,
+      "combats": 288,
+      "completed": 287,
+      "coverage": {
+        "3-random": 4,
+        "3-structured": 4,
+        "4-random": 4,
+        "4-structured": 4,
+        "5-random": 4,
+        "5-structured": 4
+      },
+      "draws": 0,
+      "excluded_roots": 1,
+      "flat": 13,
+      "informative": 11,
+      "losses": 147,
+      "score": 0.4878048780487805,
+      "unscorable": 0,
+      "wins": 140
+    }
+  },
+  "date": "2026-12-21",
+  "decision": {
+    "actual_combats": 128,
+    "actual_selection_combats": 0,
+    "cases": [
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "16b0dd655e9eac5b0ab023e51877023d35643555498078b20c2907b0be0dfaa0",
+            "outcomes": [
+              {
+                "native_seed": 2562684437,
+                "reward": -1.0,
+                "seed": 8000472090458769459,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2607077578,
+                "reward": -1.0,
+                "seed": 11243386861903993852,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1555809650,
+                "reward": -1.0,
+                "seed": 2773598512366958203,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3154772517,
+                "reward": -1.0,
+                "seed": 8948817389989658344,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "8815724bd29e2552477005cdcb8c3bf71d1ca2bec070467c606d0f8fe12f0c8c",
+            "outcomes": [
+              {
+                "native_seed": 2562684437,
+                "reward": -1.0,
+                "seed": 8000472090458769459,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2607077578,
+                "reward": -1.0,
+                "seed": 11243386861903993852,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1555809650,
+                "reward": -1.0,
+                "seed": 2773598512366958203,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3154772517,
+                "reward": -1.0,
+                "seed": 8948817389989658344,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "layout_hash": "fbd9625c6e571e17e80d172eff4db29840ccb41df9f1d9626ed2151df72ce62b",
+            "outcomes": [
+              {
+                "native_seed": 2562684437,
+                "reward": -1.0,
+                "seed": 8000472090458769459,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2607077578,
+                "reward": -1.0,
+                "seed": 11243386861903993852,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1555809650,
+                "reward": -1.0,
+                "seed": 2773598512366958203,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3154772517,
+                "reward": -1.0,
+                "seed": 8948817389989658344,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000007",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 0.0,
+          "learned_direct": 0.0,
+          "native_learned_shortlist": 0.0,
+          "native_random_shortlist": 0.0,
+          "native_uniform": 0.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "fb6ebef3a56d437274707815b543ba22be79c670fa182dc1b80c1f8f864e1211",
+            "outcomes": [
+              {
+                "native_seed": 1394064724,
+                "reward": 1.0,
+                "seed": 15278389947088067841,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 4103372994,
+                "reward": 1.0,
+                "seed": 6061652850523332572,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1631203477,
+                "reward": 1.0,
+                "seed": 8802758420073529200,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1074084676,
+                "reward": 1.0,
+                "seed": 7261026980230050755,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "42e6cd1147c6c2c54c60044783ae77e817bf7fc02188eb78588d5c3177dd39bd",
+            "outcomes": [
+              {
+                "native_seed": 1394064724,
+                "reward": 1.0,
+                "seed": 15278389947088067841,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 4103372994,
+                "reward": 1.0,
+                "seed": 6061652850523332572,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1631203477,
+                "reward": 1.0,
+                "seed": 8802758420073529200,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1074084676,
+                "reward": 1.0,
+                "seed": 7261026980230050755,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "layout_hash": "3ee592576b91623f421f3c268494609a84dc7d8b7ed562318712150dca8960ac",
+            "outcomes": [
+              {
+                "native_seed": 1394064724,
+                "reward": 1.0,
+                "seed": 15278389947088067841,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 4103372994,
+                "reward": 1.0,
+                "seed": 6061652850523332572,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1631203477,
+                "reward": 1.0,
+                "seed": 8802758420073529200,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1074084676,
+                "reward": 1.0,
+                "seed": 7261026980230050755,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000000",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 1.0,
+          "learned_direct": 1.0,
+          "native_learned_shortlist": 1.0,
+          "native_random_shortlist": 1.0,
+          "native_uniform": 1.0,
+          "random": 1.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "54a9ac6549d660523a329d5ebccbfa682c91985106f0aebde521bc96cbaa19e3",
+            "outcomes": [
+              {
+                "native_seed": 3572824242,
+                "reward": 1.0,
+                "seed": 18302598166282563348,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 4215954900,
+                "reward": 1.0,
+                "seed": 6614453543099898267,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 61427417,
+                "reward": 1.0,
+                "seed": 6503700689310660346,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2301030673,
+                "reward": 1.0,
+                "seed": 5905510004116102206,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "1f76af1db5198c6520400d784b79a16ee075ca3da543c0514b5c38c590e5b14f",
+            "outcomes": [
+              {
+                "native_seed": 3572824242,
+                "reward": -1.0,
+                "seed": 18302598166282563348,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 4215954900,
+                "reward": 1.0,
+                "seed": 6614453543099898267,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 61427417,
+                "reward": 1.0,
+                "seed": 6503700689310660346,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2301030673,
+                "reward": 1.0,
+                "seed": 5905510004116102206,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "layout_hash": "d9a37b6e126201e75c5172f920c0aa98e218c4ce7e21948400d1a6373a29f693",
+            "outcomes": [
+              {
+                "native_seed": 3572824242,
+                "reward": 1.0,
+                "seed": 18302598166282563348,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 4215954900,
+                "reward": -1.0,
+                "seed": 6614453543099898267,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 61427417,
+                "reward": 1.0,
+                "seed": 6503700689310660346,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2301030673,
+                "reward": 1.0,
+                "seed": 5905510004116102206,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000003",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.25,
+              "pairs": 4,
+              "worse": 1
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.25,
+              "pairs": 4,
+              "worse": 1
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 1,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.25,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 1,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.25,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 1,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.25,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 1,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.25,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 1,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 1
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.25,
+              "pairs": 4,
+              "worse": 1
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.25,
+              "pairs": 4,
+              "worse": 1
+            }
+          }
+        },
+        "scores": {
+          "authored": 1.0,
+          "learned_direct": 1.0,
+          "native_learned_shortlist": 1.0,
+          "native_random_shortlist": 0.75,
+          "native_uniform": 1.0,
+          "random": 0.75
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.75,
+            "wins": 3
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 1,
+            "score": 0.75,
+            "wins": 3
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "96ec3d2ccd44e03797e7ffbaf072e2ff91962b2e01257feb442441ba50c24875",
+            "outcomes": [
+              {
+                "native_seed": 3962545564,
+                "reward": -1.0,
+                "seed": 12021602653036026020,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 4134443934,
+                "reward": -1.0,
+                "seed": 1751102741626654772,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1067855770,
+                "reward": -1.0,
+                "seed": 15052520125579353306,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 630470953,
+                "reward": -1.0,
+                "seed": 11944951596976537229,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "0414989c667cdff0270466a1354e3d54a0fb69307b2f6733d80ffc44993a4713",
+            "outcomes": [
+              {
+                "native_seed": 3962545564,
+                "reward": -1.0,
+                "seed": 12021602653036026020,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 4134443934,
+                "reward": -1.0,
+                "seed": 1751102741626654772,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1067855770,
+                "reward": -1.0,
+                "seed": 15052520125579353306,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 630470953,
+                "reward": -1.0,
+                "seed": 11944951596976537229,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000016",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 0.0,
+          "learned_direct": 0.0,
+          "native_learned_shortlist": 0.0,
+          "native_random_shortlist": 0.0,
+          "native_uniform": 0.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "3151a06fadeeb1640d8fe084fc35244a368a01db5074cbd347971d7caf0cf6e9",
+            "outcomes": [
+              {
+                "native_seed": 2160035039,
+                "reward": 1.0,
+                "seed": 7478239298430166302,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 78883976,
+                "reward": 1.0,
+                "seed": 11591006797077555049,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 292639999,
+                "reward": 1.0,
+                "seed": 14181206221207625180,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 3752601667,
+                "reward": 1.0,
+                "seed": 2275782017811316404,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "c625157140b04f201e98a7c4a71ec31ba376c045c9cd658546be71ea562de81b",
+            "outcomes": [
+              {
+                "native_seed": 2160035039,
+                "reward": -1.0,
+                "seed": 7478239298430166302,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 78883976,
+                "reward": -1.0,
+                "seed": 11591006797077555049,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 292639999,
+                "reward": 1.0,
+                "seed": 14181206221207625180,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 3752601667,
+                "reward": 1.0,
+                "seed": 2275782017811316404,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000011",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            }
+          }
+        },
+        "scores": {
+          "authored": 1.0,
+          "learned_direct": 1.0,
+          "native_learned_shortlist": 1.0,
+          "native_random_shortlist": 1.0,
+          "native_uniform": 1.0,
+          "random": 0.5
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 2,
+            "score": 0.5,
+            "wins": 2
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "0522c668fd327e48a9589823fb40f0239a8db3badee28bf6eb2ef90d4c5545a8",
+            "outcomes": [
+              {
+                "native_seed": 4046302650,
+                "reward": 1.0,
+                "seed": 4042605626495424414,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2340806781,
+                "reward": 1.0,
+                "seed": 4258130804472765951,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2898483309,
+                "reward": 1.0,
+                "seed": 17552219376031050207,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 3532473469,
+                "reward": 1.0,
+                "seed": 11046237244242842064,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "042d9e12e1fb3854d43f3e95f4855cd58671799d4df5b23a07cf2a88e4605a72",
+            "outcomes": [
+              {
+                "native_seed": 4046302650,
+                "reward": 1.0,
+                "seed": 4042605626495424414,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2340806781,
+                "reward": 1.0,
+                "seed": 4258130804472765951,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2898483309,
+                "reward": 1.0,
+                "seed": 17552219376031050207,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 3532473469,
+                "reward": 1.0,
+                "seed": 11046237244242842064,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "layout_hash": "bdd32496bb3d91c8597f585e68457eb2b9d5da8c92b8fbb182a003c201227513",
+            "outcomes": [
+              {
+                "native_seed": 4046302650,
+                "reward": 1.0,
+                "seed": 4042605626495424414,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2340806781,
+                "reward": 1.0,
+                "seed": 4258130804472765951,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2898483309,
+                "reward": 1.0,
+                "seed": 17552219376031050207,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 3532473469,
+                "reward": 1.0,
+                "seed": 11046237244242842064,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000004",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 1.0,
+          "learned_direct": 1.0,
+          "native_learned_shortlist": 1.0,
+          "native_random_shortlist": 1.0,
+          "native_uniform": 1.0,
+          "random": 1.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "1857dff4229d0abd6b52f21f87022195a4a60e13813a290411927b9dc613e0b7",
+            "outcomes": [
+              {
+                "native_seed": 2248033219,
+                "reward": -1.0,
+                "seed": 4652040092097018383,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3249736856,
+                "reward": 1.0,
+                "seed": 12511194796080566758,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2108334368,
+                "reward": 1.0,
+                "seed": 2823603830324270438,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2240199586,
+                "reward": -1.0,
+                "seed": 12663595686080724469,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "bc63636d8cf1cddb245f65b3490c8071caae175789c6b491c5fd1efbf470ea9d",
+            "outcomes": [
+              {
+                "native_seed": 2248033219,
+                "reward": -1.0,
+                "seed": 4652040092097018383,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3249736856,
+                "reward": -1.0,
+                "seed": 12511194796080566758,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2108334368,
+                "reward": -1.0,
+                "seed": 2823603830324270438,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2240199586,
+                "reward": -1.0,
+                "seed": 12663595686080724469,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "layout_hash": "8202ef5e08870779bb137688c376ab3ac56f7e7d567e059a09cf32fe6c962aca",
+            "outcomes": [
+              {
+                "native_seed": 2248033219,
+                "reward": 1.0,
+                "seed": 4652040092097018383,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 3249736856,
+                "reward": 1.0,
+                "seed": 12511194796080566758,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2108334368,
+                "reward": 1.0,
+                "seed": 2823603830324270438,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2240199586,
+                "reward": 1.0,
+                "seed": 12663595686080724469,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000019",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 2,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.5,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.5,
+              "pairs": 4,
+              "worse": 2
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 0,
+              "excluded_pairs": 0,
+              "mean_score_delta": -1.0,
+              "pairs": 4,
+              "worse": 4
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 0,
+              "excluded_pairs": 0,
+              "mean_score_delta": -1.0,
+              "pairs": 4,
+              "worse": 4
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 2,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.5,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 2,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.5,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 2,
+              "completed_pairs": 4,
+              "equal": 2,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.5,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 4,
+              "completed_pairs": 4,
+              "equal": 0,
+              "excluded_pairs": 0,
+              "mean_score_delta": 1.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 0.5,
+          "learned_direct": 0.5,
+          "native_learned_shortlist": 0.5,
+          "native_random_shortlist": 1.0,
+          "native_uniform": 0.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 2,
+            "score": 0.5,
+            "wins": 2
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 2,
+            "score": 0.5,
+            "wins": 2
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 2,
+            "score": 0.5,
+            "wins": 2
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "cb383d2f6ab2a907043439cfcbe9984fa53e64d937183345e28e29b70492d826",
+            "outcomes": [
+              {
+                "native_seed": 3269817761,
+                "reward": -1.0,
+                "seed": 2030320681346255753,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2643623273,
+                "reward": -1.0,
+                "seed": 18046776979197334665,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2790119144,
+                "reward": -1.0,
+                "seed": 23985441477713395,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 158310367,
+                "reward": -1.0,
+                "seed": 1582564499602288931,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "8eaa51566e52170d0630a71b9cfcfe04f9e0c9bf13aeb1e80497247116726f02",
+            "outcomes": [
+              {
+                "native_seed": 3269817761,
+                "reward": -1.0,
+                "seed": 2030320681346255753,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2643623273,
+                "reward": -1.0,
+                "seed": 18046776979197334665,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2790119144,
+                "reward": -1.0,
+                "seed": 23985441477713395,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 158310367,
+                "reward": -1.0,
+                "seed": 1582564499602288931,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "layout_hash": "8924e62ae733b1648a6665c29a371c19bf4f6f7ee6fa4c2d0629f24d412897c8",
+            "outcomes": [
+              {
+                "native_seed": 3269817761,
+                "reward": -1.0,
+                "seed": 2030320681346255753,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2643623273,
+                "reward": -1.0,
+                "seed": 18046776979197334665,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2790119144,
+                "reward": -1.0,
+                "seed": 23985441477713395,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 158310367,
+                "reward": -1.0,
+                "seed": 1582564499602288931,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000028",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 0.0,
+          "learned_direct": 0.0,
+          "native_learned_shortlist": 0.0,
+          "native_random_shortlist": 0.0,
+          "native_uniform": 0.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "262a19586fc330b52a9c350418c35ac771a1ed64b6a3d97858016a34ae760c98",
+            "outcomes": [
+              {
+                "native_seed": 323914857,
+                "reward": -1.0,
+                "seed": 15683559476242055517,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2592617441,
+                "reward": -1.0,
+                "seed": 17093683042155379054,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1962710252,
+                "reward": -1.0,
+                "seed": 13425523148743820201,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 321073273,
+                "reward": -1.0,
+                "seed": 17328581187479683246,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "84d6e5f095c81038a1f5b74cc2073f35cfe1d79e57afc7f19e3b3e27afcdc300",
+            "outcomes": [
+              {
+                "native_seed": 323914857,
+                "reward": -1.0,
+                "seed": 15683559476242055517,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2592617441,
+                "reward": -1.0,
+                "seed": 17093683042155379054,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1962710252,
+                "reward": -1.0,
+                "seed": 13425523148743820201,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 321073273,
+                "reward": -1.0,
+                "seed": 17328581187479683246,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000009",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 0.0,
+          "learned_direct": 0.0,
+          "native_learned_shortlist": 0.0,
+          "native_random_shortlist": 0.0,
+          "native_uniform": 0.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "779cae3eb4ae2d7ca1f3f6e49f3d024c808aeb7eb434d24f2190c592f4679b47",
+            "outcomes": [
+              {
+                "native_seed": 1902909460,
+                "reward": 1.0,
+                "seed": 6475749885115291204,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1265203449,
+                "reward": 1.0,
+                "seed": 15888774773487486431,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 699049159,
+                "reward": 1.0,
+                "seed": 8548724585501259615,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1764532690,
+                "reward": 1.0,
+                "seed": 17415285684974904293,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "1251cc121833eaf663e7a8ddc7427656f7c7775e95f7c12d45809b0a551ebc84",
+            "outcomes": [
+              {
+                "native_seed": 1902909460,
+                "reward": -1.0,
+                "seed": 6475749885115291204,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1265203449,
+                "reward": -1.0,
+                "seed": 15888774773487486431,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 699049159,
+                "reward": -1.0,
+                "seed": 8548724585501259615,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1764532690,
+                "reward": -1.0,
+                "seed": 17415285684974904293,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "layout_hash": "e6b7faaeb0a4613f34682f70b21b91c69080546501bc6138ef09eea3b247111b",
+            "outcomes": [
+              {
+                "native_seed": 1902909460,
+                "reward": 1.0,
+                "seed": 6475749885115291204,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1265203449,
+                "reward": -1.0,
+                "seed": 15888774773487486431,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 699049159,
+                "reward": -1.0,
+                "seed": 8548724585501259615,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 1764532690,
+                "reward": -1.0,
+                "seed": 17415285684974904293,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000020",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 1,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.75,
+              "pairs": 4,
+              "worse": 3
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 0,
+              "excluded_pairs": 0,
+              "mean_score_delta": -1.0,
+              "pairs": 4,
+              "worse": 4
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 3,
+              "completed_pairs": 4,
+              "equal": 1,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.75,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 3,
+              "completed_pairs": 4,
+              "equal": 1,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.75,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 3,
+              "completed_pairs": 4,
+              "equal": 1,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.75,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 3,
+              "completed_pairs": 4,
+              "equal": 1,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.75,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 3,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.25,
+              "pairs": 4,
+              "worse": 1
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 1,
+              "excluded_pairs": 0,
+              "mean_score_delta": -0.75,
+              "pairs": 4,
+              "worse": 3
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 0,
+              "excluded_pairs": 0,
+              "mean_score_delta": -1.0,
+              "pairs": 4,
+              "worse": 4
+            }
+          }
+        },
+        "scores": {
+          "authored": 1.0,
+          "learned_direct": 1.0,
+          "native_learned_shortlist": 1.0,
+          "native_random_shortlist": 0.25,
+          "native_uniform": 1.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 3,
+            "score": 0.25,
+            "wins": 1
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "d5085d274a6e7d0682a829d1ef5f8895fed8aca859ec82f8acc9aac4b35c369a",
+            "outcomes": [
+              {
+                "native_seed": 3598376739,
+                "reward": 1.0,
+                "seed": 12694517872038620744,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1035646483,
+                "reward": 1.0,
+                "seed": 10208397961131237950,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2052142341,
+                "reward": 1.0,
+                "seed": 5905244624237238051,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2121173781,
+                "reward": 1.0,
+                "seed": 7292006590470938384,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "23ba932aa73f506f962892bb645a4d1d6ac5f9850573c20c46a96243dda3b436",
+            "outcomes": [
+              {
+                "native_seed": 3598376739,
+                "reward": 1.0,
+                "seed": 12694517872038620744,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 1035646483,
+                "reward": 1.0,
+                "seed": 10208397961131237950,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2052142341,
+                "reward": 1.0,
+                "seed": 5905244624237238051,
+                "time_limit": false,
+                "winner": 1
+              },
+              {
+                "native_seed": 2121173781,
+                "reward": 1.0,
+                "seed": 7292006590470938384,
+                "time_limit": false,
+                "winner": 1
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000033",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 1.0,
+          "learned_direct": 1.0,
+          "native_learned_shortlist": 1.0,
+          "native_random_shortlist": 1.0,
+          "native_uniform": 1.0,
+          "random": 1.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 0,
+            "score": 1.0,
+            "wins": 4
+          }
+        }
+      },
+      {
+        "candidates": [
+          {
+            "index": 0,
+            "layout_hash": "97f7161939761c8fb5d8a7afae54187473febc2a614741910e8942d31ec38505",
+            "outcomes": [
+              {
+                "native_seed": 2052442090,
+                "reward": -1.0,
+                "seed": 7333167995245234846,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 290112508,
+                "reward": -1.0,
+                "seed": 2721588473313802555,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2991881058,
+                "reward": -1.0,
+                "seed": 18017339776986125230,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3592924372,
+                "reward": -1.0,
+                "seed": 9744809235182435411,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "layout_hash": "47c4a846e1e631ce7266e8e6922eb04584e4eb5743e918735df1f3df64a7d4af",
+            "outcomes": [
+              {
+                "native_seed": 2052442090,
+                "reward": -1.0,
+                "seed": 7333167995245234846,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 290112508,
+                "reward": -1.0,
+                "seed": 2721588473313802555,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2991881058,
+                "reward": -1.0,
+                "seed": 18017339776986125230,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3592924372,
+                "reward": -1.0,
+                "seed": 9744809235182435411,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "layout_hash": "b9f56dc1ded9f3aa020fd7d24ee29a00b95e6286d4469728ea74a4de0a581500",
+            "outcomes": [
+              {
+                "native_seed": 2052442090,
+                "reward": -1.0,
+                "seed": 7333167995245234846,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 290112508,
+                "reward": -1.0,
+                "seed": 2721588473313802555,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 2991881058,
+                "reward": -1.0,
+                "seed": 18017339776986125230,
+                "time_limit": false,
+                "winner": 2
+              },
+              {
+                "native_seed": 3592924372,
+                "reward": -1.0,
+                "seed": 9744809235182435411,
+                "time_limit": false,
+                "winner": 2
+              }
+            ]
+          }
+        ],
+        "completed_roots": 4,
+        "excluded_roots": 0,
+        "id": "validation-00000012",
+        "paired_vs": {
+          "authored": {
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_random_shortlist": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_uniform": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          },
+          "native_uniform": {
+            "authored": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "learned_direct": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_learned_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "native_random_shortlist": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            },
+            "random": {
+              "better": 0,
+              "completed_pairs": 4,
+              "equal": 4,
+              "excluded_pairs": 0,
+              "mean_score_delta": 0.0,
+              "pairs": 4,
+              "worse": 0
+            }
+          }
+        },
+        "scores": {
+          "authored": 0.0,
+          "learned_direct": 0.0,
+          "native_learned_shortlist": 0.0,
+          "native_random_shortlist": 0.0,
+          "native_uniform": 0.0,
+          "random": 0.0
+        },
+        "summaries": {
+          "authored": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "learned_direct": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_learned_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_random_shortlist": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "native_uniform": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          },
+          "random": {
+            "censored": 0,
+            "combats": 4,
+            "completed": 4,
+            "draws": 0,
+            "losses": 4,
+            "score": 0.0,
+            "wins": 0
+          }
+        }
+      }
+    ],
+    "censored_combats": 0,
+    "config": {
+      "cases": 12,
+      "evaluation_seeds": 4,
+      "seed": 202612211803
+    },
+    "frozen_case_choices": [
+      {
+        "id": "validation-00000007",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 2,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.0,
+            2.6666666666666665,
+            2.6666666666666665,
+            3.6666666666666665
+          ],
+          "proposal_seed": 1200337199946630906,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              1
+            ],
+            "native_random_shortlist": [
+              2,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          8000472090458769459,
+          11243386861903993852,
+          2773598512366958203,
+          8948817389989658344
+        ]
+      },
+      {
+        "id": "validation-00000000",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 2,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 1,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 2,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.6666666666666667,
+            4.0,
+            1.3333333333333333,
+            3.0
+          ],
+          "proposal_seed": 2595783169207984484,
+          "shortlists": {
+            "native_learned_shortlist": [
+              2,
+              0
+            ],
+            "native_random_shortlist": [
+              3,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          15278389947088067841,
+          6061652850523332572,
+          8802758420073529200,
+          7261026980230050755
+        ]
+      },
+      {
+        "id": "validation-00000003",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 2,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.0,
+            4.0,
+            2.3333333333333335,
+            2.6666666666666665
+          ],
+          "proposal_seed": 8923409865625260823,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              2
+            ],
+            "native_random_shortlist": [
+              1,
+              2
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          18302598166282563348,
+          6614453543099898267,
+          6503700689310660346,
+          5905510004116102206
+        ]
+      },
+      {
+        "id": "validation-00000016",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 1,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.3333333333333333,
+            2.3333333333333335,
+            3.6666666666666665,
+            2.6666666666666665
+          ],
+          "proposal_seed": 18288180571020641351,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              1
+            ],
+            "native_random_shortlist": [
+              3,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          12021602653036026020,
+          1751102741626654772,
+          15052520125579353306,
+          11944951596976537229
+        ]
+      },
+      {
+        "id": "validation-00000011",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 0,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.6666666666666667,
+            2.6666666666666665,
+            2.0,
+            3.6666666666666665
+          ],
+          "proposal_seed": 11446222471916839340,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              2
+            ],
+            "native_random_shortlist": [
+              0,
+              2
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          7478239298430166302,
+          11591006797077555049,
+          14181206221207625180,
+          2275782017811316404
+        ]
+      },
+      {
+        "id": "validation-00000004",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 3,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 0,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 3,
+            "random": 1
+          },
+          "mean_ranks": [
+            2.0,
+            2.6666666666666665,
+            3.6666666666666665,
+            1.6666666666666667
+          ],
+          "proposal_seed": 5752192803544997841,
+          "shortlists": {
+            "native_learned_shortlist": [
+              3,
+              0
+            ],
+            "native_random_shortlist": [
+              3,
+              0
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          4042605626495424414,
+          4258130804472765951,
+          17552219376031050207,
+          11046237244242842064
+        ]
+      },
+      {
+        "id": "validation-00000019",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 3,
+          "native_uniform": 1,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.0,
+            3.3333333333333335,
+            2.6666666666666665,
+            3.0
+          ],
+          "proposal_seed": 15718256686336344224,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              2
+            ],
+            "native_random_shortlist": [
+              2,
+              3
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          4652040092097018383,
+          12511194796080566758,
+          2823603830324270438,
+          12663595686080724469
+        ]
+      },
+      {
+        "id": "validation-00000028",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 2,
+          "native_learned_shortlist": 1,
+          "native_random_shortlist": 0,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 2,
+            "random": 1
+          },
+          "mean_ranks": [
+            3.0,
+            2.0,
+            1.6666666666666667,
+            3.3333333333333335
+          ],
+          "proposal_seed": 7420065613902295148,
+          "shortlists": {
+            "native_learned_shortlist": [
+              2,
+              1
+            ],
+            "native_random_shortlist": [
+              0,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          2030320681346255753,
+          18046776979197334665,
+          23985441477713395,
+          1582564499602288931
+        ]
+      },
+      {
+        "id": "validation-00000009",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 0,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.6666666666666667,
+            4.0,
+            2.6666666666666665,
+            1.6666666666666667
+          ],
+          "proposal_seed": 5711239958020912735,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              3
+            ],
+            "native_random_shortlist": [
+              0,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          15683559476242055517,
+          17093683042155379054,
+          13425523148743820201,
+          17328581187479683246
+        ]
+      },
+      {
+        "id": "validation-00000020",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 2,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.6666666666666667,
+            3.0,
+            2.6666666666666665,
+            2.6666666666666665
+          ],
+          "proposal_seed": 17046071661899817718,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              2
+            ],
+            "native_random_shortlist": [
+              2,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          6475749885115291204,
+          15888774773487486431,
+          8548724585501259615,
+          17415285684974904293
+        ]
+      },
+      {
+        "id": "validation-00000033",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 0,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 0,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 0,
+            "random": 1
+          },
+          "mean_ranks": [
+            1.0,
+            2.3333333333333335,
+            2.6666666666666665,
+            4.0
+          ],
+          "proposal_seed": 7525091526824139291,
+          "shortlists": {
+            "native_learned_shortlist": [
+              0,
+              1
+            ],
+            "native_random_shortlist": [
+              2,
+              0
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          12694517872038620744,
+          10208397961131237950,
+          5905244624237238051,
+          7292006590470938384
+        ]
+      },
+      {
+        "id": "validation-00000012",
+        "methods": {
+          "authored": 0,
+          "learned_direct": 2,
+          "native_learned_shortlist": 0,
+          "native_random_shortlist": 1,
+          "native_uniform": 0,
+          "random": 1
+        },
+        "proposal": {
+          "direct": {
+            "authored": 0,
+            "learned_direct": 2,
+            "random": 1
+          },
+          "mean_ranks": [
+            2.3333333333333335,
+            3.3333333333333335,
+            1.0,
+            3.3333333333333335
+          ],
+          "proposal_seed": 16075283024022403963,
+          "shortlists": {
+            "native_learned_shortlist": [
+              2,
+              0
+            ],
+            "native_random_shortlist": [
+              2,
+              1
+            ],
+            "native_uniform": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "reference_roots": [
+          7333167995245234846,
+          2721588473313802555,
+          18017339776986125230,
+          9744809235182435411
+        ]
+      }
+    ],
+    "logical_evaluation_combats": 288,
+    "logical_selection_combats_per_case": {
+      "authored": 0,
+      "learned_direct": 0,
+      "native_learned_shortlist": 4,
+      "native_random_shortlist": 4,
+      "native_uniform": 4,
+      "random": 0
+    },
+    "models": {
+      "artifacts_sha256": {
+        "coupled-21.json": "6ecadea059af2dd5ed5b91dfbd25ba70d8521e188f4e3c1a5293947195a7b3f2",
+        "coupled-21.pt": "d9adbc4837f6e79e7272ca752ae2538527ac6c31cc5b16de1e474ce665a0308b",
+        "coupled-22.json": "b8c3a43076b305bced157fae15441cacb1af1cfd3491b4791d49f2f03d18ee2f",
+        "coupled-22.pt": "32fb9e26ec0ff0c29608777488b4aca1b5b17a857576e8b4741611b7f1bd0e3e",
+        "coupled-23.json": "9dc4161290b925cb5605eaecc64e91fe4cffbf81a178281c66decc9c607c3910",
+        "coupled-23.pt": "cbe44aec3882398eb1b5d7c2f57d06685e508857109d1dc33c7b83b5ca625cfe",
+        "prediction-21.json": "45e9f6dcd6435a2321770acfc3ca14f82b697ec9ed7424fd6379b1eadaa110aa",
+        "prediction-21.pt": "2754066d868a2007836eb9eac6cd95d0733d817a1329b42e487bd3c53dd94189",
+        "prediction-22.json": "20d47cbcb3a02f4f396019a1a7a616b3a872a45e71e579a00581b86911344044",
+        "prediction-22.pt": "9a672db37fb5af60ddf43fdf963657316e45cf30a942ca05b580c06359d60339",
+        "prediction-23.json": "d144f9b12bd633793a4007e7ecbb71e0fe80623aff3e25fdc4e21ea106bdc53c",
+        "prediction-23.pt": "bdafb705f462a1291960ddacc395cd9d8461bdf477a65c5a7c9e4362e45ffbae",
+        "separate-21.json": "426ac59e2fad91892bc3772c07f1f9b9648d80f45e8e80d424a9fc424490ec82",
+        "separate-21.pt": "6c87b6fb3fea1aaf7c67f84b6f63dc97568ffd616581843049c19b8bf27d552d",
+        "separate-22.json": "f1d182b9d8eef51a0b3d830df832df3653f1ce9bf334adc2f300c75f5de7492e",
+        "separate-22.pt": "dff587e3d74f5a8928526751cc4b7f3ebd1bd6d8c389a09c53e994f68687f71b",
+        "separate-23.json": "9156c06119a75b575ebc764d20870d5ae758d436bb1d4964f1a6cb225e0c1872",
+        "separate-23.pt": "55d48661100f44d5c3159e86676c82b54e143072ca52ae24a509c3eae8123306"
+      },
+      "config": {
+        "classes": [
+          "win",
+          "draw",
+          "loss"
+        ],
+        "constant_pseudocount": 1,
+        "device": "cpu",
+        "direct_scale": 1.0,
+        "encoder": "sum",
+        "epochs": 50,
+        "k": 2,
+        "lr": 0.001,
+        "objectives": [
+          "prediction",
+          "coupled",
+          "separate"
+        ],
+        "optimizer": "Adam",
+        "panels_per_batch": 8,
+        "seeds": [
+          21,
+          22,
+          23
+        ],
+        "threads": 1,
+        "variant": "dual_head"
+      },
+      "ensemble_seeds": [
+        21,
+        22,
+        23
+      ],
+      "manifest_sha256": "16e7bac3fa9c07f0ac563aa19c6f08a2b25b64214a4d0619a2eab0a19e87f9a6",
+      "objective": "separate",
+      "report_sha256": "163285e68e2f670d51eb63eaab6d0ef3e616fee07841c9bc57da952b6485d388"
+    },
+    "plan_sha256": "d3609ebd9415b5c7346481b520d64a8603176a971d378e666ef49b5c45787581",
+    "report_sha256": "25aac8da7a412b91299e89ca9af2af97e33ee8dbe8ea528d08342d09e9e25336",
+    "summary": {
+      "cases": 12,
+      "completed_roots": 48,
+      "excluded_roots": 0,
+      "flat_cases": 8,
+      "macro_case_scores": {
+        "authored": 0.5416666666666666,
+        "learned_direct": 0.5416666666666666,
+        "native_learned_shortlist": 0.5416666666666666,
+        "native_random_shortlist": 0.5,
+        "native_uniform": 0.5,
+        "random": 0.3541666666666667
+      },
+      "paired_vs": {
+        "authored": {
+          "learned_direct": {
+            "better_cases": 0,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.0,
+            "scored_cases": 12,
+            "tied_cases": 12,
+            "worse_cases": 0
+          },
+          "native_learned_shortlist": {
+            "better_cases": 0,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.0,
+            "scored_cases": 12,
+            "tied_cases": 12,
+            "worse_cases": 0
+          },
+          "native_random_shortlist": {
+            "better_cases": 1,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 2
+          },
+          "native_uniform": {
+            "better_cases": 0,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 11,
+            "worse_cases": 1
+          },
+          "random": {
+            "better_cases": 0,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.1875,
+            "scored_cases": 12,
+            "tied_cases": 8,
+            "worse_cases": 4
+          }
+        },
+        "native_random_shortlist": {
+          "authored": {
+            "better_cases": 2,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 1
+          },
+          "learned_direct": {
+            "better_cases": 2,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 1
+          },
+          "native_learned_shortlist": {
+            "better_cases": 2,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 1
+          },
+          "native_uniform": {
+            "better_cases": 2,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.0,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 1
+          },
+          "random": {
+            "better_cases": 0,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.14583333333333334,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 3
+          }
+        },
+        "native_uniform": {
+          "authored": {
+            "better_cases": 1,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 11,
+            "worse_cases": 0
+          },
+          "learned_direct": {
+            "better_cases": 1,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 11,
+            "worse_cases": 0
+          },
+          "native_learned_shortlist": {
+            "better_cases": 1,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.041666666666666664,
+            "scored_cases": 12,
+            "tied_cases": 11,
+            "worse_cases": 0
+          },
+          "native_random_shortlist": {
+            "better_cases": 1,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.0,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 2
+          },
+          "random": {
+            "better_cases": 0,
+            "completed_pairs": 48,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.14583333333333334,
+            "scored_cases": 12,
+            "tied_cases": 9,
+            "worse_cases": 3
+          }
+        }
+      },
+      "scored_cases": 12,
+      "undefined_cases": 0
+    }
+  },
+  "excluded_rosters": 3408,
+  "interpretation": "All methods use development data only. The ranking head improves mean log loss versus the coupled arm but not mean ranking accuracy. All learned arms trail the constant on mean Brier and log loss. Decision comparisons replay fixed screening receipts and evaluate committed choices on fresh paired roots; the 12 validation matchups are reused development rosters, not independent test evidence. No model selection, deployment or test evaluation. Search remains disabled.",
+  "matched_initial_weights_sha256": {
+    "21": "239528c79962c462761923b04c998f6118731f6804c1802d21770a14109ed8b4",
+    "22": "9a637f26695ab92bb42cf10bddbf47b3dba46c42f277a5846c31f62b510cc0e3",
+    "23": "524c02e4aece33f2f3a7b6870426beb39c3954371fdc3f5bbd6fef1022aa6360"
+  },
+  "matched_orders_sha256": {
+    "21": "b43d6018fcaa8406f8dcb1b4d9e860db8469fce010cc4b7a04e5e0161b96681b",
+    "22": "3eee520a4ca4cda93c4efe6f4ca7e55e377dfb9eba0718f8f1ef5bd4fab1c1c7",
+    "23": "612981b5abc500a5eab96e878f7213f0b0afcc3d09f37f365cd26725c7d1cee4"
+  },
+  "native_data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "pool_counts": {
+    "test": 36,
+    "train": 180,
+    "validation": 72
+  },
+  "revisions": {
+    "compare-native": "287f76128be18fb92755d46c32fcb6064143762b",
+    "decision-native": "287f76128be18fb92755d46c32fcb6064143762b",
+    "native": "c5ba047c5481e07f6a0328f0de18aab0982cc4a7"
+  },
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.dual_head_decisions_native_receipt.v1",
+  "source_tests": {
+    "passed": 406,
+    "scope": "focused integrated source-only suites",
+    "subtests_passed": 51
+  },
+  "training_sources": [
+    {
+      "artifact_sha256": "aaf02f5f65a91b8cdb7eca0219e7943cd06bb7e809297d5ad4b4332e41be96d9",
+      "dataset_sha256": "ac0f69d4b2bf455f74ccd9408ffcfa23709aacdd5805e412a8b6082f828411b8",
+      "plan_sha256": "79bed0a4e2e826b8ad972706ec0063d864c25804c3a30a926d29a7e679e0051c",
+      "pool_sha256": "0c8f3dffaeee0693fd93249d84bfa2bb6a1537e5d1ed207a8fd8f4aa01adf6b8",
+      "role": "primary",
+      "seed_mapping_sha256": "315ffca9460cae8cda5d703b13e3a41680048770e31471e877a17d182c8054f4",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 240,
+        "cases": 60,
+        "censored": 0,
+        "combats": 720,
+        "completed": 720,
+        "coverage": {
+          "3-random": 10,
+          "3-structured": 10,
+          "4-random": 10,
+          "4-structured": 10,
+          "5-random": 10,
+          "5-structured": 10
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 34,
+        "informative": 26,
+        "losses": 417,
+        "score": 0.42083333333333334,
+        "unscorable": 0,
+        "wins": 303
+      }
+    },
+    {
+      "artifact_sha256": "2c705a9f93a1683e69923a3d4f200f673ac0f96fdbbe06cc47c00ec3972a4716",
+      "dataset_sha256": "3472d3e0d354a33ea1b661bc8df35e91c24308c6c447c3cc23157821f7b45602",
+      "plan_sha256": "03f1a9273f68c74b6544632c88d8b8497c05a20411363a08f5505a798e47f5d2",
+      "pool_sha256": "f022a6b24aa2d9869cfedae6caf102e9b5c4253015d16f1c5c93ef3c85e8ccd5",
+      "role": "extra_train",
+      "seed_mapping_sha256": "2a3ce53824f700fb7b2f93889b1aa33e5a0be1ae13614af86f27e864ccf8b5e8",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 96,
+        "cases": 24,
+        "censored": 0,
+        "combats": 288,
+        "completed": 288,
+        "coverage": {
+          "3-random": 4,
+          "3-structured": 4,
+          "4-random": 4,
+          "4-structured": 4,
+          "5-random": 4,
+          "5-structured": 4
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 12,
+        "informative": 12,
+        "losses": 172,
+        "score": 0.4027777777777778,
+        "unscorable": 0,
+        "wins": 116
+      }
+    },
+    {
+      "artifact_sha256": "6b16747f1185436a3c4f961ef1471c1d746045773cdfc6fc2253b9dd76350cec",
+      "dataset_sha256": "66851f1bec2b5386fce269875f655388d14ad9e8001ce2fc4a6ccfe738896208",
+      "plan_sha256": "af0bcf49ba797b861fc2205052bd65bdd0367d9b7db9b266e97f6a3c0997d601",
+      "pool_sha256": "7caf9127e9ebd80ad7946273a034dfc91da2e9315481ffb8083a936a97779174",
+      "role": "extra_train",
+      "seed_mapping_sha256": "04d06ee7aca4d22d91f0aa135ae636d174c192d018e90e17df1533ffcea11eab",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 192,
+        "cases": 48,
+        "censored": 0,
+        "combats": 576,
+        "completed": 576,
+        "coverage": {
+          "3-random": 8,
+          "3-structured": 8,
+          "4-random": 8,
+          "4-structured": 8,
+          "5-random": 8,
+          "5-structured": 8
+        },
+        "draws": 1,
+        "excluded_roots": 0,
+        "flat": 29,
+        "informative": 19,
+        "losses": 272,
+        "score": 0.5269097222222222,
+        "unscorable": 0,
+        "wins": 303
+      }
+    },
+    {
+      "artifact_sha256": "d22bce1f88ea2fd174aef22b156820fabd503fc1e5bd9bba763f73edd15e2970",
+      "dataset_sha256": "7d202ed36766d60dd721ce2379e2c2677e171765bf76edcf88481ada40745ab8",
+      "plan_sha256": "921084c19e20b88eb75f821b4431a46b7ba721403ab04b8946ce28b8765ffd3d",
+      "pool_sha256": "d67bde3958dfaeb92ad87217e12b5fd3ba1fed0411fe79916a1b05ee120ff7ef",
+      "role": "extra_train",
+      "seed_mapping_sha256": "8b11e35ae3bec6618f3c05370e33d1cbc56716ab6710af523ce61a90917b1eab",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 192,
+        "cases": 48,
+        "censored": 0,
+        "combats": 576,
+        "completed": 576,
+        "coverage": {
+          "3-random": 8,
+          "3-structured": 8,
+          "4-random": 8,
+          "4-structured": 8,
+          "5-random": 8,
+          "5-structured": 8
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 32,
+        "informative": 16,
+        "losses": 284,
+        "score": 0.5069444444444444,
+        "unscorable": 0,
+        "wins": 292
+      }
+    }
+  ],
+  "wheel_sha256": {
+    "compare-native": "075826f22ff0522965d644bdbf5eaef4f1cb2cefb10e75f1612e335e121d08c4",
+    "decision-native": "bf59e3f9ab798be8253f1ecdba33e1e5f551088dcac5273c7dfa9f10d3dab2a6",
+    "native": "a22f5f19f668a58ff397ecd7f3278165c004abc7fec6bf24a0162833ebbb62d1"
+  }
+}
