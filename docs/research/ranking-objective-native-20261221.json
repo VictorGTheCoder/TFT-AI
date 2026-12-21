@@ -1,0 +1,660 @@
+{
+  "actual_new_combats": 864,
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-ranking",
+  "artifact_sha256": {
+    "compare-native/comparison/manifest.json": "bec32eecfd95b17f23909133d5c328fc3c61cf8cf4c3db3f1233aa75abf9093c",
+    "compare-native/comparison/report.json": "f288528115a2a6ecd78469f8d1c408735480a2b89012e79f6dc08772c594fc7e",
+    "compare-native/run.sh": "2fd22ffc7306d8921a04a7ef586713993032a659ce65b6d23928de3d486c66ab",
+    "native/dataset/dataset.json": "d22bce1f88ea2fd174aef22b156820fabd503fc1e5bd9bba763f73edd15e2970",
+    "native/dataset/plan.json": "6a984e3223397b8fc6b9d12219318f96501ac6a7a0f468b15083ef16fbee22cf",
+    "native/fresh-pool.json": "e8f5f7ca24338b027bd023f0b3bf47ae57275da181574706a8db9d8d9cae7cd8",
+    "native/run.sh": "f898ef1e640d11b70e03efc00864285e32117bc6222d9fcffd992ede4786a685"
+  },
+  "collector_revision": "fbfb7f8b4f1118e8565becf873fabefcdc614a6c",
+  "collector_wheel_sha256": "b301014bdf97747105913cdbf8aa791c41cc579dab5c30e6b8732e65df9bb31b",
+  "comparison": {
+    "dataset_sha256": "7d202ed36766d60dd721ce2379e2c2677e171765bf76edcf88481ada40745ab8",
+    "manifest_sha256": "bec32eecfd95b17f23909133d5c328fc3c61cf8cf4c3db3f1233aa75abf9093c",
+    "model_count": 9,
+    "parameters": 1803,
+    "ready_for_search": false,
+    "schema": "tft.ai.ranking_experiment.v1",
+    "validation": {
+      "aggregate": {
+        "combined": {
+          "brier": {
+            "max": 0.6991186803249114,
+            "mean": 0.6412472635284745,
+            "min": 0.5436648187464082,
+            "stdev": 0.08499529444430262
+          },
+          "log_loss": {
+            "max": 1.0550802599352873,
+            "mean": 0.961872497539181,
+            "min": 0.851857251342839,
+            "stdev": 0.10264875274017204
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.6035714285714285,
+            "mean": 0.5464285714285714,
+            "min": 0.5154761904761905,
+            "stdev": 0.04954440963496379
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.1904761904761905,
+            "mean": 0.126984126984127,
+            "min": 0.04761904761904762,
+            "stdev": 0.07273929674533079
+          },
+          "macro_case.top1_regret": {
+            "max": 0.42857142857142855,
+            "mean": 0.35714285714285715,
+            "min": 0.21428571428571427,
+            "stdev": 0.12371791482634838
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.6035714285714285,
+            "mean": 0.5464285714285714,
+            "min": 0.5154761904761905,
+            "stdev": 0.04954440963496379
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.1904761904761905,
+            "mean": 0.126984126984127,
+            "min": 0.04761904761904762,
+            "stdev": 0.07273929674533079
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.42857142857142855,
+            "mean": 0.35714285714285715,
+            "min": 0.21428571428571427,
+            "stdev": 0.12371791482634838
+          }
+        },
+        "prediction": {
+          "brier": {
+            "max": 0.6547773458750794,
+            "mean": 0.6315003495911021,
+            "min": 0.6144254951973038,
+            "stdev": 0.02087864665872313
+          },
+          "log_loss": {
+            "max": 0.9014602748117747,
+            "mean": 0.8792460677480637,
+            "min": 0.8654524358063795,
+            "stdev": 0.019424744052339245
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.5154761904761905,
+            "mean": 0.45634920634920634,
+            "min": 0.3988095238095238,
+            "stdev": 0.05834952804028984
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.14285714285714285,
+            "mean": 0.1349206349206349,
+            "min": 0.11904761904761905,
+            "stdev": 0.013746434980705366
+          },
+          "macro_case.top1_regret": {
+            "max": 0.5,
+            "mean": 0.3888888888888889,
+            "min": 0.21428571428571427,
+            "stdev": 0.1530738216030628
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.5154761904761905,
+            "mean": 0.45634920634920634,
+            "min": 0.3988095238095238,
+            "stdev": 0.05834952804028984
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.14285714285714285,
+            "mean": 0.1349206349206349,
+            "min": 0.11904761904761905,
+            "stdev": 0.013746434980705366
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.5,
+            "mean": 0.3888888888888889,
+            "min": 0.21428571428571427,
+            "stdev": 0.1530738216030628
+          }
+        },
+        "ranking": {
+          "brier": {
+            "max": 0.9174745741780163,
+            "mean": 0.8032957211253123,
+            "min": 0.6771071231917623,
+            "stdev": 0.12063292814354032
+          },
+          "log_loss": {
+            "max": 2.0993151696518986,
+            "mean": 1.833661628488129,
+            "min": 1.5050686781833589,
+            "stdev": 0.30208152885095607
+          },
+          "macro_case.pairwise_accuracy": {
+            "max": 0.5523809523809524,
+            "mean": 0.4801587301587302,
+            "min": 0.41547619047619044,
+            "stdev": 0.06876309742623064
+          },
+          "macro_case.shortlist_regret": {
+            "max": 0.1904761904761905,
+            "mean": 0.1507936507936508,
+            "min": 0.09523809523809523,
+            "stdev": 0.049563476177765076
+          },
+          "macro_case.top1_regret": {
+            "max": 0.4523809523809524,
+            "mean": 0.4047619047619048,
+            "min": 0.35714285714285715,
+            "stdev": 0.047619047619047616
+          },
+          "macro_roster.pairwise_accuracy": {
+            "max": 0.5523809523809524,
+            "mean": 0.4801587301587302,
+            "min": 0.41547619047619044,
+            "stdev": 0.06876309742623064
+          },
+          "macro_roster.shortlist_regret": {
+            "max": 0.1904761904761905,
+            "mean": 0.1507936507936508,
+            "min": 0.09523809523809523,
+            "stdev": 0.049563476177765076
+          },
+          "macro_roster.top1_regret": {
+            "max": 0.4523809523809524,
+            "mean": 0.4047619047619048,
+            "min": 0.35714285714285715,
+            "stdev": 0.047619047619047616
+          }
+        }
+      },
+      "constant": {
+        "probability": {
+          "brier": 0.500481340528118,
+          "censored": 0,
+          "combats": 288,
+          "completed": 288,
+          "counts": {
+            "draw": 0,
+            "loss": 139,
+            "win": 149
+          },
+          "log_loss": 0.6950133867266908
+        },
+        "ranking": {
+          "candidates": 96,
+          "cases": 24,
+          "comparable_cases": 14,
+          "comparable_pairs": 53,
+          "comparable_rosters": 14,
+          "completed_roots": 72,
+          "excluded_roots": 0,
+          "flat_cases": 10,
+          "flat_rosters": 10,
+          "macro_case": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.11904761904761905,
+            "top1_regret": 0.38095238095238093
+          },
+          "macro_roster": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.11904761904761905,
+            "top1_regret": 0.38095238095238093
+          },
+          "prediction_ties": 53,
+          "reference_ties": 91,
+          "rosters": 24,
+          "undefined_cases": 0,
+          "undefined_rosters": 0
+        }
+      },
+      "runs": [
+        {
+          "metrics": {
+            "brier": 0.6252982077009229,
+            "log_loss": 0.8654524358063795,
+            "macro_case.pairwise_accuracy": 0.45476190476190476,
+            "macro_case.shortlist_regret": 0.14285714285714285,
+            "macro_case.top1_regret": 0.4523809523809524,
+            "macro_roster.pairwise_accuracy": 0.45476190476190476,
+            "macro_roster.shortlist_regret": 0.14285714285714285,
+            "macro_roster.top1_regret": 0.4523809523809524
+          },
+          "objective": "prediction",
+          "prediction_ties": 0,
+          "seed": 21,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.9174745741780163,
+            "log_loss": 1.8966010376291296,
+            "macro_case.pairwise_accuracy": 0.5523809523809524,
+            "macro_case.shortlist_regret": 0.09523809523809523,
+            "macro_case.top1_regret": 0.40476190476190477,
+            "macro_roster.pairwise_accuracy": 0.5523809523809524,
+            "macro_roster.shortlist_regret": 0.09523809523809523,
+            "macro_roster.top1_regret": 0.40476190476190477
+          },
+          "objective": "ranking",
+          "prediction_ties": 0,
+          "seed": 21,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.680958291514104,
+            "log_loss": 0.9786799813394169,
+            "macro_case.pairwise_accuracy": 0.5202380952380953,
+            "macro_case.shortlist_regret": 0.14285714285714285,
+            "macro_case.top1_regret": 0.42857142857142855,
+            "macro_roster.pairwise_accuracy": 0.5202380952380953,
+            "macro_roster.shortlist_regret": 0.14285714285714285,
+            "macro_roster.top1_regret": 0.42857142857142855
+          },
+          "objective": "combined",
+          "prediction_ties": 0,
+          "seed": 21,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.6547773458750794,
+            "log_loss": 0.9014602748117747,
+            "macro_case.pairwise_accuracy": 0.3988095238095238,
+            "macro_case.shortlist_regret": 0.14285714285714285,
+            "macro_case.top1_regret": 0.5,
+            "macro_roster.pairwise_accuracy": 0.3988095238095238,
+            "macro_roster.shortlist_regret": 0.14285714285714285,
+            "macro_roster.top1_regret": 0.5
+          },
+          "objective": "prediction",
+          "prediction_ties": 0,
+          "seed": 22,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.8153054660061585,
+            "log_loss": 2.0993151696518986,
+            "macro_case.pairwise_accuracy": 0.41547619047619044,
+            "macro_case.shortlist_regret": 0.16666666666666669,
+            "macro_case.top1_regret": 0.35714285714285715,
+            "macro_roster.pairwise_accuracy": 0.41547619047619044,
+            "macro_roster.shortlist_regret": 0.16666666666666669,
+            "macro_roster.top1_regret": 0.35714285714285715
+          },
+          "objective": "ranking",
+          "prediction_ties": 0,
+          "seed": 22,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.shortlist_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.6991186803249114,
+            "log_loss": 1.0550802599352873,
+            "macro_case.pairwise_accuracy": 0.5154761904761905,
+            "macro_case.shortlist_regret": 0.04761904761904762,
+            "macro_case.top1_regret": 0.42857142857142855,
+            "macro_roster.pairwise_accuracy": 0.5154761904761905,
+            "macro_roster.shortlist_regret": 0.04761904761904762,
+            "macro_roster.top1_regret": 0.42857142857142855
+          },
+          "objective": "combined",
+          "prediction_ties": 0,
+          "seed": 22,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.top1_regret",
+            "macro_roster.top1_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.6144254951973038,
+            "log_loss": 0.8708254926260367,
+            "macro_case.pairwise_accuracy": 0.5154761904761905,
+            "macro_case.shortlist_regret": 0.11904761904761905,
+            "macro_case.top1_regret": 0.21428571428571427,
+            "macro_roster.pairwise_accuracy": 0.5154761904761905,
+            "macro_roster.shortlist_regret": 0.11904761904761905,
+            "macro_roster.top1_regret": 0.21428571428571427
+          },
+          "objective": "prediction",
+          "prediction_ties": 0,
+          "seed": 23,
+          "worse_than_constant": [
+            "brier",
+            "log_loss"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.6771071231917623,
+            "log_loss": 1.5050686781833589,
+            "macro_case.pairwise_accuracy": 0.4726190476190476,
+            "macro_case.shortlist_regret": 0.1904761904761905,
+            "macro_case.top1_regret": 0.4523809523809524,
+            "macro_roster.pairwise_accuracy": 0.4726190476190476,
+            "macro_roster.shortlist_regret": 0.1904761904761905,
+            "macro_roster.top1_regret": 0.4523809523809524
+          },
+          "objective": "ranking",
+          "prediction_ties": 0,
+          "seed": 23,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.pairwise_accuracy",
+            "macro_case.top1_regret",
+            "macro_case.shortlist_regret",
+            "macro_roster.pairwise_accuracy",
+            "macro_roster.top1_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        },
+        {
+          "metrics": {
+            "brier": 0.5436648187464082,
+            "log_loss": 0.851857251342839,
+            "macro_case.pairwise_accuracy": 0.6035714285714285,
+            "macro_case.shortlist_regret": 0.1904761904761905,
+            "macro_case.top1_regret": 0.21428571428571427,
+            "macro_roster.pairwise_accuracy": 0.6035714285714285,
+            "macro_roster.shortlist_regret": 0.1904761904761905,
+            "macro_roster.top1_regret": 0.21428571428571427
+          },
+          "objective": "combined",
+          "prediction_ties": 0,
+          "seed": 23,
+          "worse_than_constant": [
+            "brier",
+            "log_loss",
+            "macro_case.shortlist_regret",
+            "macro_roster.shortlist_regret"
+          ]
+        }
+      ]
+    }
+  },
+  "comparison_config": {
+    "classes": [
+      "win",
+      "draw",
+      "loss"
+    ],
+    "constant_pseudocount": 1,
+    "device": "cpu",
+    "epochs": 50,
+    "k": 2,
+    "lr": 0.001,
+    "objectives": [
+      "prediction",
+      "ranking",
+      "combined"
+    ],
+    "optimizer": "Adam",
+    "panels_per_batch": 8,
+    "seeds": [
+      21,
+      22,
+      23
+    ],
+    "threads": 1,
+    "variant": "sum"
+  },
+  "comparison_revision": "132fc6c0beb89cd7c43c7d64b42f61663b0f2c37",
+  "comparison_training": {
+    "cases": 120,
+    "censored": 0,
+    "combats": 1440,
+    "completed": 1440,
+    "completed_roots": 360,
+    "constant": [
+      0.4934164934164934,
+      0.001386001386001386,
+      0.5051975051975052
+    ],
+    "counts": {
+      "draw": 1,
+      "loss": 728,
+      "win": 711
+    },
+    "excluded_roots": 0,
+    "flat_cases": 73,
+    "optimizer_steps_per_model": 750,
+    "paired_cases": 47,
+    "pairs": 183,
+    "undefined_cases": 0
+  },
+  "comparison_wheel_sha256": "49e1c2d1a4d46962f93841a1991a882e7f12c6e7d26f1b1deb2d0d08e58842c4",
+  "container_image_id": "sha256:def93b359ae61267c814e79b39f0c8a3f4657e537acf4e9dec92da4459b7bb08",
+  "dataset_config": {
+    "candidates": 4,
+    "combat_budget_upper_bound": 864,
+    "seed": 202612211736,
+    "seeds": 3,
+    "train_cases": 48,
+    "validation_cases": 24
+  },
+  "dataset_sha256": "7d202ed36766d60dd721ce2379e2c2677e171765bf76edcf88481ada40745ab8",
+  "date": "2026-12-21",
+  "excluded_rosters": 3156,
+  "interpretation": "Combined loss outperformed prediction-only ranking accuracy on each of three matched training seeds and has lower mean top-one regret than constant on this development sample. All learned arms have worse mean Brier/log loss and worse top-two regret than constant. Only 14 comparable validation panels, and model seeds share the same native reference sample. No statistical or realized search improvement established. No test fold evaluated, no model selected, keep evaluator-guided search disabled.",
+  "matched_initial_weights_sha256": {
+    "21": "c10c140a3f303a75d6c064ed08172953f6d048bf010ddd3cea7211fd5f791a80",
+    "22": "c42aaf500b960b7cae0b4d3cd9f9733e3e0803aa5438c6bb294b18caa80dd47c",
+    "23": "b06d863aafc879b85675db18e9fe806f20f72d97a503090062249e278a8d1233"
+  },
+  "matched_orders_sha256": {
+    "21": "34d39c176ad0c49c73f793cd5e3f0f94938f434803b626ebded787baa046dd98",
+    "22": "14d80cf8697b8a08012c638e6fb8a63db7ef66bf5ca4009c46486731f5853be3",
+    "23": "05c1db403a662a5465830fa6eac51e30e8f389db982f6a9c2576ae6b276c96a1"
+  },
+  "native_data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "plan_sha256": "921084c19e20b88eb75f821b4431a46b7ba721403ab04b8946ce28b8765ffd3d",
+  "pool_counts": {
+    "test": 36,
+    "train": 144,
+    "validation": 72
+  },
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.ranking_objective_native_receipt.v1",
+  "source_tests": {
+    "passed": 367,
+    "scope": "focused integrated source-only suites",
+    "subtests_passed": 51
+  },
+  "summary": {
+    "train": {
+      "candidate_shortfall": 0,
+      "candidates": 192,
+      "cases": 48,
+      "censored": 0,
+      "combats": 576,
+      "completed": 576,
+      "coverage": {
+        "3-random": 8,
+        "3-structured": 8,
+        "4-random": 8,
+        "4-structured": 8,
+        "5-random": 8,
+        "5-structured": 8
+      },
+      "draws": 0,
+      "excluded_roots": 0,
+      "flat": 32,
+      "informative": 16,
+      "losses": 284,
+      "score": 0.5069444444444444,
+      "unscorable": 0,
+      "wins": 292
+    },
+    "validation": {
+      "candidate_shortfall": 0,
+      "candidates": 96,
+      "cases": 24,
+      "censored": 0,
+      "combats": 288,
+      "completed": 288,
+      "coverage": {
+        "3-random": 4,
+        "3-structured": 4,
+        "4-random": 4,
+        "4-structured": 4,
+        "5-random": 4,
+        "5-structured": 4
+      },
+      "draws": 0,
+      "excluded_roots": 0,
+      "flat": 10,
+      "informative": 14,
+      "losses": 139,
+      "score": 0.5173611111111112,
+      "unscorable": 0,
+      "wins": 149
+    }
+  },
+  "training_source_receipts": [
+    {
+      "artifact_sha256": "d22bce1f88ea2fd174aef22b156820fabd503fc1e5bd9bba763f73edd15e2970",
+      "dataset_sha256": "7d202ed36766d60dd721ce2379e2c2677e171765bf76edcf88481ada40745ab8",
+      "plan_sha256": "921084c19e20b88eb75f821b4431a46b7ba721403ab04b8946ce28b8765ffd3d",
+      "pool_sha256": "d67bde3958dfaeb92ad87217e12b5fd3ba1fed0411fe79916a1b05ee120ff7ef",
+      "role": "primary",
+      "seed_mapping_sha256": "8b11e35ae3bec6618f3c05370e33d1cbc56716ab6710af523ce61a90917b1eab",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 192,
+        "cases": 48,
+        "censored": 0,
+        "combats": 576,
+        "completed": 576,
+        "coverage": {
+          "3-random": 8,
+          "3-structured": 8,
+          "4-random": 8,
+          "4-structured": 8,
+          "5-random": 8,
+          "5-structured": 8
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 32,
+        "informative": 16,
+        "losses": 284,
+        "score": 0.5069444444444444,
+        "unscorable": 0,
+        "wins": 292
+      }
+    },
+    {
+      "artifact_sha256": "2c705a9f93a1683e69923a3d4f200f673ac0f96fdbbe06cc47c00ec3972a4716",
+      "dataset_sha256": "3472d3e0d354a33ea1b661bc8df35e91c24308c6c447c3cc23157821f7b45602",
+      "plan_sha256": "03f1a9273f68c74b6544632c88d8b8497c05a20411363a08f5505a798e47f5d2",
+      "pool_sha256": "f022a6b24aa2d9869cfedae6caf102e9b5c4253015d16f1c5c93ef3c85e8ccd5",
+      "role": "extra_train",
+      "seed_mapping_sha256": "2a3ce53824f700fb7b2f93889b1aa33e5a0be1ae13614af86f27e864ccf8b5e8",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 96,
+        "cases": 24,
+        "censored": 0,
+        "combats": 288,
+        "completed": 288,
+        "coverage": {
+          "3-random": 4,
+          "3-structured": 4,
+          "4-random": 4,
+          "4-structured": 4,
+          "5-random": 4,
+          "5-structured": 4
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 12,
+        "informative": 12,
+        "losses": 172,
+        "score": 0.4027777777777778,
+        "unscorable": 0,
+        "wins": 116
+      }
+    },
+    {
+      "artifact_sha256": "6b16747f1185436a3c4f961ef1471c1d746045773cdfc6fc2253b9dd76350cec",
+      "dataset_sha256": "66851f1bec2b5386fce269875f655388d14ad9e8001ce2fc4a6ccfe738896208",
+      "plan_sha256": "af0bcf49ba797b861fc2205052bd65bdd0367d9b7db9b266e97f6a3c0997d601",
+      "pool_sha256": "7caf9127e9ebd80ad7946273a034dfc91da2e9315481ffb8083a936a97779174",
+      "role": "extra_train",
+      "seed_mapping_sha256": "04d06ee7aca4d22d91f0aa135ae636d174c192d018e90e17df1533ffcea11eab",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 192,
+        "cases": 48,
+        "censored": 0,
+        "combats": 576,
+        "completed": 576,
+        "coverage": {
+          "3-random": 8,
+          "3-structured": 8,
+          "4-random": 8,
+          "4-structured": 8,
+          "5-random": 8,
+          "5-structured": 8
+        },
+        "draws": 1,
+        "excluded_roots": 0,
+        "flat": 29,
+        "informative": 19,
+        "losses": 272,
+        "score": 0.5269097222222222,
+        "unscorable": 0,
+        "wins": 303
+      }
+    }
+  ]
+}

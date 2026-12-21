@@ -122,3 +122,40 @@ and maximum across model seeds. These describe training variation on one
 fixed set of reference fights. They provide no independent replication of
 the validation matchups. This development comparison cannot establish
 search-policy gains. The runner always reports `ready_for_search` as false.
+
+## Executed native comparison — 2026-12-21
+
+See [the native receipt](ranking-objective-native-20261221.json). The new
+pool excluded 3,156 prior rosters. All 864 new fights completed without
+timeouts. Train/validation contain 48/24 matchups, four candidate layouts
+and three shared combat roots per case. Only training cases from the two
+previous disjoint datasets were reused, giving 120 training panels and
+1,440 completed combat labels. Of these panels, 47 supplied 183 strict
+ranking pairs and 73 were flat. All full roster pools and native seed
+reservations were checked for overlap. Reserved test cases stayed sealed.
+
+Nine fits used the unchanged 1,803-parameter sum model, seeds 21–23, identical
+initial weights and per-seed panel orders, 50 epochs and 750 Adam steps per
+fit. The fresh validation sample has 288 completed fights, 14 comparable
+panels (53 comparable pairs) and 10 flat panels. Means across the three
+training seeds:
+
+| Objective | Brier | Log loss | Pairwise accuracy | Top-one regret | Top-two regret |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Constant | 0.5005 | 0.6950 | 0.5000 | 0.3810 | 0.1190 |
+| Prediction | 0.6315 | 0.8792 | 0.4563 | 0.3889 | 0.1349 |
+| Ranking | 0.8033 | 1.8337 | 0.4802 | 0.4048 | 0.1508 |
+| Combined | 0.6412 | 0.9619 | 0.5464 | 0.3571 | 0.1270 |
+
+Combined improved pairwise accuracy over prediction on all three matched
+seeds. The mean advantage over constant is descriptive and modest. Probability
+metrics remain worse than constant, and shortlist regret did not improve over
+constant. Pure ranking does not supply calibrated probabilities. All methods
+share a small fresh development validation sample; the training seeds are
+not independent validation samples. Do not enable evaluator-guided search.
+
+Next: prioritize more diverse independent training matchups, a direct
+within-panel ranking head that does not force calibrated win probabilities,
+and a predeclared equal-combat-budget teacher/search comparison including
+authored and random baselines. Keep the combined objective as an experimental
+reference, not a selected production model.
