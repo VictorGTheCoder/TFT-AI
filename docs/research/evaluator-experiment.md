@@ -81,3 +81,22 @@ inside the shortlist and is automatically zero with two candidates.
 baseline. An empty list can also mean no evidence. The report always sets
 `ready_for_search` to false. These finite, potentially censored candidate
 panels cannot establish realized search gains or full-game quality.
+
+## Executed development comparison — 2026-12-21
+
+See [the native pilot receipt](development-dataset-pilot-20261221.json).
+The frozen plan used 24 train and 12 validation matchups, four layouts and
+three native roots per matchup. All 432 fights completed, 288 train and
+144 validation; no timeouts or test-fold fights. The training win rate was
+40.3%, the validation win rate 16.7%. The 1,803-parameter model ran 50 epochs
+(150 optimizer steps). Training loss decreased from 1.0502 to 0.3455.
+
+Validation probability scores were worse than the constant model:
+Brier 0.5001 vs 0.3985, log loss 0.7457 vs 0.6210. On the three informative
+validation panels (nine comparable pairs), the model's macro pairwise
+accuracy was 0.7778 vs 0.5000, top-one and shortlist regret 0.0556 vs 0.3889.
+Nine panels were flat and excluded from ranking averages. These tiny
+development comparisons cannot establish a reliable gain. Leave search
+integration disabled. The next experiment should expand training coverage
+and use a larger independently frozen position-sensitive validation panel;
+keep the reserved test fold untouched.
