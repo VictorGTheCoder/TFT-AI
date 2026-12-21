@@ -120,3 +120,15 @@ in `summary` describe fresh fights only, including size/style coverage,
 censored fights and excluded roots. Here `unscorable` means no fresh root
 completed across the whole bank. `sources` retains the original train
 counts separately. Preserve every source and plan for replay.
+
+## Executed development run (2026-12-21)
+
+[Native receipt](adaptive-imitation-native-20261221.json): across five
+disjoint training sources, 252 panels were screened and 106 were eligible.
+The 12 targeted and 12 exploration panels each received six candidates and
+four fresh paired roots. All 576 fights completed. Targeting yielded 12
+informative panels and 122 strict ranking pairs versus 3 and 21 for
+exploration. Four original alternatives were independently confirmed; the
+other 20 panels kept authored. The 48 additional swap/random candidates
+were retained but not promoted as confirmed targets. This is a small
+development experiment, not an estimate of production positioning quality.

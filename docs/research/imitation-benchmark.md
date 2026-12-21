@@ -111,3 +111,20 @@ Wins score 1, draws 0.5 and losses 0. Timeouts remain visible.
   means are null. Results describe this development sample only.
   Repeated opponents, few roots and censoring limit interpretation.
   The report always sets `ready_for_search` to false.
+
+## Executed development run (2026-12-21)
+
+See the [native receipt](adaptive-imitation-native-20261221.json).
+All 596 distinct fresh combats completed (864 logical evaluations,
+144 jointly completed case roots across 36 fresh validation cases).
+Macro scores: authored 57.99%, random 54.51%, native uniform 61.11%,
+native random shortlist 60.76%, authored imitation 63.19%, search
+imitation 63.89%. Seventeen cases were flat across all methods.
+Search imitation versus authored: +5.90 percentage points (9 better,
+21 tied, 6 worse); versus native uniform: +2.78 points (8 better,
+21 tied, 7 worse). The +0.70-point difference from the matched authored
+imitation arm does not establish a reliable benefit from search labels.
+Both models remain experimental; no winner is selected. Native-search
+costs are logical replay budgets, not measured speedup. Generated
+formations were outside the original banks in 36/36 authored-imitation
+and 35/36 search-imitation cases.

@@ -99,3 +99,13 @@ gradients, parameters and optimizer state.
 * `report.json` records the manifest file SHA-256, primary dataset digest,
   validation coverage and training diagnostics. Compare hashes before using
   the predictions for paired native evaluation. Preserve both arms.
+
+## Executed development run (2026-12-21)
+
+[Native receipt](adaptive-imitation-native-20261221.json): both arms
+trained for 20 epochs on 252 admitted examples (320 optimizer steps each),
+with matched initial weights and shuffles. The search arm used 38
+screening-only labels, 4 independently confirmed labels and 210 authored
+fallbacks. Both runs reduced training NLL; this is not a selection metric.
+The frozen policies were evaluated in a separate 36-matchup benchmark.
+No test-fold evaluation, checkpoint promotion or deployment was performed.

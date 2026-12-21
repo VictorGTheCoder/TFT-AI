@@ -26,3 +26,14 @@ the original 4,096-combat ceiling, and explicit provisional consent apply.
 No native batch API, CUDA capability, altered combat semantics or measured
 speedup is implied by this runner. Worker failures propagate; never reuse a
 partial directory or bypass the repository's runtime lock.
+
+## Executed development collection (2026-12-21)
+
+See the [native receipt](adaptive-imitation-native-20261221.json).
+Three isolated spawned CPU workers collected 1,296 combats in 262.03
+seconds, with 72 training and 36 validation panels. Every fight
+completed and the strict loader validated the final artifact. The
+frozen plan excluded 3,696 earlier roster identities and reserved seeds
+against prior ledgers. The training pool totals 252 panels and 3,024
+completed original combat labels across five sources. This is a bounded
+low-cost, itemless development scope, not a full Set 19 roster corpus.
