@@ -1,0 +1,662 @@
+{
+  "actual_new_combats": 2468,
+  "adaptive": {
+    "actual_combats": 576,
+    "config": {
+      "panels": 24,
+      "seed": 202612211838,
+      "seeds": 4
+    },
+    "dataset_sha256": "3c46faafaf1d9e5c73c0a2280360ceb3314b07cb18b2d75a56d00be98bb21a84",
+    "plan_sha256": "1e8f9a9d276b8df09f1488a1d0e9f3f16c42ad93a460a4a7b80cd39f4ec6594c",
+    "summary": {
+      "by_arm": {
+        "exploration": {
+          "authored_fallback": 12,
+          "confirmed": 0,
+          "panels": 12,
+          "ranking_pairs": 21,
+          "ranking_panels": 3,
+          "unscorable": 0
+        },
+        "targeted": {
+          "authored_fallback": 8,
+          "confirmed": 4,
+          "panels": 12,
+          "ranking_pairs": 122,
+          "ranking_panels": 12,
+          "unscorable": 0
+        }
+      },
+      "by_source": [
+        {
+          "authored_fallback": 4,
+          "confirmed": 0,
+          "panels": 4,
+          "ranking_pairs": 22,
+          "ranking_panels": 3,
+          "unscorable": 0
+        },
+        {
+          "authored_fallback": 3,
+          "confirmed": 1,
+          "panels": 4,
+          "ranking_pairs": 18,
+          "ranking_panels": 2,
+          "unscorable": 0
+        },
+        {
+          "authored_fallback": 5,
+          "confirmed": 1,
+          "panels": 6,
+          "ranking_pairs": 35,
+          "ranking_panels": 3,
+          "unscorable": 0
+        },
+        {
+          "authored_fallback": 4,
+          "confirmed": 1,
+          "panels": 5,
+          "ranking_pairs": 28,
+          "ranking_panels": 3,
+          "unscorable": 0
+        },
+        {
+          "authored_fallback": 4,
+          "confirmed": 1,
+          "panels": 5,
+          "ranking_pairs": 40,
+          "ranking_panels": 4,
+          "unscorable": 0
+        }
+      ],
+      "candidate_shortfall": 0,
+      "candidates": 144,
+      "cases": 24,
+      "censored": 0,
+      "combats": 576,
+      "completed": 576,
+      "coverage": {
+        "3-random": 5,
+        "3-structured": 4,
+        "4-random": 4,
+        "4-structured": 3,
+        "5-random": 3,
+        "5-structured": 5
+      },
+      "draws": 1,
+      "eligible": 106,
+      "excluded_roots": 0,
+      "flat": 9,
+      "informative": 15,
+      "losses": 284,
+      "proposals": {
+        "authored": 24,
+        "authored_swap": 24,
+        "independent_random": 24,
+        "original_random": 72
+      },
+      "score": 0.5060763888888888,
+      "screened": 252,
+      "teachers": {
+        "authored_fallback": 20,
+        "confirmed": 4,
+        "panels": 24,
+        "ranking_pairs": 143,
+        "ranking_panels": 15,
+        "unscorable": 0
+      },
+      "unscorable": 0,
+      "wins": 291
+    }
+  },
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-imitation",
+  "artifact_sha256": {
+    "followup-native/adaptive/dataset.json": "c23b2de2034d40aa8e7596df24a0244a6d63deff3855e0f381504a085d0439a5",
+    "followup-native/adaptive/plan.json": "5c1bd37b93ef354268bdf50d852af82198cea83284a79880bd74ba921845fc86",
+    "followup-native/benchmark/plan.json": "cdbb0f9fba3eacbeae8ff70d3e20c92a96330e3c65c1e223f7ba159f9e456c3b",
+    "followup-native/benchmark/report.json": "7152967a408e754d9484634d5b505f46e3589964d5f07ed4e5fdeee6fb477463",
+    "followup-native/imitation/authored_imitation-21.json": "0eaa6a62f7a1fd761b931aaee8bd8162a8ab06b7c92dd1cab9f08d3726d24767",
+    "followup-native/imitation/authored_imitation-21.pt": "7e10dce95377e01b3cb218754b7332e600c55cfbee462916533b282e6427d771",
+    "followup-native/imitation/manifest.json": "c21047830655d432816124f3b6f621e24d25e62be4c1ab4455714f33f5f0c19d",
+    "followup-native/imitation/report.json": "0c11fbac3766373db526d6510fe872e4183466f385355a8793a294b3bdcd7c19",
+    "followup-native/imitation/search_imitation-21.json": "19a07f61524473f22417cb007e73dcd4f50e4130442287bd39d709e43addb9da",
+    "followup-native/imitation/search_imitation-21.pt": "203f46c6390f67893a6c24b4ebb67b20c8f999e5aa6b219b78ce0ee8ddd42617",
+    "followup-native/parent-ledger.json": "18100cc67476d5837c20203b76c8ab03e69450d47da30499a9980beba3536ddc",
+    "followup-native/run.sh": "3f711b6c27e84f6da115c59ba147feba423a0e10b9977b11370538613ba40876",
+    "native/dataset/dataset.json": "c8789ee86f3846236a862d14b5ecd8e33fcfedc78ad07b575a8db234cbdf104a",
+    "native/dataset/execution-plan.json": "5b897212c0a9964a31484662bd9a52c2262b01a8ead9914c22ae6e721b2641ab",
+    "native/dataset/execution.json": "1a78bb47fceb64ee17691bc13c6f3c05ff339d5f16d39fd35f2b37ebbd6b797d",
+    "native/dataset/plan.json": "6c388c3d4be2b8be7600210ff18b9f227bda5dd9899bbc699ffd79a84958ebba",
+    "native/fresh-pool.json": "259cf0c5d78a9bf6622d15e73fadedc52badf52e588c9fe830f7b4e1094665e6",
+    "native/run.sh": "5e62fd09ca1762aaaf726f5e6b0fbe1f8cd08c7a1af4d64c4aedac6f43534205"
+  },
+  "benchmark": {
+    "actual_combats": 596,
+    "actual_selection_combats": 0,
+    "bootstrap_note": "Post-hoc descriptive percentile intervals from 10000 case resamples with seed 20261221; repeated roster/opponent identities may invalidate independent-case uncertainty. Not a promotion gate.",
+    "censored_combats": 0,
+    "config": {
+      "cases": 36,
+      "evaluation_seeds": 4,
+      "seed": 202612211839
+    },
+    "exploratory_search_imitation_differences": {
+      "authored": {
+        "better": 9,
+        "cases": 36,
+        "exploratory_case_bootstrap_percentile_95_interval": [
+          -0.052083333333333336,
+          0.17708333333333334
+        ],
+        "mean": 0.059027777777777776,
+        "ties": 21,
+        "worse": 6
+      },
+      "authored_imitation": {
+        "better": 8,
+        "cases": 36,
+        "exploratory_case_bootstrap_percentile_95_interval": [
+          -0.09027777777777778,
+          0.09722222222222222
+        ],
+        "mean": 0.006944444444444444,
+        "ties": 24,
+        "worse": 4
+      },
+      "native_uniform": {
+        "better": 8,
+        "cases": 36,
+        "exploratory_case_bootstrap_percentile_95_interval": [
+          -0.0798611111111111,
+          0.14583333333333334
+        ],
+        "mean": 0.027777777777777776,
+        "ties": 21,
+        "worse": 7
+      }
+    },
+    "logical_evaluation_combats": 864,
+    "logical_selection_combats_per_case": {
+      "authored": 0,
+      "authored_imitation": 0,
+      "native_random_shortlist": 4,
+      "native_uniform": 4,
+      "random": 0,
+      "search_imitation": 0
+    },
+    "new_layout_counts": {
+      "authored_imitation": 36,
+      "search_imitation": 35
+    },
+    "plan_sha256": "21b8f0b0115020348ea52705d0f72a6a83200233c2c473627646516c460abcf6",
+    "report_sha256": "9506c6a117ccfd2d4979ffebef42685a27b736e1bf9da5ddd15f4446ee12d883",
+    "summary": {
+      "cases": 36,
+      "completed_roots": 144,
+      "excluded_roots": 0,
+      "flat_cases": 17,
+      "macro_case_scores": {
+        "authored": 0.5798611111111112,
+        "authored_imitation": 0.6319444444444444,
+        "native_random_shortlist": 0.6076388888888888,
+        "native_uniform": 0.6111111111111112,
+        "random": 0.5451388888888888,
+        "search_imitation": 0.6388888888888888
+      },
+      "paired_vs": {
+        "authored": {
+          "authored_imitation": {
+            "better_cases": 8,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.052083333333333336,
+            "scored_cases": 36,
+            "tied_cases": 24,
+            "worse_cases": 4
+          },
+          "native_random_shortlist": {
+            "better_cases": 3,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.027777777777777776,
+            "scored_cases": 36,
+            "tied_cases": 28,
+            "worse_cases": 5
+          },
+          "native_uniform": {
+            "better_cases": 3,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.03125,
+            "scored_cases": 36,
+            "tied_cases": 32,
+            "worse_cases": 1
+          },
+          "random": {
+            "better_cases": 5,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.034722222222222224,
+            "scored_cases": 36,
+            "tied_cases": 21,
+            "worse_cases": 10
+          },
+          "search_imitation": {
+            "better_cases": 9,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.059027777777777776,
+            "scored_cases": 36,
+            "tied_cases": 21,
+            "worse_cases": 6
+          }
+        },
+        "native_uniform": {
+          "authored": {
+            "better_cases": 1,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.03125,
+            "scored_cases": 36,
+            "tied_cases": 32,
+            "worse_cases": 3
+          },
+          "authored_imitation": {
+            "better_cases": 7,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.020833333333333332,
+            "scored_cases": 36,
+            "tied_cases": 25,
+            "worse_cases": 4
+          },
+          "native_random_shortlist": {
+            "better_cases": 2,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.003472222222222222,
+            "scored_cases": 36,
+            "tied_cases": 30,
+            "worse_cases": 4
+          },
+          "random": {
+            "better_cases": 2,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": -0.06597222222222222,
+            "scored_cases": 36,
+            "tied_cases": 25,
+            "worse_cases": 9
+          },
+          "search_imitation": {
+            "better_cases": 8,
+            "completed_pairs": 144,
+            "excluded_pairs": 0,
+            "mean_case_delta": 0.027777777777777776,
+            "scored_cases": 36,
+            "tied_cases": 21,
+            "worse_cases": 7
+          }
+        }
+      },
+      "scored_cases": 36,
+      "undefined_cases": 0
+    }
+  },
+  "container_image_id": "sha256:def93b359ae61267c814e79b39f0c8a3f4657e537acf4e9dec92da4459b7bb08",
+  "date": "2026-12-21",
+  "imitation": {
+    "artifact_sha256": {
+      "authored_imitation-21.json": "0eaa6a62f7a1fd761b931aaee8bd8162a8ab06b7c92dd1cab9f08d3726d24767",
+      "authored_imitation-21.pt": "7e10dce95377e01b3cb218754b7332e600c55cfbee462916533b282e6427d771",
+      "search_imitation-21.json": "19a07f61524473f22417cb007e73dcd4f50e4130442287bd39d709e43addb9da",
+      "search_imitation-21.pt": "203f46c6390f67893a6c24b4ebb67b20c8f999e5aa6b219b78ce0ee8ddd42617"
+    },
+    "config": {
+      "batch_size": 16,
+      "device": "cpu",
+      "epochs": 20,
+      "lr": 0.001,
+      "methods": [
+        "authored_imitation",
+        "search_imitation"
+      ],
+      "model_config": {
+        "ff": 64,
+        "heads": 4,
+        "layers": 1,
+        "width": 32
+      },
+      "optimizer": "Adam",
+      "prediction": "greedy",
+      "seed": 21,
+      "selection": "last epoch",
+      "threads": 1
+    },
+    "report": {
+      "dataset_sha256": "df2993d76f71ff7488c56e7642caf30ae26f055d379465868e4fa43872f13f80",
+      "manifest_sha256": "c21047830655d432816124f3b6f621e24d25e62be4c1ab4455714f33f5f0c19d",
+      "ready_for_search": false,
+      "schema": "tft.ai.formation_imitation.v1",
+      "training": {
+        "active_units_per_epoch": 1008,
+        "cases": 252,
+        "epoch_orders_sha256": "2ffcf62907149bfb231329054dbff486c0f6fd008994ef30c896c43ab7614290",
+        "examples": 252,
+        "excluded_roots": 0,
+        "initial_weights_sha256": "8be2748136cec3f4a00e46cfdf109dfa4bbc09aaef8226fde6cd34215ed6bf44",
+        "labels": {
+          "authored_fallback": 210,
+          "confirmed": 4,
+          "excluded": 0,
+          "weak": 38
+        },
+        "methods": {
+          "authored_imitation": {
+            "epoch_nll_per_unit": [
+              3.168749176084049,
+              2.9738717166677353,
+              2.8540539651636094,
+              2.657709194554223,
+              2.3765728899410794,
+              2.129453252232264,
+              1.9564648793330268,
+              1.855607639939066,
+              1.760970860837944,
+              1.6806521874571603,
+              1.6150290477606986,
+              1.542858592811085,
+              1.4785340274610217,
+              1.4063814602910527,
+              1.3271677244513753,
+              1.2473510579457359,
+              1.1766003518114014,
+              1.0845315441607484,
+              1.0140882594481346,
+              0.9401781307681213
+            ],
+            "optimizer_steps": 320
+          },
+          "search_imitation": {
+            "epoch_nll_per_unit": [
+              3.223107218978897,
+              3.0511534157253446,
+              2.96106237788049,
+              2.8325005594700103,
+              2.66575587505386,
+              2.4851432376437717,
+              2.3507199417504054,
+              2.2343670898486696,
+              2.134789049270607,
+              2.0464525997402174,
+              1.9644374996423721,
+              1.8780513779511527,
+              1.7813066769213903,
+              1.6994942334436236,
+              1.6010924277324525,
+              1.499550869185773,
+              1.4238271583167335,
+              1.3340341408574392,
+              1.2396924201221693,
+              1.1408013979357385
+            ],
+            "optimizer_steps": 320
+          }
+        }
+      },
+      "validation_cases": 36
+    }
+  },
+  "interpretation": "Targeted resampling yielded more informative panels than the exploration arm. Search imitation had the highest observed macro combat score on 36 fresh development validation matchups, with only a small difference from authored imitation. This does not establish reliable generalization, live TFT fidelity, or a search/deployment improvement. No model selected; held-out tests untouched; current runtime scope is low-cost itemless positioning.",
+  "native_data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "parallel_collection": {
+    "config": {
+      "candidates": 4,
+      "combat_budget_upper_bound": 1296,
+      "seed": 202612211837,
+      "seeds": 3,
+      "train_cases": 72,
+      "validation_cases": 36
+    },
+    "dataset_sha256": "df2993d76f71ff7488c56e7642caf30ae26f055d379465868e4fa43872f13f80",
+    "excluded_rosters": 3696,
+    "execution": {
+      "actual_combats": 1296,
+      "dataset_sha256": "df2993d76f71ff7488c56e7642caf30ae26f055d379465868e4fa43872f13f80",
+      "execution_plan_sha256": "5b897212c0a9964a31484662bd9a52c2262b01a8ead9914c22ae6e721b2641ab",
+      "seconds": 262.0274671869993
+    },
+    "plan_sha256": "67410adfa13e98dab7f5d434ef45e47462c3ae14d703312cbb01267156eb275d",
+    "pool_counts": {
+      "test": 36,
+      "train": 216,
+      "validation": 108
+    },
+    "scope": "Unique 3-5-unit rosters, cost 1/2, stars 1/2, no equipment/augments; dynamic same-size matchups within split",
+    "summary": {
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 288,
+        "cases": 72,
+        "censored": 0,
+        "combats": 864,
+        "completed": 864,
+        "coverage": {
+          "3-random": 12,
+          "3-structured": 12,
+          "4-random": 12,
+          "4-structured": 12,
+          "5-random": 12,
+          "5-structured": 12
+        },
+        "draws": 3,
+        "excluded_roots": 0,
+        "flat": 39,
+        "informative": 33,
+        "losses": 460,
+        "score": 0.46585648148148145,
+        "unscorable": 0,
+        "wins": 401
+      },
+      "validation": {
+        "candidate_shortfall": 0,
+        "candidates": 144,
+        "cases": 36,
+        "censored": 0,
+        "combats": 432,
+        "completed": 432,
+        "coverage": {
+          "3-random": 6,
+          "3-structured": 6,
+          "4-random": 6,
+          "4-structured": 6,
+          "5-random": 6,
+          "5-structured": 6
+        },
+        "draws": 1,
+        "excluded_roots": 0,
+        "flat": 18,
+        "informative": 18,
+        "losses": 201,
+        "score": 0.5335648148148148,
+        "unscorable": 0,
+        "wins": 230
+      }
+    }
+  },
+  "revisions": {
+    "adaptive_imitation_benchmark": "d2951336815f4416c747a1e67b74791a959dba7a",
+    "collector": "cb0e3bb378292f7fe3f6caaacc6fe27f78a175e9"
+  },
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.adaptive_imitation_native_receipt.v1",
+  "source_tests": {
+    "passed": 471,
+    "scope": "integrated focused source-only suites",
+    "subtests_passed": 51
+  },
+  "training_sources": [
+    {
+      "artifact_source": "/dataset",
+      "dataset_sha256": "df2993d76f71ff7488c56e7642caf30ae26f055d379465868e4fa43872f13f80",
+      "plan_sha256": "67410adfa13e98dab7f5d434ef45e47462c3ae14d703312cbb01267156eb275d",
+      "pool_sha256": "dc33df1018bdcc16f0380c61e695445b6a2d4f016f658c9799ffaa6fd99df411",
+      "seed_mapping_sha256": "4809e3794a1763dd108fd9b007c561ff760fad62333a1eb2df2116c5a603a0b1",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 288,
+        "cases": 72,
+        "censored": 0,
+        "combats": 864,
+        "completed": 864,
+        "coverage": {
+          "3-random": 12,
+          "3-structured": 12,
+          "4-random": 12,
+          "4-structured": 12,
+          "5-random": 12,
+          "5-structured": 12
+        },
+        "draws": 3,
+        "excluded_roots": 0,
+        "flat": 39,
+        "informative": 33,
+        "losses": 460,
+        "score": 0.46585648148148145,
+        "unscorable": 0,
+        "wins": 401
+      }
+    },
+    {
+      "artifact_source": "/old1",
+      "dataset_sha256": "3472d3e0d354a33ea1b661bc8df35e91c24308c6c447c3cc23157821f7b45602",
+      "plan_sha256": "03f1a9273f68c74b6544632c88d8b8497c05a20411363a08f5505a798e47f5d2",
+      "pool_sha256": "f022a6b24aa2d9869cfedae6caf102e9b5c4253015d16f1c5c93ef3c85e8ccd5",
+      "seed_mapping_sha256": "2a3ce53824f700fb7b2f93889b1aa33e5a0be1ae13614af86f27e864ccf8b5e8",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 96,
+        "cases": 24,
+        "censored": 0,
+        "combats": 288,
+        "completed": 288,
+        "coverage": {
+          "3-random": 4,
+          "3-structured": 4,
+          "4-random": 4,
+          "4-structured": 4,
+          "5-random": 4,
+          "5-structured": 4
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 12,
+        "informative": 12,
+        "losses": 172,
+        "score": 0.4027777777777778,
+        "unscorable": 0,
+        "wins": 116
+      }
+    },
+    {
+      "artifact_source": "/old2",
+      "dataset_sha256": "66851f1bec2b5386fce269875f655388d14ad9e8001ce2fc4a6ccfe738896208",
+      "plan_sha256": "af0bcf49ba797b861fc2205052bd65bdd0367d9b7db9b266e97f6a3c0997d601",
+      "pool_sha256": "7caf9127e9ebd80ad7946273a034dfc91da2e9315481ffb8083a936a97779174",
+      "seed_mapping_sha256": "04d06ee7aca4d22d91f0aa135ae636d174c192d018e90e17df1533ffcea11eab",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 192,
+        "cases": 48,
+        "censored": 0,
+        "combats": 576,
+        "completed": 576,
+        "coverage": {
+          "3-random": 8,
+          "3-structured": 8,
+          "4-random": 8,
+          "4-structured": 8,
+          "5-random": 8,
+          "5-structured": 8
+        },
+        "draws": 1,
+        "excluded_roots": 0,
+        "flat": 29,
+        "informative": 19,
+        "losses": 272,
+        "score": 0.5269097222222222,
+        "unscorable": 0,
+        "wins": 303
+      }
+    },
+    {
+      "artifact_source": "/old3",
+      "dataset_sha256": "7d202ed36766d60dd721ce2379e2c2677e171765bf76edcf88481ada40745ab8",
+      "plan_sha256": "921084c19e20b88eb75f821b4431a46b7ba721403ab04b8946ce28b8765ffd3d",
+      "pool_sha256": "d67bde3958dfaeb92ad87217e12b5fd3ba1fed0411fe79916a1b05ee120ff7ef",
+      "seed_mapping_sha256": "8b11e35ae3bec6618f3c05370e33d1cbc56716ab6710af523ce61a90917b1eab",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 192,
+        "cases": 48,
+        "censored": 0,
+        "combats": 576,
+        "completed": 576,
+        "coverage": {
+          "3-random": 8,
+          "3-structured": 8,
+          "4-random": 8,
+          "4-structured": 8,
+          "5-random": 8,
+          "5-structured": 8
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 32,
+        "informative": 16,
+        "losses": 284,
+        "score": 0.5069444444444444,
+        "unscorable": 0,
+        "wins": 292
+      }
+    },
+    {
+      "artifact_source": "/old4",
+      "dataset_sha256": "ac0f69d4b2bf455f74ccd9408ffcfa23709aacdd5805e412a8b6082f828411b8",
+      "plan_sha256": "79bed0a4e2e826b8ad972706ec0063d864c25804c3a30a926d29a7e679e0051c",
+      "pool_sha256": "0c8f3dffaeee0693fd93249d84bfa2bb6a1537e5d1ed207a8fd8f4aa01adf6b8",
+      "seed_mapping_sha256": "315ffca9460cae8cda5d703b13e3a41680048770e31471e877a17d182c8054f4",
+      "train": {
+        "candidate_shortfall": 0,
+        "candidates": 240,
+        "cases": 60,
+        "censored": 0,
+        "combats": 720,
+        "completed": 720,
+        "coverage": {
+          "3-random": 10,
+          "3-structured": 10,
+          "4-random": 10,
+          "4-structured": 10,
+          "5-random": 10,
+          "5-structured": 10
+        },
+        "draws": 0,
+        "excluded_roots": 0,
+        "flat": 34,
+        "informative": 26,
+        "losses": 417,
+        "score": 0.42083333333333334,
+        "unscorable": 0,
+        "wins": 303
+      }
+    }
+  ],
+  "wheel_sha256": {
+    "adaptive_imitation_benchmark": "d2623e268ecd89c1c311222a3c86ca5ab78063ef44c725b98076eca648a51bcd",
+    "collector": "0200cc504a7577d5b859c26b95f7567876fe231092d201b27653a7279e954c07"
+  }
+}

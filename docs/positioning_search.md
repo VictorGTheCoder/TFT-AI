@@ -588,3 +588,176 @@ python tests/test_positioning_ppo.py
 With `TFT_GENERALIZATION_CORPUS` set to a frozen corpus directory, the
 generalization suite also runs its optional two-worker native integration case
 on two training scenarios only (twelve combats including one PPO update).
+
+## Entity-attention architecture / role-range ablation (TFT-AI #2)
+
+The existing 64-wide actor/critic is the control. `positioning_transformer.py`
+adds four variants: `mlp`, `mlp-semantic`, `transformer`,
+`transformer-semantic`. The semantic variants append six one-hot source
+combat roles and normalized base attack range to the unit features, loaded
+from the verified installed native catalog. They exclude health, damage,
+mana, ability descriptions, hidden state and the teacher target. The
+Transformer uses 128-wide tokens, four 4-head attention blocks, 512-wide FFNs,
+a budget/summary token and candidate-to-board attention. No sequence-index
+embedding or transport IDs are used as features. Padding and native legal
+actions are masked. The actor and critic share the entity representation.
+Dropout is disabled to keep PPO probabilities consistent. Variable boards and
+candidate lists are batched for gradient updates; CPU workers load frozen
+checkpoint weights for native rollouts. The MLP fallback is retained.
+
+Use an exact locked runtime, not an old simulator worktree. Rebuild preparation
+under the new AI/runtime identity; do not repin or mutate past evidence.
+The corpus generator can exclude all compositions in previous corpora
+(including their training and validation rosters), without looking at outcomes:
+
+```bash
+python -m tft_ai.generalization_corpus --seed 2026121904 \
+  --exclude-corpus /path/to/previous/corpus --out /path/to/fresh-corpus
+python -m tft_ai.positioning_generalization prepare \
+  --corpus /path/to/fresh-corpus --out /path/to/prepared \
+  --workers 2 --allow-provisional-numeric
+python -m tft_ai.positioning_ablation --prepared /path/to/prepared \
+  --out /path/to/ablation --device cpu --workers 2 --allow-provisional-numeric
+```
+
+`--device cuda` moves the learner (not simulation workers) onto a CUDA device.
+Install the CUDA build of the same Torch version in the compatible environment
+and verify `torch.cuda.is_available()` before requesting it. No silent fallback
+is permitted. The optional CUDA test exercises an actual batched update.
+CPU and CUDA numerical results need not be bit-identical; all four models must
+use the same device and budget within one comparison.
+
+The ablation runner trains all four from fresh weights with matching budgets,
+seed and preparation identities. It verifies frozen checkpoint hashes and
+compares validation macro-roster score, then forced passes and moves; exact ties
+favor the earlier, simpler variant. It writes the selection receipt before
+running the winning variant's reserved test. Do not individually evaluate the
+four variants on the reserved test partition and then select a winner. Use
+a separate new run directory for any subsequent experiment. The earlier
+generalization test has already been observed and cannot be reused for
+architecture selection.
+
+The first corpus is still limited to 3–5 units, cost-1/2 identities and
+no items/augments. Expanding it, testing multiple model seeds, comparing with
+stronger search, and establishing live-game fidelity are separate work.
+These architectures are not evidence of improved playing strength until
+held-out evaluation actually runs.
+
+## Direct formation reinforcement learning (TFT-AI #4)
+
+This follow-up keeps the completed four-way ablation immutable. A fresh
+compact roster pool excludes the complete composition keys of the previous
+corpora. Default splits are 2,000/200/200 train/validation/test rosters.
+Matchups are generated on demand with a balanced shuffled A-roster schedule,
+same-size opponents with nearby source costs, independent star assignments
+with equal upgrade counts, and structured/random opponent placements.
+Validation/test each use two opponent layouts per A roster. The complete
+trait context is generated using the existing source-pinned fixture author;
+unsupported augment-layer owners remain excluded. Every matchup is admitted
+by the native facade, and both sides remain inside their declared fold.
+The pool manifest and deterministic schedule replace thousands of JSON files.
+Use repeatable `--exclude-pool /path/to/previous/pool.json` arguments to exclude
+all rosters from earlier constructive experiments, including smoke pools.
+
+The constructive model omits A's initial coordinates. Its 128-wide four-layer
+entity encoder represents allies and enemies, with public role and range.
+The autoregressive pointer decoder chooses a distinct native-mask-derived hex
+for each owned unit, conditioning on previous assignments via a recurrent
+summary. It samples all K formations for each of B matchups together on the
+requested device. Each complete assignment is realized through native-legal
+moves/swaps and verified before exactly one native combat. No teacher search
+or imitation targets are generated.
+
+The group-reinforce algorithm uses one update per batch with a leave-one-out
+reward baseline within each matchup. Pure PPO treats the complete formation
+as one composite action (sum of conditional log probabilities) with a critic,
+clipped joint probability ratio and at most three update epochs. Both start
+from the same fresh random initialization and use identical matchup schedules
+and native combat budgets. Every group uses a common combat root for all
+formations; seed collisions across different groups are resolved before
+combat, never using outcomes. Groups with uniform rewards provide no
+relative-policy-gradient signal. We record their fraction and phase timings.
+
+```bash
+python -m tft_ai.formation_rl \
+  --exclude-corpus /path/to/first/corpus \
+  --exclude-corpus /path/to/ablation/corpus \
+  --out /path/to/new-run --device cuda --workers 4 \
+  --train-rosters 2000 --validation-rosters 200 --test-rosters 200 \
+  --groups-per-update 16 --candidates 8 --updates 128 --eval-every 32 \
+  --allow-provisional-numeric
+```
+
+This is a 16,384-training-combat pilot per algorithm, not the planned
+100,000-combat scale experiment. Each algorithm covers all 2,000 A rosters
+before the second training cycle. The native engine still executes on CPU;
+only inference and optimizer updates are GPU-batched. Each group is dispatched
+to a CPU worker. The default `--combat-mode individual` keeps the existing
+native facade and pinned runtime compatible. `--combat-mode native-batch`
+selects the simulator's complete-formation API explicitly; it requires a
+verified wheel that exports that API and fails clearly if the current lock
+still names an older wheel. Full device combat remains a separate simulator
+milestone tracked by TFT-Simulator #1036.
+
+The runner records validation baselines, initial and periodic checkpoints,
+all training layouts/outcomes, per-group seed/input receipts and phase timings.
+It selects by validation macro-roster score only and freezes selection before
+test admissions or combats. It tests only the selected model against the
+authored and random baselines, with matching combat roots. A fresh test pool
+is required after using these outcomes to design another experiment. The
+run is not an exact optimizer-state resume implementation. Single-seed
+results on small, low-cost boards do not establish real-game fidelity or
+generalization to items, augments, larger boards or unseen champions.
+
+
+### Native formation transport and phase diagnostics
+
+The optional native batch mode sends all candidates for one admitted matchup
+and its common root in one evaluation call. Before rewards, admission records
+the exact native UnitIds behind the public signatures. The adapter uses the
+same signature order as the individual move loop; native code performs the
+moves, swaps, legality checks and independent combats. The group allocator
+still reserves distinct actual native combat seeds before execution. A failed,
+missing, reordered or mismatched lane rejects the complete reward group.
+
+Existing trajectory input/runtime/fixed hashes remain in the receipts. Native
+batch hashes use the native JSON encoder and are stored separately, together
+with the admission-time unit mapping. The adapter verifies native root, seed,
+scenario, fixed input, runtime identity, counters and terminal reward; each
+outcome retains its native replay hash and CPU backend evidence. Transport
+IDs and receipt hashes do not enter model features. The engine lock and all
+previous environments and runs remain unchanged. Activating this option
+requires the qualified producer artifact and installed smoke described in
+[migration.md](migration.md); a source checkout is never a native fallback.
+
+Add --phase-diagnostics to a new learner run to record per-training-update
+worker phases outside logical root receipts and outcomes. Existing
+admission/inference/combat/optimizer metrics are learner wall times. Individual
+workers report reset, placement and terminal costs. Batch workers additionally
+report native binding decode/encode, lock wait, group admission, placement,
+combat setup/simulation and terminal capture. Native totals contain those
+subphases; accumulated worker times overlap across processes and must not be
+added to learner wall time. These instrumented diagnostics do not establish
+production throughput or a speedup.
+
+A bounded CPU comparison freezes admitted training-fold matchups and complete
+layouts, checks identical native replay hashes/outcomes across both paths,
+alternates path order, and separates first calls in fresh spawned workers
+from repeats in the same worker:
+
+~~~bash
+python -m tft_ai.formation_diagnostics \
+  --pool /path/to/frozen-diagnostic-pool.json --out /path/to/new-diagnostic \
+  --groups 1 --candidates 2 --warm-repeats 2 --cold-replicates 2 \
+  --allow-provisional-numeric
+~~~
+
+The default executes 24 combats and performs no training, model selection or
+held-out evaluation. Limits are four groups, eight candidates, three warm
+repeats and two fresh-worker replicates. First-call wall time includes worker
+startup and task admission; operating-system and filesystem caches are
+uncontrolled. Individual-path replay transfer and digest validation are
+recorded overhead. Output includes the frozen workload, identities, raw
+receipts and diagnostic phase samples, without throughput ratios. This
+diagnostic entry point preserves native provisional consent and data
+admission; it does not waive the simulator's production benchmark gates.

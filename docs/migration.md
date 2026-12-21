@@ -105,7 +105,7 @@ sources. The runtime suite uses the official Ubuntu 26.04 container, installs
 `libstdc++6` and a uv-managed CPython 3.12.14, and verifies the resulting exact
 environment before native execution. It installs CPU Torch 2.10.0 wheels and
 the pure Python TFT-AI wheel. No CMake or compiler is installed; a required
-preflight rejects one if present. All six native tests must execute with no
+preflight rejects one if present. All seven native tests must execute with no
 skips. Workflow availability/configuration is distinct from a completed CI run.
 
 Official setup references reviewed for this workflow:

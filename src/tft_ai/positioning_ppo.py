@@ -118,6 +118,23 @@ def _row_prediction(model, row):
     return logits, value, torch.tensor(index, device=logits.device)
 
 
+def _batch_predictions(model, rows):
+    """Keep existing per-state fallback; entity models encode a padded batch."""
+    if not hasattr(model, "forward_batch"):
+        return [_row_prediction(model, row) for row in rows]
+    outputs = model.forward_batch(rows)
+    if len(outputs) != len(rows):
+        raise ValueError("model batch cardinality changed")
+    predictions = []
+    for row, (actions, logits, value) in zip(rows, outputs):
+        try:
+            index = actions.index(row["action"])
+        except ValueError as exc:
+            raise ValueError("recorded action is absent from its native legal mask") from exc
+        predictions.append((logits, value, torch.tensor(index, device=logits.device)))
+    return predictions
+
+
 def behavior_clone(model, rows, *, epochs=10, lr=0.001, batch_size=32, seed=0,
                    optimizer=None, epoch_offset=0):
     """Fit teacher actions; the caller owns split, validation and checkpoints.
@@ -159,8 +176,7 @@ def behavior_clone(model, rows, *, epochs=10, lr=0.001, batch_size=32, seed=0,
         total, correct = 0.0, 0
         for start in range(0, len(order), batch_size):
             losses = []
-            for index in order[start:start + batch_size]:
-                logits, _, target = _row_prediction(model, rows[index])
+            for logits, _, target in _batch_predictions(model, [rows[index] for index in order[start:start + batch_size]]):
                 loss = F.cross_entropy(logits.unsqueeze(0), target.unsqueeze(0))
                 losses.append(loss)
                 total += float(loss.detach())
@@ -228,8 +244,7 @@ def ppo_update(model, optimizer, episodes, *, epochs=4, minibatch_size=32, seed=
         for start in range(0, len(order), minibatch_size):
             indices = order[start:start + minibatch_size]
             log_probs, values, entropies = [], [], []
-            for index in indices:
-                logits, value, target = _row_prediction(model, rows[index])
+            for logits, value, target in _batch_predictions(model, [rows[index] for index in indices]):
                 distribution = Categorical(logits=logits)
                 log_probs.append(distribution.log_prob(target))
                 values.append(value)

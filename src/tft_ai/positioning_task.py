@@ -158,7 +158,7 @@ class FixedMatchup:
             action = teacher_action(self.env.observe(1), self.env.legal_actions(1), target)
             if action == [0]:
                 self.check_fixed()
-                return
+                return _
             if _apply(self.env, action).get("done") is not False:
                 raise RuntimeError("native move unexpectedly terminated planning")
         raise RuntimeError("target-restoration move bound exceeded")

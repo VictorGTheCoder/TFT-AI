@@ -1,0 +1,2465 @@
+{
+  "ai_wheel_sha256": "0d39f0ec4fa8341d47d731dbac4b49215d0d5e30f390f27ace98bb58d66013ea",
+  "artifact_location": "Operator-owned TFT-Training/research-implementation-20261221/continuation-interactions/stress-native",
+  "artifact_sha256": {
+    "run.sh": "0a4475a94def9e46576b2a1c9d5994fc08ae7c2fdc1aef26309f3ff98eeb7b49",
+    "score.py": "01cdf5d33f17633a90a627687e2b7bf5626c4b0692e9080d96c23f87d129e633",
+    "stress-scores.json": "fc91d92adb756383addeeca4ab7fea3c6655f5bf62a5e71363f5cd7a9f728949",
+    "stress/plan.json": "a6d949dd5210ab7478955c146b5fd3c0b293653323570d5dca737003f4ee48d6",
+    "stress/report.json": "a2afa442d9980ae6b4d27f64b8e17f22481d4342861c63a0f1f05decd523a4b4"
+  },
+  "config": {
+    "max_panels": 6,
+    "seed": 202612211716,
+    "seeds": 6
+  },
+  "date": "2026-12-21",
+  "interpretation": "All six outcome-selected development panels remain comparable after six fresh shared roots. Learned variants have worse probability metrics and top-one regret than the constant. Relational's top-two empirical shortlist regret is lower but optimistic, not realized search gain. No model selected or test evaluated; keep evaluator-guided search disabled.",
+  "native_data_sha256": "9cd59757b3d875ccf7f19925627d1c4a7c786cb3c9a997ff3463e3d56c87db75",
+  "native_sha256": "e296e7eef8e93f1f8e14d00a1460e61bc4a3bdfd84549c72d228c9f13b0ab954",
+  "native_source_revision": "561bb62ebe63ba2badf4dbafeacce57a0f472251",
+  "plan_sha256": "c893b259fb8e0a64dbdf0599cf9e8916a0393a9135047cf57248f9cabe713106",
+  "runtime_qualification": "locally-validated-development-candidate",
+  "schema": "tft.ai.positioning_stress_native_receipt.v1",
+  "scores": {
+    "ablation_manifest_sha256": "c24409a598552a77043f394a8b9656f589fad70e036fc91a844b4141bd7b56ec",
+    "aggregate": {
+      "relational": {
+        "brier": {
+          "mean": 0.8077470181296701,
+          "stdev": 0.15279888680452
+        },
+        "log_loss": {
+          "mean": 1.6040159108378031,
+          "stdev": 0.5307135185316351
+        },
+        "pairwise_accuracy": {
+          "mean": 0.39999999999999997,
+          "stdev": 0.03379312516832345
+        },
+        "shortlist_regret": {
+          "mean": 0.19444444444444442,
+          "stdev": 0.04811252243246882
+        },
+        "top1_regret": {
+          "mean": 0.6111111111111112,
+          "stdev": 0.048112522432468774
+        }
+      },
+      "roster": {
+        "brier": {
+          "mean": 0.6620120522065677,
+          "stdev": 0.21131920029329476
+        },
+        "log_loss": {
+          "mean": 1.02838922756997,
+          "stdev": 0.48326410967287686
+        },
+        "pairwise_accuracy": {
+          "mean": 0.5,
+          "stdev": 0.0
+        },
+        "shortlist_regret": {
+          "mean": 0.25,
+          "stdev": 0.0
+        },
+        "top1_regret": {
+          "mean": 0.4166666666666667,
+          "stdev": 0.0
+        }
+      },
+      "sum": {
+        "brier": {
+          "mean": 0.6590254421542832,
+          "stdev": 0.13063331985591028
+        },
+        "log_loss": {
+          "mean": 0.9580061835443621,
+          "stdev": 0.19987281477385366
+        },
+        "pairwise_accuracy": {
+          "mean": 0.40185185185185185,
+          "stdev": 0.03614670610359838
+        },
+        "shortlist_regret": {
+          "mean": 0.23148148148148148,
+          "stdev": 0.05782405554072592
+        },
+        "top1_regret": {
+          "mean": 0.5,
+          "stdev": 0.08333333333333334
+        }
+      }
+    },
+    "baseline": {
+      "cases": [
+        {
+          "id": "validation-00000014",
+          "probability": {
+            "brier": 0.5148363416169264,
+            "censored": 0,
+            "combats": 24,
+            "completed": 24,
+            "counts": {
+              "draw": 0,
+              "loss": 15,
+              "win": 9
+            },
+            "log_loss": 0.7114972175550621
+          },
+          "ranking": {
+            "candidates": 4,
+            "censored_combats": 0,
+            "comparable_pairs": 5,
+            "completed_roots": 6,
+            "excluded_roots": 0,
+            "k": 2,
+            "pairwise_accuracy": 0.5,
+            "prediction_ties": 5,
+            "reference_ties": 1,
+            "roots": 6,
+            "shortlist_regret": 0.5,
+            "top1_regret": 1.0
+          },
+          "status": "comparable"
+        },
+        {
+          "id": "validation-00000027",
+          "probability": {
+            "brier": 0.5059129104137025,
+            "censored": 0,
+            "combats": 24,
+            "completed": 24,
+            "counts": {
+              "draw": 0,
+              "loss": 13,
+              "win": 11
+            },
+            "log_loss": 0.702534225369957
+          },
+          "ranking": {
+            "candidates": 4,
+            "censored_combats": 0,
+            "comparable_pairs": 6,
+            "completed_roots": 6,
+            "excluded_roots": 0,
+            "k": 2,
+            "pairwise_accuracy": 0.5,
+            "prediction_ties": 6,
+            "reference_ties": 0,
+            "roots": 6,
+            "shortlist_regret": 0.33333333333333337,
+            "top1_regret": 0.33333333333333337
+          },
+          "status": "comparable"
+        },
+        {
+          "id": "validation-00000028",
+          "probability": {
+            "brier": 0.4612957543975826,
+            "censored": 0,
+            "combats": 24,
+            "completed": 24,
+            "counts": {
+              "draw": 0,
+              "loss": 3,
+              "win": 21
+            },
+            "log_loss": 0.6577192644444312
+          },
+          "ranking": {
+            "candidates": 4,
+            "censored_combats": 0,
+            "comparable_pairs": 3,
+            "completed_roots": 6,
+            "excluded_roots": 0,
+            "k": 2,
+            "pairwise_accuracy": 0.5,
+            "prediction_ties": 3,
+            "reference_ties": 3,
+            "roots": 6,
+            "shortlist_regret": 0.0,
+            "top1_regret": 0.5
+          },
+          "status": "comparable"
+        },
+        {
+          "id": "validation-00000030",
+          "probability": {
+            "brier": 0.5282214884217623,
+            "censored": 0,
+            "combats": 24,
+            "completed": 24,
+            "counts": {
+              "draw": 0,
+              "loss": 18,
+              "win": 6
+            },
+            "log_loss": 0.72494170583272
+          },
+          "ranking": {
+            "candidates": 4,
+            "censored_combats": 0,
+            "comparable_pairs": 3,
+            "completed_roots": 6,
+            "excluded_roots": 0,
+            "k": 2,
+            "pairwise_accuracy": 0.5,
+            "prediction_ties": 3,
+            "reference_ties": 3,
+            "roots": 6,
+            "shortlist_regret": 0.0,
+            "top1_regret": 0.0
+          },
+          "status": "comparable"
+        },
+        {
+          "id": "validation-00000035",
+          "probability": {
+            "brier": 0.49252776360886646,
+            "censored": 0,
+            "combats": 24,
+            "completed": 24,
+            "counts": {
+              "draw": 0,
+              "loss": 10,
+              "win": 14
+            },
+            "log_loss": 0.6890897370922993
+          },
+          "ranking": {
+            "candidates": 4,
+            "censored_combats": 0,
+            "comparable_pairs": 5,
+            "completed_roots": 6,
+            "excluded_roots": 0,
+            "k": 2,
+            "pairwise_accuracy": 0.5,
+            "prediction_ties": 5,
+            "reference_ties": 1,
+            "roots": 6,
+            "shortlist_regret": 0.6666666666666667,
+            "top1_regret": 0.6666666666666667
+          },
+          "status": "comparable"
+        },
+        {
+          "id": "validation-00000037",
+          "probability": {
+            "brier": 0.4746809012024185,
+            "censored": 0,
+            "combats": 24,
+            "completed": 24,
+            "counts": {
+              "draw": 0,
+              "loss": 6,
+              "win": 18
+            },
+            "log_loss": 0.671163752722089
+          },
+          "ranking": {
+            "candidates": 4,
+            "censored_combats": 0,
+            "comparable_pairs": 3,
+            "completed_roots": 6,
+            "excluded_roots": 0,
+            "k": 2,
+            "pairwise_accuracy": 0.5,
+            "prediction_ties": 3,
+            "reference_ties": 3,
+            "roots": 6,
+            "shortlist_regret": 0.0,
+            "top1_regret": 0.0
+          },
+          "status": "comparable"
+        }
+      ],
+      "macro_case": {
+        "pairwise_accuracy": 0.5,
+        "shortlist_regret": 0.25,
+        "top1_regret": 0.4166666666666667
+      },
+      "probability_macro_case": {
+        "brier": 0.4962458599435431,
+        "log_loss": 0.6928243171694265
+      },
+      "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+      "summary": {
+        "censored": 0,
+        "combats": 144,
+        "comparable": 6,
+        "completed": 144,
+        "draws": 0,
+        "eligible": 12,
+        "flat": 0,
+        "losses": 65,
+        "score": 0.5486111111111112,
+        "selected": 6,
+        "undefined": 0,
+        "wins": 79
+      }
+    },
+    "ready_for_search": false,
+    "runs": [
+      {
+        "prediction_sha256": "abb6612ec245af846e6b4e7c2148b1fd4ed150dc12b9cb03f1b2da4494fbc953",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.3017556810407098,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 0.465772919732443
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 1.0,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.5848440277859198,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 0.787441415401975
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.8333333333333334,
+                "prediction_ties": 0,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 0.24658540534103487,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 0.4619426385362078
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.5478312459560563,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.7926685576527298
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 1.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 0.738600961362259,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 0.9857356752825078
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.8,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 1.2936489869767127,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 2.010241990947024
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.4388888888888889,
+            "shortlist_regret": 0.16666666666666666,
+            "top1_regret": 0.4166666666666667
+          },
+          "probability_macro_case": {
+            "brier": 0.6188777180771153,
+            "log_loss": 0.9173005329254812
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 21,
+        "variant": "sum"
+      },
+      {
+        "prediction_sha256": "49cbb996f4737eaf24152deaa6b00a8fca9d96b2efd402908cfcbd1efbfa644b",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.5135755882714405,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 0.7095552363907568
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 5,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.5,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.5363757992051827,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 0.7331682834015446
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 6,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.33333333333333337,
+                "top1_regret": 0.33333333333333337
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 0.5566822125022433,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 0.7503447504074149
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.37922919367810753,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.5705301282976488
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 0.575338914446169,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 0.7708021707570328
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 5,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.6666666666666667,
+                "top1_regret": 0.6666666666666667
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.944359731779849,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 1.2117435227029352
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.25,
+            "top1_regret": 0.4166666666666667
+          },
+          "probability_macro_case": {
+            "brier": 0.5842602399804987,
+            "log_loss": 0.7910240153262222
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 21,
+        "variant": "roster"
+      },
+      {
+        "prediction_sha256": "639c3450d9b4c74c72b5354e3431a8f7625f6456bb19f9d6eadfeecd8a702d82",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.6702826475823872,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 1.1126297804593284
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.6,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.8285039006187778,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 1.3986577535482796
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.8333333333333334,
+                "prediction_ties": 0,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 0.23023068596465823,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 0.4104157431518638
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.44370181981418383,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.727604629083423
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 1.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 1.1646560590365167,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 4.168095492190328
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.2,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.9988884031341178,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 1.3162299514676934
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.6666666666666666,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.3833333333333333,
+            "shortlist_regret": 0.16666666666666666,
+            "top1_regret": 0.5833333333333334
+          },
+          "probability_macro_case": {
+            "brier": 0.7227105860251068,
+            "log_loss": 1.522272224983486
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 21,
+        "variant": "relational"
+      },
+      {
+        "prediction_sha256": "88e46cce8a7fdb471e69326bddab850bec9a6efb85838e8c7db754501c954707",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.9370735519692627,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 1.2831376688214642
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 1.0,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.4990891504093387,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 0.6928663552685873
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.6666666666666666,
+                "prediction_ties": 0,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.8333333333333334
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 1.5577074224667093,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 2.5355242341420645
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.3333333333333333,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.41187104557592985,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.6229892626380147
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 1.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 0.8290465430320803,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 1.11642876162767
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.2,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.6666666666666667,
+                "top1_regret": 0.6666666666666667
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.5953361654683943,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 0.7996447512767393
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.3666666666666667,
+            "shortlist_regret": 0.2777777777777778,
+            "top1_regret": 0.5833333333333334
+          },
+          "probability_macro_case": {
+            "brier": 0.8050206464869526,
+            "log_loss": 1.1750985056290901
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 22,
+        "variant": "sum"
+      },
+      {
+        "prediction_sha256": "3bc982e486cb9d33fd083850e3e3e754b6bf5e5dcd6bdea480542947539488a1",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.9311482827699719,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 1.2738752412328664
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 5,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.5,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.8333498888769539,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 1.1648917055720418
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 6,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.33333333333333337,
+                "top1_regret": 0.33333333333333337
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 1.7067937480462183,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 3.8429201637611716
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.432088369590909,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.6952459024005399
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 1.0781592367394988,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 1.9062217051628527
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 5,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.6666666666666667,
+                "top1_regret": 0.6666666666666667
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.4256137780547693,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 0.6234619865910623
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.25,
+            "top1_regret": 0.4166666666666667
+          },
+          "probability_macro_case": {
+            "brier": 0.9011922173463868,
+            "log_loss": 1.5844361174534225
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 22,
+        "variant": "roster"
+      },
+      {
+        "prediction_sha256": "d685af7bed6648a5a617904faae0c2ef16aedad14ebb51da113e43e1f30ea9e2",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.9770437236345165,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 1.3770606116775612
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.4,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.5,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.9930917832201107,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 1.7303576847412527
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.3333333333333333,
+                "prediction_ties": 0,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.33333333333333337,
+                "top1_regret": 0.8333333333333334
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 1.7475949304372567,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 6.411721701308622
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.6666666666666666,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.42985584431420604,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.6845695841125656
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.6666666666666666,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 1.0789477875315445,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 1.9467187020936827
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.2,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.6666666666666667,
+                "top1_regret": 0.6666666666666667
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.6783429227264398,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 0.8747232306827163
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.37777777777777777,
+            "shortlist_regret": 0.25,
+            "top1_regret": 0.6666666666666666
+          },
+          "probability_macro_case": {
+            "brier": 0.984146165310679,
+            "log_loss": 2.1708585857694
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 22,
+        "variant": "relational"
+      },
+      {
+        "prediction_sha256": "8af64b0c22ca37743dd5eb84704022bfc6875d8873eb108c535072a6dd5585af",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.497039943260283,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 0.6935578676712072
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.4,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.5,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.6172805949871959,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 0.8179257808162287
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 1.0,
+                "prediction_ties": 0,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 0.2351824806009665,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 0.4400861256277724
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.4480412064317771,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.7504696019420201
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 1.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 0.7855502142366967,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 1.0440646125672335
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 1.0,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.7359733318757695,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 0.9436130838466275
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.39999999999999997,
+            "shortlist_regret": 0.25,
+            "top1_regret": 0.5
+          },
+          "probability_macro_case": {
+            "brier": 0.5531779618987814,
+            "log_loss": 0.7816195120785149
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 23,
+        "variant": "sum"
+      },
+      {
+        "prediction_sha256": "a564372a1bca1d0f48e78bbeba47b01634fa816d9065b5b2e642b083ac14bda8",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.5266088551256721,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 0.7201811566791085
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 5,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.5,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 0.6070084149323508,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 0.8082261538683913
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 6,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.33333333333333337,
+                "top1_regret": 0.33333333333333337
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 0.25145447311812125,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 0.42699859814600877
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.43737608221667984,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.7123528424978248
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 0.5611029124539263,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 0.772438163447358
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 5,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.6666666666666667,
+                "top1_regret": 0.6666666666666667
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.6199514579101557,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 0.8180483849428977
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 3,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.5,
+            "shortlist_regret": 0.25,
+            "top1_regret": 0.4166666666666667
+          },
+          "probability_macro_case": {
+            "brier": 0.5005836992928177,
+            "log_loss": 0.7097075499302649
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 23,
+        "variant": "roster"
+      },
+      {
+        "prediction_sha256": "0a954009758de986d2bd4c5431d685bbf293c3c99470b90b72aa67592d11e654",
+        "score": {
+          "cases": [
+            {
+              "id": "validation-00000014",
+              "probability": {
+                "brier": 0.3922075167578812,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 15,
+                  "win": 9
+                },
+                "log_loss": 0.5805610425222244
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 1.0,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000027",
+              "probability": {
+                "brier": 1.0320810434840648,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 13,
+                  "win": 11
+                },
+                "log_loss": 2.089219874913462
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 6,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.5,
+                "prediction_ties": 0,
+                "reference_ties": 0,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000028",
+              "probability": {
+                "brier": 1.2092667882342776,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 3,
+                  "win": 21
+                },
+                "log_loss": 1.571875475813032
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.5
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000030",
+              "probability": {
+                "brier": 0.4064469395514851,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 18,
+                  "win": 6
+                },
+                "log_loss": 0.6098848408435016
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.3333333333333333,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 1.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000035",
+              "probability": {
+                "brier": 0.7037077296049251,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 10,
+                  "win": 14
+                },
+                "log_loss": 1.076778541399422
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 5,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.8,
+                "prediction_ties": 0,
+                "reference_ties": 1,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 0.0
+              },
+              "status": "comparable"
+            },
+            {
+              "id": "validation-00000037",
+              "probability": {
+                "brier": 0.554595800686713,
+                "censored": 0,
+                "combats": 24,
+                "completed": 24,
+                "counts": {
+                  "draw": 0,
+                  "loss": 6,
+                  "win": 18
+                },
+                "log_loss": 0.7851817550714976
+              },
+              "ranking": {
+                "candidates": 4,
+                "censored_combats": 0,
+                "comparable_pairs": 3,
+                "completed_roots": 6,
+                "excluded_roots": 0,
+                "k": 2,
+                "pairwise_accuracy": 0.0,
+                "prediction_ties": 0,
+                "reference_ties": 3,
+                "roots": 6,
+                "shortlist_regret": 0.0,
+                "top1_regret": 1.0
+              },
+              "status": "comparable"
+            }
+          ],
+          "macro_case": {
+            "pairwise_accuracy": 0.4388888888888889,
+            "shortlist_regret": 0.16666666666666666,
+            "top1_regret": 0.5833333333333334
+          },
+          "probability_macro_case": {
+            "brier": 0.7163843030532244,
+            "log_loss": 1.1189169217605233
+          },
+          "report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f",
+          "summary": {
+            "censored": 0,
+            "combats": 144,
+            "comparable": 6,
+            "completed": 144,
+            "draws": 0,
+            "eligible": 12,
+            "flat": 0,
+            "losses": 65,
+            "score": 0.5486111111111112,
+            "selected": 6,
+            "undefined": 0,
+            "wins": 79
+          }
+        },
+        "seed": 23,
+        "variant": "relational"
+      }
+    ],
+    "schema": "tft.ai.positioning_stress_ablation.v1",
+    "scope": "Outcome-conditioned development diagnostic on fresh seeds; not independent rosters or an unbiased holdout.",
+    "source_dataset_sha256": "66851f1bec2b5386fce269875f655388d14ad9e8001ce2fc4a6ccfe738896208",
+    "stress_report_sha256": "2d17fb58d11cd9a0c474bc0c98ba15e15937661ca6b084821803c3bb54014f8f"
+  },
+  "screening": [
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000003",
+      "selected": false,
+      "spread": 0.6666666666666666,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000004",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000001",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000010",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000007",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000008",
+      "selected": false,
+      "spread": 0.6666666666666666,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000013",
+      "selected": false,
+      "spread": 0.5,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000014",
+      "selected": true,
+      "spread": 1.0,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000017",
+      "selected": false,
+      "spread": 0.6666666666666666,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000020",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000019",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000024",
+      "selected": false,
+      "spread": 0.6666666666666666,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000023",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000032",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000027",
+      "selected": true,
+      "spread": 1.0,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000030",
+      "selected": true,
+      "spread": 1.0,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000039",
+      "selected": false,
+      "spread": 0.6666666666666666,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000028",
+      "selected": true,
+      "spread": 1.0,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000037",
+      "selected": true,
+      "spread": 1.0,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000040",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": true,
+      "excluded_roots": 0,
+      "id": "validation-00000035",
+      "selected": true,
+      "spread": 1.0,
+      "status": "comparable"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000044",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000047",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    },
+    {
+      "completed_roots": 3,
+      "eligible": false,
+      "excluded_roots": 0,
+      "id": "validation-00000042",
+      "selected": false,
+      "spread": 0.0,
+      "status": "flat"
+    }
+  ],
+  "source_revision": "47620c356e0d06baffc53a759141f9c87befe3b4",
+  "source_tests": {
+    "passed": 313,
+    "scope": "focused integrated source-only suites",
+    "subtests_passed": 51
+  },
+  "summary": {
+    "censored": 0,
+    "combats": 144,
+    "comparable": 6,
+    "completed": 144,
+    "draws": 0,
+    "eligible": 12,
+    "flat": 0,
+    "losses": 65,
+    "score": 0.5486111111111112,
+    "selected": 6,
+    "undefined": 0,
+    "wins": 79
+  }
+}

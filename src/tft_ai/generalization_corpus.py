@@ -63,7 +63,7 @@ def roster_key(champions):
     return tuple(sorted(champions))
 
 
-def partition_rosters(champions, counts, seed):
+def partition_rosters(champions, counts, seed, forbidden=()):
     """Generate distinct 3/4/5-unit compositions before any matchup variants.
 
     Each roster has a tank and a caster/marksman. Least-used training identities
@@ -80,7 +80,7 @@ def partition_rosters(champions, counts, seed):
     if any(not name.startswith("set19:") or champions[name]["combatRole"] not in ROLES
            for name in identities):
         raise ValueError("roster pool must contain source-enrolled Set 19 roles")
-    rng, used, frequencies, rosters = random.Random(seed), set(), Counter(), []
+    rng, used, frequencies, rosters = random.Random(seed), {roster_key(r) for r in forbidden}, Counter(), []
     for split in SPLITS:
         for index in range(counts[split]):
             size = 3 + index % 3
@@ -180,7 +180,7 @@ def fixture_positions(roster, champions, team, rng, randomized=False):
 
 
 def build_corpus(source_root, *, seed=20261219, train_rosters=80,
-                 validation_rosters=20, test_rosters=20, opponents_per_roster=2):
+                 validation_rosters=20, test_rosters=20, opponents_per_roster=2, exclude_corpora=()):
     source = Path(source_root)
     raw_manifest, manifest_identity = _resource(source, MANIFEST_PATH)
     manifest = json.loads(raw_manifest)
@@ -192,7 +192,16 @@ def build_corpus(source_root, *, seed=20261219, train_rosters=80,
     resources = [manifest_identity, *resources, traits_identity]
     pool, excluded, layer_traits = scoped_champions(catalog, bindings, json.loads(raw_traits))
     counts = {"train": train_rosters, "validation": validation_rosters, "test": test_rosters}
-    rosters = partition_rosters(pool, counts, seed)
+    forbidden, exclusion_hashes = set(), []
+    for directory in exclude_corpora:
+        # The old corpus must itself be complete and hash-valid.
+        from .positioning_generalization import load_corpus
+        previous, _ = load_corpus(directory)
+        forbidden.update(roster_key(row["champions"]) for row in previous["rosters"])
+        exclusion_hashes.append(_sha256((Path(directory) / "corpus.json").read_bytes()))
+    rosters = partition_rosters(pool, counts, seed, forbidden)
+    if any(roster_key(row["champions"]) in forbidden for row in rosters):
+        raise ValueError("previous experiment roster leaked into new corpus")
     pairs = opponent_pairs(rosters, pool, opponents_per_roster)
     scenarios, cases, trait_cache = {}, [], {}
     for pair_index, (own, opponent, opponent_slot) in enumerate(pairs):
@@ -247,6 +256,7 @@ def build_corpus(source_root, *, seed=20261219, train_rosters=80,
                              for path in generator_paths],
         "config": {"roster_counts": counts, "team_sizes": [3, 4, 5],
                    "opponents_per_roster": opponents_per_roster, "variants": ["structured", "random"],
+                   "excluded_corpus_sha256": exclusion_hashes,
                    "champion_costs": [1, 2], "stars": [1, 2], "equipment": "none",
                    "unsupported_augment_trait_layers": layer_traits},
         "design": {
@@ -288,6 +298,8 @@ def main(argv=None):
     parser.add_argument("--source-root", type=Path, default=None)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=20261219)
+    parser.add_argument("--exclude-corpus", type=Path, action="append", default=[],
+                        help="exclude every roster from a previous frozen corpus")
     parser.add_argument("--train-rosters", type=int, default=80)
     parser.add_argument("--validation-rosters", type=int, default=20)
     parser.add_argument("--test-rosters", type=int, default=20)
@@ -295,7 +307,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     corpus = write_corpus(args.source_root or package_root(), args.out, seed=args.seed,
                           train_rosters=args.train_rosters, validation_rosters=args.validation_rosters,
-                          test_rosters=args.test_rosters, opponents_per_roster=args.opponents_per_roster)
+                          test_rosters=args.test_rosters, opponents_per_roster=args.opponents_per_roster,
+                          exclude_corpora=args.exclude_corpus)
     print(json.dumps({"directory": str(args.out), "schema": corpus["schema"],
                       "scenarios": len(corpus["scenarios"]), "rosters": len(corpus["rosters"]),
                       "champions": len(corpus["champions"]), "nativeAdmission": "required before training"}))
