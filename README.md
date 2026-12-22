@@ -98,6 +98,8 @@ eight preparation combats, two demonstration combats, two on-policy combats,
 and an actual finite PPO optimizer update. The runtime CI container additionally
 requires that CMake and C/C++ compilers are absent from its executable path.
 
+See [10-HP Set 19 full-lobby self-play](docs/short_game_selfplay.md) for the new experimental complete-game RL consumer, dependencies and verification limitations.
+
 ## Experiments
 
 Torch is optional for users of policies/search/evaluation. Training imports it
