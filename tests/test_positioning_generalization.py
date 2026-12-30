@@ -485,6 +485,23 @@ class NativeGeneralizationWorkersTests(unittest.TestCase):
             sampled_records, sampled_episodes = native._collect(
                 pool, 2, plan, fresh, "model", 8, ledger, model=model,
                 deterministic=False, collect=True, consent=True)
+            from tft_ai.positioning_transformer import make_model, catalog_semantics
+            attention = make_model("transformer-semantic", coverage["champions"], [],
+                                   catalog_semantics(coverage["champions"]),
+                                   width=32, layers=2, heads=4, ff=64)
+            attention_records, attention_episodes = native._collect(
+                pool, 2, plan, fresh, "model", 8, ledger, model=attention,
+                deterministic=False, collect=True, consent=True)
+        self.assertEqual(len(attention_records), 2)
+        attention_metrics = ppo_update(
+            attention, torch.optim.Adam(attention.parameters(), lr=.0001),
+            attention_episodes, epochs=1, minibatch_size=4, seed=namespace)
+        self.assertGreater(attention_metrics["optimizer_steps"], 0)
+        for record, rows in zip(attention_records, attention_episodes):
+            self.assertTrue(rows[-1]["terminal"])
+            self.assertEqual(record["reward"], rows[-1]["reward"])
+            self.assertTrue(all(row["action"] in [e["action"] for e in row["legal_action_mask"]["entries"]
+                                                 if e["legal"]] for row in rows))
         self.assertEqual(len(sampled_records), 2)
         self.assertEqual(len(ledger), len(set(ledger.values())))
         for records, episodes in ((teacher_records, teacher_episodes),
@@ -515,7 +532,9 @@ class NativeGeneralizationWorkersTests(unittest.TestCase):
             self.assertTrue(math.isfinite(metrics[key]), key)
         print(json.dumps({"native_integration": "passed", "training_cases": 2,
                           "preparation_combats": 8, "demonstration_combats": 2,
-                          "on_policy_combats": 2, "ppo_optimizer_steps": metrics["optimizer_steps"]}), flush=True)
+                          "on_policy_combats": 2, "ppo_optimizer_steps": metrics["optimizer_steps"],
+                          "transformer_on_policy_combats": 2,
+                          "transformer_ppo_optimizer_steps": attention_metrics["optimizer_steps"]}), flush=True)
 
 
 if __name__ == "__main__":
