@@ -1,203 +1,230 @@
-"""Masked actor-critic PPO for strategy environments; CPU reference implementation."""
+"""PPO over native full-game decisions. No game rules are implemented here."""
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
 from pathlib import Path
-import random
 
 import torch
 from torch import nn
 from torch.distributions import Categorical
+from torch.nn.utils.rnn import pad_sequence
 
-from .strategy_env import ACTIONS, GLOBALS, SLOTS, VOCAB, EconomyFixture, Lobby, utility
+from .strategy_env import NativeLobby, Profile
+
+GROUPS, FEATURES, ACTION_FIELDS, HASH_SIZE = 16, 256, 8, 4096
+
+
+def stable_hash(value):
+    return int.from_bytes(hashlib.blake2b(str(value).encode(), digest_size=8).digest(), "little")
+
+
+def encode_view(view):
+    """Deterministic feature hashing of the public/private native observation.
+
+    Hash collisions are possible. No privileged snapshot is read.
+    """
+    features = torch.zeros(GROUPS, FEATURES)
+    counts = [0] * GROUPS
+    def visit(value, path):
+        if isinstance(value, dict):
+            for key in sorted(value):
+                visit(value[key], path + "/" + str(key))
+        elif isinstance(value, (list, tuple)):
+            for i, item in enumerate(value):
+                visit(item, path + "/" + str(i))
+        elif value is not None:
+            group = stable_hash(path.split("/")[1]) % GROUPS
+            if isinstance(value, bool):
+                key, weight = path + "=" + str(value), 1.0
+            elif isinstance(value, (int, float)):
+                if not math.isfinite(value):
+                    raise ValueError("nonfinite observation")
+                key = path
+                weight = math.copysign(math.log1p(abs(value)), value) if value else 0.0
+            elif isinstance(value, str):
+                key, weight = path + "=" + value, 1.0
+            else:
+                raise ValueError("unsupported observation field")
+            h = stable_hash(key)
+            features[group, h % FEATURES] += weight * (1 if (h >> 32) & 1 else -1)
+            counts[group] += 1
+    visit(view, "")
+    for i, count in enumerate(counts):
+        features[i] /= math.sqrt(max(1, count))
+    return features
+
+
+def encode_actions(actions):
+    """Encode only legal commands; the original commands remain the transport."""
+    rows = []
+    for action in actions:
+        fields = ["choice", action] if isinstance(action, str) else list(action)
+        if len(fields) > ACTION_FIELDS:
+            raise ValueError("unsupported native action width")
+        row = [1 + stable_hash(f"{i}:{v}") % (HASH_SIZE-1) for i, v in enumerate(fields)]
+        rows.append(row + [0] * (ACTION_FIELDS-len(row)))
+    if not rows:
+        raise ValueError("no legal native actions")
+    return torch.tensor(rows, dtype=torch.long)
 
 
 class StrategyActorCritic(nn.Module):
-    """Slot-aware encoder with a shared policy and value representation."""
+    """Shared state transformer and a scorer for variable native candidates."""
     def __init__(self, width=64):
         super().__init__()
         self.width = width
-        self.units = nn.Embedding(VOCAB, width)
-        self.stars = nn.Embedding(4, width)
-        self.positions = nn.Parameter(torch.randn(SLOTS + 1, width) * 0.02)
-        self.globals = nn.Linear(GLOBALS, width)
+        self.projection = nn.Linear(FEATURES, width)
+        self.groups = nn.Parameter(torch.randn(GROUPS + 1, width) * 0.02)
+        self.summary = nn.Parameter(torch.zeros(1, 1, width))
         layer = nn.TransformerEncoderLayer(width, 4, width * 4, dropout=0,
                                             batch_first=True, norm_first=True)
         self.encoder = nn.TransformerEncoder(layer, 2, enable_nested_tensor=False)
         self.norm = nn.LayerNorm(width)
-        self.policy = nn.Sequential(nn.Linear(width * (SLOTS + 1), width),
-                                    nn.Tanh(), nn.Linear(width, ACTIONS))
+        self.action_embed = nn.Embedding(HASH_SIZE, width, padding_idx=0)
+        self.action_proj = nn.Sequential(nn.Linear(ACTION_FIELDS * width, width), nn.Tanh())
+        self.query = nn.Linear(width, width)
         self.value = nn.Sequential(nn.Linear(width, width), nn.Tanh(), nn.Linear(width, 1))
 
-    def forward(self, ids, stars, globals_, mask):
-        if not bool(mask.any(dim=-1).all()):
-            raise ValueError("every policy state must have a legal action")
-        tokens = self.units(ids) + self.stars(stars)
-        tokens = torch.cat((self.globals(globals_)[:, None, :], tokens), dim=1)
-        tokens = self.norm(self.encoder(tokens + self.positions))
-        logits = self.policy(tokens.flatten(1)).masked_fill(~mask, -torch.inf)
-        return Categorical(logits=logits), self.value(tokens[:, 0]).squeeze(-1)
+    def forward(self, states, actions, mask):
+        tokens = torch.cat((self.summary.expand(len(states), -1, -1), self.projection(states)), dim=1)
+        context = self.norm(self.encoder(tokens + self.groups))[:, 0]
+        candidates = self.action_proj(self.action_embed(actions).flatten(2))
+        logits = (candidates * self.query(context)[:, None, :]).sum(-1) / math.sqrt(self.width)
+        if not bool(mask.any(dim=1).all()):
+            raise ValueError("empty legal action set")
+        return Categorical(logits=logits.masked_fill(~mask, -torch.inf)), self.value(context).squeeze(-1)
 
 
-def batch_observations(observations, masks):
-    return (torch.tensor([o["ids"] for o in observations], dtype=torch.long),
-            torch.tensor([o["stars"] for o in observations], dtype=torch.long),
-            torch.tensor([o["global"] for o in observations], dtype=torch.float32),
-            torch.tensor(masks, dtype=torch.bool))
+def batch(states, actions):
+    lengths = torch.tensor([len(a) for a in actions])
+    padded = pad_sequence(actions, batch_first=True)
+    mask = torch.arange(padded.shape[1])[None, :] < lengths[:, None]
+    return torch.stack(states), padded, mask
 
 
-def advantages(rewards, values, lam=0.95, rounds=None):
-    """GAE for a complete episode with gamma=1 and zero terminal bootstrap."""
-    if not rewards or len(rewards) != len(values) or not 0 <= lam <= 1:
+def advantages(rewards, values, rounds, lam=0.95):
+    if not rewards or not len(rewards) == len(values) == len(rounds):
         raise ValueError("invalid episode")
-    if rounds is not None and len(rounds) != len(rewards):
-        raise ValueError("rounds must match the episode")
     result = [0.0] * len(rewards)
-    following_value = following_adv = 0.0
+    next_value = next_adv = 0.0
     for i in reversed(range(len(rewards))):
-        delta = rewards[i] + following_value - values[i]
-        # Do not attenuate credit between actions in the same planning phase.
-        decay = 1.0 if rounds is not None and i+1 < len(rounds) and rounds[i] == rounds[i+1] else lam
-        following_adv = delta + decay * following_adv
-        result[i] = following_adv
-        following_value = values[i]
-    return result, [a + v for a, v in zip(result, values)]
+        decay = 1.0 if i+1 < len(rounds) and rounds[i] == rounds[i+1] else lam
+        delta = rewards[i] + next_value - values[i]
+        next_adv = delta + decay * next_adv
+        result[i] = next_adv
+        next_value = values[i]
+    return result, [a+v for a, v in zip(result, values)]
 
 
 @torch.no_grad()
-def rollout(model, env, seed, deterministic=False):
-    obs, mask = env.reset(seed)
-    rows, rewards, values, rounds = [], [], [], []
-    done = False
-    while not done:
-        rounds.append(env.lobby.round if hasattr(env, "lobby") else len(rounds))
-        inputs = batch_observations([obs], [mask])
-        dist, value = model(*inputs)
-        action = dist.probs.argmax(-1) if deterministic else dist.sample()
-        rows.append((obs, mask, int(action.item()), float(dist.log_prob(action).item())))
-        obs, mask, reward, done = env.step(int(action.item()))
-        rewards.append(reward)
-        values.append(float(value.item()))
-    adv, returns = advantages(rewards, values, rounds=rounds)
-    return list(zip(rows, adv, returns)), sum(rewards)
-
-
-@torch.no_grad()
-def rollout_selfplay(model, seed, lobby=None, diagnostics=None):
-    """Collect all eight seats with one frozen policy for this rollout.
-
-    Each seat gets its own GAE sequence and terminal placement reward. A
-    player's final action may precede the round resolution that eliminates it.
-    """
-    lobby = lobby or Lobby()
-    lobby.reset(seed)
-    trajectories = [[] for _ in range(8)]
-    rewards = [[] for _ in range(8)]
-    values = [[] for _ in range(8)]
-    rounds = [[] for _ in range(8)]
-    while not lobby.done:
-        seat = lobby.current
-        obs, mask = lobby.observe(), lobby.mask()
-        dist, value = model(*batch_observations([obs], [mask]))
-        action = dist.sample()
-        trajectories[seat].append((obs, mask, int(action.item()), float(dist.log_prob(action).item())))
-        rewards[seat].append(0.0)
-        values[seat].append(float(value.item()))
-        rounds[seat].append(lobby.round)
-        lobby.step(int(action.item()))
-        for i, player in enumerate(lobby.seats):
-            if player.placement is not None and rewards[i] and rewards[i][-1] == 0:
-                rewards[i][-1] = utility(player.placement)
+def rollout(model, env, seed, deterministic=False, max_ticks=10000):
+    boundary = env.reset(seed)
+    rows = {i: [] for i in range(1, 9)}
+    values = {i: [] for i in rows}
+    rewards = {i: [] for i in rows}
+    rounds = {i: [] for i in rows}
+    places = {}
+    for _ in range(max_ticks):
+        if boundary["safety_stop"]:
+            raise RuntimeError("native safety stop; incomplete episode discarded")
+        if boundary["finished"]:
+            break
+        commands = {}
+        for seat, player in env.live.items():
+            legal = env.legal(player)
+            if not legal:
+                commands[seat] = None  # native closed planner
+                continue
+            state, candidates = encode_view(player["view"]), encode_actions(legal)
+            dist, value = model(*batch([state], [candidates]))
+            index = dist.probs.argmax(-1) if deterministic else dist.sample()
+            j = int(index.item())
+            commands[seat] = legal[j]
+            rows[seat].append((state, candidates, j, float(dist.log_prob(index).item())))
+            values[seat].append(float(value.item()))
+            rewards[seat].append(0.0)
+            rounds[seat].append(tuple(boundary["epoch"][:2]))
+        boundary = env.step(commands)
+        for player in boundary["players"]:
+            seat, place = player["seat"], player["placement"]
+            if place and seat not in places:
+                if not 1 <= place <= 8 or not rewards[seat]:
+                    raise RuntimeError("invalid native placement")
+                places[seat] = place
+                rewards[seat][-1] = (9 - 2 * place) / 7
+    else:
+        raise RuntimeError("decision safety limit; incomplete episode discarded")
+    if not boundary["finished"] or sorted(places.values()) != list(range(1, 9)):
+        raise RuntimeError("incomplete native placements")
     samples = []
-    for rows, rs, vs, ts in zip(trajectories, rewards, values, rounds):
-        adv, returns = advantages(rs, vs, rounds=ts)
-        samples.extend(zip(rows, adv, returns))
-    if diagnostics is not None:
-        diagnostics.update(lobby.stage_snapshots)
-    return samples, [s.placement for s in lobby.seats]
+    for seat in rows:
+        adv, ret = advantages(rewards[seat], values[seat], rounds[seat])
+        samples.extend(zip(rows[seat], adv, ret))
+    return samples, places
 
 
-def update(model, optimizer, samples, *, epochs=3, minibatch=64, clip=0.2):
-    if not samples or epochs < 1 or minibatch < 1:
+def update(model, optimizer, samples, epochs=3, minibatch=32, clip=0.2):
+    if not samples or epochs < 1 or minibatch < 1 or not 0 < clip < 1:
         raise ValueError("invalid PPO batch")
-    rows, adv, returns = zip(*samples)
-    observations, masks, actions, old_log = zip(*rows)
-    inputs = batch_observations(observations, masks)
-    actions = torch.tensor(actions, dtype=torch.long)
-    old_log = torch.tensor(old_log)
-    adv = torch.tensor(adv, dtype=torch.float32)
-    returns = torch.tensor(returns, dtype=torch.float32)
-    adv = (adv - adv.mean()) / adv.std(unbiased=False).clamp_min(1e-8)
     stats = []
     for _ in range(epochs):
-        for index in torch.randperm(len(samples)).split(minibatch):
-            dist, value = model(*(x[index] for x in inputs))
-            log_prob = dist.log_prob(actions[index])
-            ratio = (log_prob - old_log[index]).exp()
-            surrogate = torch.minimum(ratio * adv[index],
-                ratio.clamp(1-clip, 1+clip) * adv[index])
-            value_loss = (value - returns[index]).square().mean()
-            loss = -surrogate.mean() + 0.5 * value_loss - 0.001 * dist.entropy().mean()
+        for indices in torch.randperm(len(samples)).split(minibatch):
+            selected = [samples[int(i)] for i in indices]
+            rows, adv, returns = zip(*selected)
+            states, candidates, actions, old_log = zip(*rows)
+            dist, value = model(*batch(states, candidates))
+            log = dist.log_prob(torch.tensor(actions))
+            adv = torch.tensor(adv, dtype=torch.float32)
+            adv = (adv-adv.mean()) / adv.std(unbiased=False).clamp_min(1e-8)
+            ratio = (log-torch.tensor(old_log)).exp()
+            surrogate = torch.minimum(ratio*adv, ratio.clamp(1-clip, 1+clip)*adv)
+            value_loss = (value-torch.tensor(returns, dtype=torch.float32)).square().mean()
+            loss = -surrogate.mean() + 0.5*value_loss - 0.001*dist.entropy().mean()
             if not torch.isfinite(loss):
                 raise FloatingPointError("nonfinite PPO loss")
             optimizer.zero_grad()
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 0.5)
             optimizer.step()
-            stats.append((float(loss.detach()), float(value_loss.detach())))
-    return {"loss": sum(x[0] for x in stats)/len(stats),
-            "value_loss": sum(x[1] for x in stats)/len(stats)}
-
-
-def evaluate(model, seeds):
-    scores = [rollout(model, EconomyFixture(), seed, True)[1] for seed in seeds]
-    return sum(scores) / len(scores)
+            stats.append(float(loss.detach()))
+    return {"loss": sum(stats)/len(stats)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--updates", type=int, default=10)
-    parser.add_argument("--episodes", type=int, default=4)
+    parser.add_argument("--set", type=int, default=18)
+    parser.add_argument("--patch", default="18.3b")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--updates", type=int, default=1)
+    parser.add_argument("--episodes", type=int, default=1)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if args.updates < 1 or args.episodes < 1:
-        parser.error("updates and episodes must be positive")
-    if args.out.exists():
-        parser.error("output directory already exists")
+    if args.updates < 1 or args.episodes < 1 or args.out.exists():
+        parser.error("positive updates/episodes and a new output directory are required")
     torch.set_num_threads(1)
     torch.manual_seed(args.seed)
-    random.seed(args.seed)
+    profile = Profile(args.set, args.patch)
+    env = NativeLobby(profile)
+    # Fail before creating output if the profile is unsupported or unavailable.
+    env.reset(args.seed)
+    args.out.mkdir(parents=True)
     model = StrategyActorCritic()
     optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)
-    args.out.mkdir(parents=True)
-    evaluation_seeds = range(args.seed + 1_000_000_000, args.seed + 1_000_000_008)
-    print(json.dumps({"fixture": True, "initial_eval": evaluate(model, evaluation_seeds)}), flush=True)
     for iteration in range(args.updates):
-        samples, scores, stage2 = [], [], []
+        samples, places = [], []
         for episode in range(args.episodes):
-            seed = args.seed + iteration * args.episodes + episode
-            if seed in evaluation_seeds:
-                raise ValueError("training and evaluation seeds overlap")
-            diagnostics = {}
-            rows, placements = rollout_selfplay(model, seed, diagnostics=diagnostics)
+            rows, ranks = rollout(model, env, args.seed + iteration*args.episodes + episode)
             samples.extend(rows)
-            scores.append(placements[0])
-            stage2.extend(diagnostics.get(2, []))
-        stats = update(model, optimizer, samples)
-        summary = {"stage2_survivors": len(stage2)}
-        if stage2:
-            summary.update(stage2_mean_hp=sum(s["hp"] for s in stage2)/len(stage2),
-                           stage2_mean_gold=sum(s["gold"] for s in stage2)/len(stage2),
-                           stage2_loss_streaks=sum(s["streak"] < 0 for s in stage2))
-        print(json.dumps({"update": iteration + 1, "seat0_mean_place": sum(scores)/len(scores),
-                          **summary, **stats}), flush=True)
-    print(json.dumps({"final_eval": evaluate(model, evaluation_seeds)}), flush=True)
-    torch.save({"schema": "tft.strategy-lobby.v2", "width": model.width,
-                "seed": args.seed, "weights": model.state_dict()}, args.out / "model.pt")
+            places.append(ranks[1])
+        print(json.dumps({"update": iteration+1, "seat1_mean_place": sum(places)/len(places),
+                          **update(model, optimizer, samples)}), flush=True)
+    torch.save({"schema": "tft.strategy.native.v1", "width": model.width,
+                "profile": vars(profile), "identity": env.identity,
+                "weights": model.state_dict()}, args.out / "model.pt")
 
 
 if __name__ == "__main__":
     main()
-
