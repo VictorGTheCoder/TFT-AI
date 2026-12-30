@@ -110,6 +110,22 @@ when requested; the approved training dependency is `torch==2.10.0`.
 .venv/bin/python -m tft_ai.positioning_benchmark --help
 ```
 
+### Early-game composition catalog
+
+Generate a deterministic catalog of 1–3 cost Set 19 compositions and every
+pairwise matchup in both board-side orientations:
+
+```bash
+.venv/bin/python -m tft_ai.early_game_corpus --out runs/early-game-corpus
+```
+
+The default catalog has 140 distinct 3–6 unit compositions, no 3-star units,
+rare 3-cost 2-star units, and 0–5 native item components per composition with a
+mean of 3. `catalog.json` holds compositions and provenance; `matchups.jsonl`
+holds compact native matchup inputs to avoid repeating the large shared trait
+fixture in every record. Use `materialize_scenario` from
+`tft_ai.early_game_corpus` to restore the full native scenario before admission.
+
 Set 19 supplied scenarios require explicit provisional numeric consent and
 native admission. The locked engine disables legacy Set 18. Generated
 experiments establish simulator results for their declared inputs; they do not
