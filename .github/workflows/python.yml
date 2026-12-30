@@ -16,8 +16,9 @@ concurrency:
 
 jobs:
   unit:
-    name: AI algorithms and source contracts
-    runs-on: [self-hosted, Linux, X64, tft-ai-runtime]
+    name: Simulator-independent AI algorithms
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Isolate checkout Git configuration
@@ -38,81 +39,20 @@ jobs:
             src/tft_ai/engine-lock.json
       - name: Install the pinned managed interpreter
         run: |
-          uv python install 3.12.14
-          uv venv --python 3.12.14 --seed .venv
-      - name: Verify self-hosted runner storage and recovery guards
-        run: >-
-          .venv/bin/python -B -m unittest discover
-          -s ops/self_hosted_runner -p 'test_*.py' -v
-      - name: Download the locked private release assets
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python tools/engine_runtime.py download --artifact-dir "$RUNNER_TEMP/native-runtime"
-      - name: Install contract sources and Python dependencies
+          uv python install 3.12.13
+          uv venv --python 3.12.13 --seed .venv
+      - name: Install Python dependencies and the AI source tree
         run: |
-          .venv/bin/python tools/engine_runtime.py install --source-only --artifact-dir "$RUNNER_TEMP/native-runtime"
           .venv/bin/python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
           .venv/bin/python -m pip install --only-binary=:all: 'pytest>=8,<10' 'setuptools>=75,<81' wheel
           .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
-      - name: Run algorithm tests without loading the simulator extension
-        env:
-          TFT_AI_UNIT_SOURCE_ONLY: '1'
-        run: .venv/bin/python -m pytest -q -m 'not native'
-
-  native:
-    name: Installed runtime and real PPO
-    runs-on: [self-hosted, Linux, X64, tft-ai-runtime]
-    container: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
-    env:
-      UV_CACHE_DIR: /github/home/.cache/uv
-      UV_PYTHON_INSTALL_DIR: /github/home/.local/share/uv/python
-      PIP_CACHE_DIR: /github/home/.cache/pip
-    timeout-minutes: 20
-    steps:
-      - name: Install runtime libraries only
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends ca-certificates libstdc++6 git
-      - name: Isolate checkout Git configuration
-        shell: bash
-        run: |
-          tft_git_config="$(mktemp "$RUNNER_TEMP/tft-ai-git-config.XXXXXX")"
-          chmod 600 "$tft_git_config"
-          printf 'GIT_CONFIG_GLOBAL=%s\nGIT_CONFIG_NOSYSTEM=1\n' "$tft_git_config" >> "$GITHUB_ENV"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: latest-known
-          enable-cache: true
-          cache-dependency-glob: |
-            pyproject.toml
-            src/tft_ai/engine-lock.json
-      - name: Install the pinned managed interpreter
-        run: |
-          uv python install 3.12.14
-          uv venv --python 3.12.14 --seed .venv
-      - name: Download the locked private release assets
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: .venv/bin/python tools/engine_runtime.py download --artifact-dir "$RUNNER_TEMP/native-runtime"
-      - name: Install verified native and AI wheels
-        run: |
-          .venv/bin/python tools/engine_runtime.py install --artifact-dir "$RUNNER_TEMP/native-runtime"
-          .venv/bin/python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
-          .venv/bin/python -m pip install --only-binary=:all: 'setuptools>=75,<81' wheel
-          .venv/bin/python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/ai-wheels" .
-          .venv/bin/python -m pip install --no-deps --no-index "$RUNNER_TEMP"/ai-wheels/*.whl
-      - name: Require compiler-free installed integration
-        working-directory: ${{ runner.temp }}
+      - name: Run simulator-independent policy and training tests
         run: >-
-          "$GITHUB_WORKSPACE/.venv/bin/python" -I
-          "$GITHUB_WORKSPACE/tools/native_smoke.py"
-          --expected-prefix "$GITHUB_WORKSPACE/.venv"
-          --require-no-toolchain
-          --receipt "$RUNNER_TEMP/ai-native-receipt.json"
-      - name: Restore persistent runner workspace ownership
-        if: always()
-        run: |
-          chown -hR --reference="$RUNNER_TEMP" -- "$GITHUB_WORKSPACE" /__t "$HOME" "$RUNNER_TEMP"
+          .venv/bin/python -m pytest -q
+          tests/test_baseline_logic.py
+          tests/test_engine_installer.py
+          tests/test_minimal_policy.py
+          tests/test_native_adapter.py
+          tests/test_positioning_generalization_corpus.py
+          tests/test_positioning_ppo.py
+          tests/test_runtime_lock.py

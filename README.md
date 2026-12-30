@@ -24,7 +24,7 @@ CPython 3.12.14. Its full identity is in
 validated development candidate, **not** a qualified successful-staging-CI
 artifact. It pins clean simulator cutover commit
 [`561bb62ebe63ba2badf4dbafeacce57a0f472251`](https://github.com/VictorGTheCoder/TFT-Simulator/commit/561bb62ebe63ba2badf4dbafeacce57a0f472251).
-The private release `native-561bb62e-dev.1` preserves its original wheel,
+The private TFT-Simulator release `native-561bb62e-dev.1` preserves its original wheel,
 manifest, and CLI bytes. Version `0.1.0` alone is not a sufficient simulator pin.
 
 From a compatible host, create a Python environment and install the locked
@@ -40,10 +40,10 @@ uv venv --python 3.12.14 --seed .venv
 .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
 ```
 
-Download requires read access to the private TFT-AI release. Use a normal
-authenticated GitHub token for that download process only. CI uses its own
-repository token with `contents: read`; test and training steps receive no
-token. Existing offline artifacts work without GitHub access:
+Download requires read access to the private TFT-Simulator repository. Use a
+normal authenticated GitHub token for that download process only. Public AI CI
+does not receive a simulator token or download the native runtime. Existing
+offline artifacts work without GitHub access:
 
 ```bash
 .venv/bin/python tools/engine_runtime.py install --artifact-dir /absolute/path/to/native-artifact
@@ -69,8 +69,17 @@ TFT_AI_UNIT_SOURCE_ONLY=1 .venv/bin/python -m pytest -q tests/test_positioning_s
 TFT_AI_UNIT_SOURCE_ONLY=1 .venv/bin/python -m pytest -q tests/test_minimal_policy.py tests/test_positioning_ppo.py
 ```
 
-The full source suite remains the CI gate. These focused commands do not
-replace required native integration for a boundary or runtime-lock change.
+The full source suite remains available to maintainers with access to the
+private simulator runtime. These focused commands do not replace required
+native integration for a boundary or runtime-lock change.
+
+The public GitHub workflow runs policy, PPO, generalization-corpus validation,
+installer, adapter, and runtime-lock tests that do not load the simulator. It
+does not run search, benchmark, positioning-task, fixed-corpus, or native
+integration tests, because those suites use simulator contracts, data, or
+execution. Running those suites requires authorized access to the private
+simulator runtime; they are not reported as public CI results. The workflow
+skips while this repository is private and activates after it becomes public.
 
 The source suite tests policies, search, benchmarking, corpus design, feature
 projection use, task transport, leakage prevention, checkpointing, and PPO.

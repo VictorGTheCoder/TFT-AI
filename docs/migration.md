@@ -89,8 +89,10 @@ The development release `native-561bb62e-dev.1` mirrors three unmodified produce
 assets: native wheel, `TFTSimulator`, and `native-python-artifact.json`. It is a
 private development prerelease, locally validated on the recorded runtime.
 It has **not** earned successful-staging-CI qualification merely by being
-mirrored. The consumer's own repository token reads only that private mirror;
-there is no broad cross-repository token in training or tests.
+mirrored. The immutable mirror is stored in the private TFT-Simulator
+repository so making TFT-AI public does not publish the simulator wheel,
+executable, or data. Public TFT-AI CI does not receive a token for the
+simulator repository and does not download the native runtime.
 
 To advance the lock, select a qualified successful staging producer artifact,
 verify source revision, binary/data/Python-file hashes and environment, publish
@@ -100,13 +102,16 @@ Never silently relax the environment test or fall back to native source builds.
 
 ## CI execution contract
 
-The source suite runs on hosted Python 3.12 and reads only verified contract
-sources. The runtime suite uses the official Ubuntu 26.04 container, installs
-`libstdc++6` and a uv-managed CPython 3.12.14, and verifies the resulting exact
-environment before native execution. It installs CPU Torch 2.10.0 wheels and
-the pure Python TFT-AI wheel. No CMake or compiler is installed; a required
-preflight rejects one if present. All six native tests must execute with no
-skips. Workflow availability/configuration is distinct from a completed CI run.
+The public workflow runs on GitHub-hosted Ubuntu 24.04 with CPython 3.12.13 and
+exercises policy, PPO, generalization-corpus validation, installer, adapter,
+and runtime-lock tests. This Python build is for simulator-independent source
+tests; the private native runtime remains locked to CPython 3.12.14. The
+workflow skips while TFT-AI is private, so it consumes no paid hosted-runner
+time, and activates automatically when TFT-AI becomes public. It has no
+credential or dependency that grants access to the private simulator
+repository. Search, benchmark, positioning-task, fixed-corpus, and native
+integration suites remain for authorized maintainers with the private runtime;
+public CI does not claim those results.
 
 Official setup references reviewed for this workflow:
 [Ubuntu container tags](https://hub.docker.com/_/ubuntu),

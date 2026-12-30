@@ -1,8 +1,0 @@
-# Keep host-specific deployment state out of repository source.
-/storage.json
-/storage-receipt*.json
-/receipts/
-/logs/
-__pycache__/
-*.py[cod]
-*.log
