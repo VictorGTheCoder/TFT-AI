@@ -73,11 +73,12 @@ The full source suite remains available to maintainers with access to the
 private simulator runtime. These focused commands do not replace required
 native integration for a boundary or runtime-lock change.
 
-The public GitHub workflow runs simulator-independent algorithm tests only. It
-excludes the fixed-corpus test that reads packaged simulator data and all
-native integration tests. Running the full source-contract or native suite
-requires authorized access to the private simulator runtime; those checks are
-not reported as public CI results.
+The public GitHub workflow runs policy, PPO, generalization-corpus validation,
+installer, adapter, and runtime-lock tests that do not load the simulator. It
+does not run search, benchmark, positioning-task, fixed-corpus, or native
+integration tests, because those suites use simulator contracts, data, or
+execution. Running those suites requires authorized access to the private
+simulator runtime; they are not reported as public CI results.
 
 The source suite tests policies, search, benchmarking, corpus design, feature
 projection use, task transport, leakage prevention, checkpointing, and PPO.

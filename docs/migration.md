@@ -102,12 +102,12 @@ Never silently relax the environment test or fall back to native source builds.
 
 ## CI execution contract
 
-The public workflow runs on GitHub-hosted Ubuntu 24.04 and exercises the
-simulator-independent AI algorithm suite. It has no credential or dependency
-that grants access to the private simulator repository. It excludes the fixed
-corpus test, which reads simulator-packaged data, and the native integration
-tests. Authorized maintainers can run the full source and installed native
-gates with the private runtime; public CI does not claim those results.
+The public workflow runs on GitHub-hosted Ubuntu 24.04 and exercises policy,
+PPO, generalization-corpus validation, installer, adapter, and runtime-lock
+tests. It has no credential or dependency that grants access to the private
+simulator repository. Search, benchmark, positioning-task, fixed-corpus, and
+native integration suites remain for authorized maintainers with the private
+runtime; public CI does not claim those results.
 
 Official setup references reviewed for this workflow:
 [Ubuntu container tags](https://hub.docker.com/_/ubuntu),
