@@ -67,7 +67,7 @@
   "qualification_note": "Clean coordinated AI extraction cutover, based on simulator PR #1020 and #1021; locally built and validated, not an artifact produced by a successful staging CI run.",
   "release": {
     "prerelease": true,
-    "repository": "VictorGTheCoder/TFT-AI",
+    "repository": "VictorGTheCoder/TFT-Simulator",
     "tag": "native-561bb62e-dev.1"
   },
   "schema": "tft.ai.engine-lock.v1",
