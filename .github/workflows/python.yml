@@ -38,8 +38,8 @@ jobs:
             src/tft_ai/engine-lock.json
       - name: Install the pinned managed interpreter
         run: |
-          uv python install 3.12.14
-          uv venv --python 3.12.14 --seed .venv
+          uv python install 3.12.13
+          uv venv --python 3.12.13 --seed .venv
       - name: Install Python dependencies and the AI source tree
         run: |
           .venv/bin/python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.10.0
