@@ -106,10 +106,12 @@ The public workflow runs on GitHub-hosted Ubuntu 24.04 with CPython 3.12.13 and
 exercises policy, PPO, generalization-corpus validation, installer, adapter,
 and runtime-lock tests. This Python build is for simulator-independent source
 tests; the private native runtime remains locked to CPython 3.12.14. The
-workflow has no credential or dependency that grants access to the private
-simulator repository. Search, benchmark, positioning-task, fixed-corpus, and
-native integration suites remain for authorized maintainers with the private
-runtime; public CI does not claim those results.
+workflow skips while TFT-AI is private, so it consumes no paid hosted-runner
+time, and activates automatically when TFT-AI becomes public. It has no
+credential or dependency that grants access to the private simulator
+repository. Search, benchmark, positioning-task, fixed-corpus, and native
+integration suites remain for authorized maintainers with the private runtime;
+public CI does not claim those results.
 
 Official setup references reviewed for this workflow:
 [Ubuntu container tags](https://hub.docker.com/_/ubuntu),

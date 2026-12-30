@@ -78,7 +78,8 @@ installer, adapter, and runtime-lock tests that do not load the simulator. It
 does not run search, benchmark, positioning-task, fixed-corpus, or native
 integration tests, because those suites use simulator contracts, data, or
 execution. Running those suites requires authorized access to the private
-simulator runtime; they are not reported as public CI results.
+simulator runtime; they are not reported as public CI results. The workflow
+skips while this repository is private and activates after it becomes public.
 
 The source suite tests policies, search, benchmarking, corpus design, feature
 projection use, task transport, leakage prevention, checkpointing, and PPO.

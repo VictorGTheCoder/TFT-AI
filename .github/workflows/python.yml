@@ -17,6 +17,7 @@ concurrency:
 jobs:
   unit:
     name: Simulator-independent AI algorithms
+    if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
