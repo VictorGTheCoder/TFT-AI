@@ -10,7 +10,7 @@ import torch
 from torch import nn
 from torch.distributions import Categorical
 
-from .strategy_env import ACTIONS, GLOBALS, SLOTS, VOCAB, EconomyFixture
+from .strategy_env import ACTIONS, GLOBALS, SLOTS, VOCAB, EconomyFixture, Lobby, utility
 
 
 class StrategyActorCritic(nn.Module):
@@ -47,15 +47,19 @@ def batch_observations(observations, masks):
             torch.tensor(masks, dtype=torch.bool))
 
 
-def advantages(rewards, values, lam=0.95):
+def advantages(rewards, values, lam=0.95, rounds=None):
     """GAE for a complete episode with gamma=1 and zero terminal bootstrap."""
     if not rewards or len(rewards) != len(values) or not 0 <= lam <= 1:
         raise ValueError("invalid episode")
+    if rounds is not None and len(rounds) != len(rewards):
+        raise ValueError("rounds must match the episode")
     result = [0.0] * len(rewards)
     following_value = following_adv = 0.0
     for i in reversed(range(len(rewards))):
         delta = rewards[i] + following_value - values[i]
-        following_adv = delta + lam * following_adv
+        # Do not attenuate credit between actions in the same planning phase.
+        decay = 1.0 if rounds is not None and i+1 < len(rounds) and rounds[i] == rounds[i+1] else lam
+        following_adv = delta + decay * following_adv
         result[i] = following_adv
         following_value = values[i]
     return result, [a + v for a, v in zip(result, values)]
@@ -64,9 +68,10 @@ def advantages(rewards, values, lam=0.95):
 @torch.no_grad()
 def rollout(model, env, seed, deterministic=False):
     obs, mask = env.reset(seed)
-    rows, rewards, values = [], [], []
+    rows, rewards, values, rounds = [], [], [], []
     done = False
     while not done:
+        rounds.append(env.lobby.round if hasattr(env, "lobby") else len(rounds))
         inputs = batch_observations([obs], [mask])
         dist, value = model(*inputs)
         action = dist.probs.argmax(-1) if deterministic else dist.sample()
@@ -74,8 +79,43 @@ def rollout(model, env, seed, deterministic=False):
         obs, mask, reward, done = env.step(int(action.item()))
         rewards.append(reward)
         values.append(float(value.item()))
-    adv, returns = advantages(rewards, values)
+    adv, returns = advantages(rewards, values, rounds=rounds)
     return list(zip(rows, adv, returns)), sum(rewards)
+
+
+@torch.no_grad()
+def rollout_selfplay(model, seed, lobby=None, diagnostics=None):
+    """Collect all eight seats with one frozen policy for this rollout.
+
+    Each seat gets its own GAE sequence and terminal placement reward. A
+    player's final action may precede the round resolution that eliminates it.
+    """
+    lobby = lobby or Lobby()
+    lobby.reset(seed)
+    trajectories = [[] for _ in range(8)]
+    rewards = [[] for _ in range(8)]
+    values = [[] for _ in range(8)]
+    rounds = [[] for _ in range(8)]
+    while not lobby.done:
+        seat = lobby.current
+        obs, mask = lobby.observe(), lobby.mask()
+        dist, value = model(*batch_observations([obs], [mask]))
+        action = dist.sample()
+        trajectories[seat].append((obs, mask, int(action.item()), float(dist.log_prob(action).item())))
+        rewards[seat].append(0.0)
+        values[seat].append(float(value.item()))
+        rounds[seat].append(lobby.round)
+        lobby.step(int(action.item()))
+        for i, player in enumerate(lobby.seats):
+            if player.placement is not None and rewards[i] and rewards[i][-1] == 0:
+                rewards[i][-1] = utility(player.placement)
+    samples = []
+    for rows, rs, vs, ts in zip(trajectories, rewards, values, rounds):
+        adv, returns = advantages(rs, vs, rounds=ts)
+        samples.extend(zip(rows, adv, returns))
+    if diagnostics is not None:
+        diagnostics.update(lobby.stage_snapshots)
+    return samples, [s.placement for s in lobby.seats]
 
 
 def update(model, optimizer, samples, *, epochs=3, minibatch=64, clip=0.2):
@@ -135,21 +175,29 @@ def main():
     evaluation_seeds = range(args.seed + 1_000_000_000, args.seed + 1_000_000_008)
     print(json.dumps({"fixture": True, "initial_eval": evaluate(model, evaluation_seeds)}), flush=True)
     for iteration in range(args.updates):
-        samples, scores = [], []
+        samples, scores, stage2 = [], [], []
         for episode in range(args.episodes):
             seed = args.seed + iteration * args.episodes + episode
             if seed in evaluation_seeds:
                 raise ValueError("training and evaluation seeds overlap")
-            rows, score = rollout(model, EconomyFixture(), seed)
+            diagnostics = {}
+            rows, placements = rollout_selfplay(model, seed, diagnostics=diagnostics)
             samples.extend(rows)
-            scores.append(score)
+            scores.append(placements[0])
+            stage2.extend(diagnostics.get(2, []))
         stats = update(model, optimizer, samples)
-        print(json.dumps({"update": iteration + 1, "train_utility": sum(scores)/len(scores),
-                          **stats}), flush=True)
+        summary = {"stage2_survivors": len(stage2)}
+        if stage2:
+            summary.update(stage2_mean_hp=sum(s["hp"] for s in stage2)/len(stage2),
+                           stage2_mean_gold=sum(s["gold"] for s in stage2)/len(stage2),
+                           stage2_loss_streaks=sum(s["streak"] < 0 for s in stage2))
+        print(json.dumps({"update": iteration + 1, "seat0_mean_place": sum(scores)/len(scores),
+                          **summary, **stats}), flush=True)
     print(json.dumps({"final_eval": evaluate(model, evaluation_seeds)}), flush=True)
-    torch.save({"schema": "tft.strategy-fixture.v1", "width": model.width,
+    torch.save({"schema": "tft.strategy-lobby.v2", "width": model.width,
                 "seed": args.seed, "weights": model.state_dict()}, args.out / "model.pt")
 
 
 if __name__ == "__main__":
     main()
+
