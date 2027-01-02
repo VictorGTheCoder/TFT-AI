@@ -21,6 +21,7 @@ tft-ai-generalization = "tft_ai.positioning_generalization:main"
 tft-ai-ablation = "tft_ai.positioning_ablation:main"
 tft-ai-corpus = "tft_ai.corpus:main"
 tft-ai-generalization-corpus = "tft_ai.generalization_corpus:main"
+tft-ai-short-game = "tft_ai.short_game_selfplay:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
